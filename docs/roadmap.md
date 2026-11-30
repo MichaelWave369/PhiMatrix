@@ -1,0 +1,13 @@
+# Nine-phase research roadmap
+
+1. Monad: deterministic state and explicit invariants (R0.1 prototype).
+2. Pleroma: graph relationships and reproducible observations.
+3. Sophia: procedural world generator, alternative distributions and baseline controls.
+4. Demiurge: versioned world rules, checkpoints and replay.
+5. Archon: capability enforcement, physical constraints and adversarial boundary tests.
+6. Matrix666: richer feature encoding, coefficient sensitivity, ablations and dimensional experiments.
+7. Carbon12: material-inspired vessel dynamics, energy, sensor and actuator contracts.
+8. Pneuma: persistent agent identity, consent-scoped memory and optional local agent adapters. No consciousness claims.
+9. Gnosis: preregistered paired experiments, uncertainty, visualization and evidence export.
+
+R0.1 is a small executable slice across the architecture, not nine completed phases. Next milestone: multi-seed experiment runner, per-agent metrics, replay hashes and a documented control/treatment design. Future PhiGenesis/PhiMemory9/NBG integrations require independent contract review.
