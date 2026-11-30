@@ -61,3 +61,8 @@ Local status exchange, bilateral energy transfers, lifecycle checkpoint bytes an
 ## R0.6: Nested Dimensions
 
 Bounded parent-child lifecycle worlds, rational local clocks, directional summary permissions and staged deterministic stepping. Run `cargo run --release --bin nested`. See [nested topology protocol](docs/nested.md).
+
+
+## R0.7: Carbon12 material dynamics
+
+Six-vertex structural graphs, wear, sensor degradation, energy-costed repair and paired material experiments. Run `cargo run --release --bin carbon12`. See [material protocol](docs/carbon12.md).

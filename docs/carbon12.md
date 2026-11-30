@@ -1,0 +1,11 @@
+# R0.7 — Carbon12 material dynamics
+
+This is a separate experimental engine seeded from Genesis. The 6/6/6 composition of neutral carbon-12 is inspiration only. Six structural vertices form an octahedral graph with twelve undirected bonds and degree four. Carbon's real bonding geometries are not modeled. No atom simulation, electromagnetic forces, physical carbon chemistry or consciousness claim is made.
+
+Each bond has integer integrity 0–6; zero breaks its connection. A vessel retires at zero energy or a disconnected structural graph; identity and cumulative counters remain, and residual energy returns to reserve. Directional sensors depend on intact incident bond count, attenuating the observed neighboring resource count by strength/4; zero strength disables that direction. Occupancy and world boundaries remain authoritative. Terrain hazard 0–2 is deterministic from seed and cell index. Moving costs one energy and wears incident bonds by the destination hazard. Repair restores one integrity point on the weakest bond (lowest index breaks ties), costs two energy and requires the vessel retain at least one energy. Repair cost is dissipated, not stored as physical bond energy. Harvest transfers one unit from cell to vessel. The ledger includes both movement and repair costs; structural integrity is a separate dimensionless state.
+
+Nine seeds × three policies: rigid negative-wear control, wear without repair, wear with automatic repair. Identical initial conditions, local observation, 36 ticks, no rebinding or social behavior. Report all outcomes. Compare bound counts, integrity, harvest and energy costs. No outcome is predetermined; repair can consume scarce energy. Repair is a host policy rather than learned behavior.
+
+Run `cargo run --release --bin carbon12 > carbon12.csv`. CI exports per-tick evidence on Linux and Windows. Previous world engines/checkpoints are unchanged; this material engine is not yet wired into nested worlds or persisted. Existing lifecycle retirement happens at end of tick, whereas this engine retires immediately after each turn; trajectories can diverge upon first retirement even in rigid mode. The legacy comparison test is limited to a pre-retirement window.
+
+Next: bounded adaptive policies, persistent material state and integration into a unified world-machine runner.

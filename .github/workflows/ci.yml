@@ -54,3 +54,9 @@ jobs:
           name: nested-${{ matrix.os }}
           path: nested.csv
           if-no-files-found: error
+      - run: cargo +stable run --locked --release --bin carbon12 > carbon12.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carbon12-${{ matrix.os }}
+          path: carbon12.csv
+          if-no-files-found: error
