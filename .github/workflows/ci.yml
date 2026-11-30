@@ -16,3 +16,14 @@ jobs:
       - run: cargo +stable test --locked
       - run: cargo +stable run --locked --release -- 369 36
       - run: cargo +stable run --locked --release -- 0 0
+      - run: cargo +stable run --locked --release --bin emergence -- summary 36 > summary.csv
+      - run: cargo +stable run --locked --release --bin emergence -- history 36 > history.csv
+      - run: cargo +stable run --locked --release --bin emergence -- replay 36 > replay.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emergence-${{ matrix.os }}
+          path: |
+            summary.csv
+            history.csv
+            replay.csv
+          if-no-files-found: error

@@ -11,3 +11,6 @@
 9. Gnosis: preregistered paired experiments, uncertainty, visualization and evidence export.
 
 R0.1 is a small executable slice across the architecture, not nine completed phases. Next milestone: multi-seed experiment runner, per-agent metrics, replay hashes and a documented control/treatment design. Future PhiGenesis/PhiMemory9/NBG integrations require independent contract review.
+
+
+R0.2 adds a fixed multi-seed protocol, cue-strength controls, per-vessel histories, and per-tick state fingerprints. Next: checkpoint serialization/restore and explicit agent interactions. No phase is declared complete solely from this slice.

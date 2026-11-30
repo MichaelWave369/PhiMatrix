@@ -30,3 +30,15 @@ Arguments are an unsigned seed and a tick count (0–10000). Output is CSV. Each
 These are modern engineering metaphors, not claims of ancient mathematical discovery or proof of simulation theory. Neutral carbon-12 has six protons, six neutrons and six electrons; the Spark is a software abstraction, not evidence of a spiritual property of carbon. This model is not molecular physics or conscious life.
 
 See [model specification](docs/model.md) and [roadmap](docs/roadmap.md).
+
+## R0.2: Emergence
+
+Run the fixed nine-seed, four-treatment experiment:
+
+```sh
+cargo run --release --bin emergence -- summary 36
+cargo run --release --bin emergence -- history 36
+cargo run --release --bin emergence -- replay 36
+```
+
+See [experiment protocol](docs/emergence.md). The original CLI remains compatible. CSV is exported by stdout; full checkpoint restoration is not implemented.
