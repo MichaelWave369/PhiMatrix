@@ -14,3 +14,6 @@ R0.1 is a small executable slice across the architecture, not nine completed pha
 
 
 R0.2 adds a fixed multi-seed protocol, cue-strength controls, per-vessel histories, and per-tick state fingerprints. Next: checkpoint serialization/restore and explicit agent interactions. No phase is declared complete solely from this slice.
+
+
+R0.3 adds bounded versioned checkpoint encoding, validated restore and split-run equivalence tests. Next: explicit vessel lifecycle and interaction mechanisms; no consciousness or spiritual continuity claims.

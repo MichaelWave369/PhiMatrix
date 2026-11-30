@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 pub mod experiment;
+pub mod continuity;
 pub const SIDE: usize = 6;
 pub const CELLS: usize = SIDE * SIDE * SIDE;
 pub const DIRECTIONS: usize = 6;
