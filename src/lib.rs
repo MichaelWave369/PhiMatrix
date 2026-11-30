@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+pub mod experiment;
 pub const SIDE: usize = 6;
 pub const CELLS: usize = SIDE * SIDE * SIDE;
 pub const DIRECTIONS: usize = 6;
@@ -103,11 +104,14 @@ impl Observation {
         x
     }
     pub fn choose(&self, matrix: &Matrix666, offset: usize) -> Option<usize> {
+        self.choose_with_cue(matrix, offset, 64)
+    }
+    pub fn choose_with_cue(&self, matrix: &Matrix666, offset: usize, cue_strength: u16) -> Option<usize> {
         let mut best: Option<(i64, usize)> = None;
         for i in 0..DIRECTIONS {
             let d = (offset + i) % DIRECTIONS;
             if self.neighbors[d].is_none() { continue; }
-            let score = matrix.score(&self.features(d)) + if self.cue[d] { 64 } else { 0 };
+            let score = matrix.score(&self.features(d)) + if self.cue[d] { i64::from(cue_strength) } else { 0 };
             if best.map_or(true, |(s, _)| score > s) { best = Some((score, d)); }
         }
         best.map(|(_, d)| d)
@@ -175,13 +179,16 @@ impl World {
         Observation { neighbors, cue }
     }
     pub fn step(&mut self, mode: ObservationMode) {
+        self.step_with_cue(mode, 64);
+    }
+    pub fn step_with_cue(&mut self, mode: ObservationMode, cue_strength: u16) {
         if self.tick >= MAX_TICKS { return; }
         // Rotate priority each tick; updates are sequential and occupancy is authoritative.
         for order in 0..self.agents.len() {
             let i = (order + self.tick as usize) % self.agents.len();
             if self.agents[i].vessel.energy == 0 { continue; }
             let observation = self.observe(i, mode);
-            if let Some(d) = observation.choose(&self.matrix, self.tick as usize + i) {
+            if let Some(d) = observation.choose_with_cue(&self.matrix, self.tick as usize + i, cue_strength) {
                 let position = self.agents[i].vessel.position.neighbor(d).expect("legal observation");
                 self.agents[i].vessel.position = position;
                 self.agents[i].vessel.energy -= 1;
