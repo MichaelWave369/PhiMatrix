@@ -36,3 +36,9 @@ jobs:
           name: continuity-${{ matrix.os }}
           path: '*.phmx'
           if-no-files-found: error
+      - run: cargo +stable run --locked --release --bin transmigration > lifecycle.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transmigration-${{ matrix.os }}
+          path: lifecycle.csv
+          if-no-files-found: error

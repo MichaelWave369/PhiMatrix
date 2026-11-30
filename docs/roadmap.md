@@ -17,3 +17,6 @@ R0.2 adds a fixed multi-seed protocol, cue-strength controls, per-vessel histori
 
 
 R0.3 adds bounded versioned checkpoint encoding, validated restore and split-run equivalence tests. Next: explicit vessel lifecycle and interaction mechanisms; no consciousness or spiritual continuity claims.
+
+
+R0.4 adds explicit retirement, unbound identities, replacement vessels and reserve accounting in a separate experimental engine. Next: durable lifecycle checkpoints and explicit agent interaction/resource allocation. Legacy checkpoint compatibility is retained.
