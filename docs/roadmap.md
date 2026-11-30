@@ -20,3 +20,6 @@ R0.3 adds bounded versioned checkpoint encoding, validated restore and split-run
 
 
 R0.4 adds explicit retirement, unbound identities, replacement vessels and reserve accounting in a separate experimental engine. Next: durable lifecycle checkpoints and explicit agent interaction/resource allocation. Legacy checkpoint compatibility is retained.
+
+
+R0.5 adds lifecycle checkpoint encoding/restore and modeled local status/transfer interactions. Next: event ledger, filesystem publication, meaningful inequality trajectories and nested topology experiments.

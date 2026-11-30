@@ -1,6 +1,9 @@
 //! Experimental lifecycle engine. Legacy World and PHIMX001 remain unchanged.
 use crate::{Matrix666, Observation, ObservationMode, Position, World, AGENTS, CELLS, DIRECTIONS, MAX_TICKS, SIDE};
 
+pub mod checkpoint;
+pub mod social;
+
 pub const MAX_LIFESPAN: u32 = MAX_TICKS;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Error { Lifespan, UnknownSpark, AlreadyBound, Unbound, Position, Occupied, Energy, TickLimit, Generation }
