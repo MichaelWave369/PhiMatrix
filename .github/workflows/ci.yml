@@ -27,3 +27,12 @@ jobs:
             history.csv
             replay.csv
           if-no-files-found: error
+      - run: cargo +stable run --locked --release --bin continuity -- create 369 global 16 9 first.phmx
+      - run: cargo +stable run --locked --release --bin continuity -- resume first.phmx 27 resumed.phmx
+      - run: cargo +stable run --locked --release --bin continuity -- create 369 global 16 36 direct.phmx
+      - run: cargo +stable run --locked --release --bin continuity -- compare resumed.phmx direct.phmx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continuity-${{ matrix.os }}
+          path: '*.phmx'
+          if-no-files-found: error

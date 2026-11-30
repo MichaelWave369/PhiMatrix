@@ -42,3 +42,8 @@ cargo run --release --bin emergence -- replay 36
 ```
 
 See [experiment protocol](docs/emergence.md). The original CLI remains compatible. CSV is exported by stdout; full checkpoint restoration is not implemented.
+
+
+## R0.3: Continuity
+
+Save and restore the complete current world state with its experimental configuration. See [checkpoint specification](docs/continuity.md). The R0.2 CSV outputs remain unchanged.
