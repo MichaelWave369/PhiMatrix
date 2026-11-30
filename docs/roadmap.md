@@ -23,3 +23,6 @@ R0.4 adds explicit retirement, unbound identities, replacement vessels and reser
 
 
 R0.5 adds lifecycle checkpoint encoding/restore and modeled local status/transfer interactions. Next: event ledger, filesystem publication, meaningful inequality trajectories and nested topology experiments.
+
+
+R0.6 adds bounded recursive world topology, rational parent-relative clocks and directional read-only boundary summaries. Nested checkpoints, cross-world interactions, and material-inspired dynamics remain future work.
