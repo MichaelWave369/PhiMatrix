@@ -57,3 +57,7 @@ Opt-in lifecycle experiments separate stable Spark identity from replaceable ves
 ## R0.5: Interconnectedness
 
 Local status exchange, bilateral energy transfers, lifecycle checkpoint bytes and three-treatment experiments. Run `cargo run --release --bin interconnectedness`. See [protocol](docs/interconnectedness.md).
+
+## R0.6: Nested Dimensions
+
+Bounded parent-child lifecycle worlds, rational local clocks, directional summary permissions and staged deterministic stepping. Run `cargo run --release --bin nested`. See [nested topology protocol](docs/nested.md).
