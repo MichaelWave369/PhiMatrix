@@ -3,6 +3,7 @@ pub mod experiment;
 pub mod continuity;
 pub mod lifecycle;
 pub mod nested;
+pub mod material;
 pub const SIDE: usize = 6;
 pub const CELLS: usize = SIDE * SIDE * SIDE;
 pub const DIRECTIONS: usize = 6;

@@ -26,3 +26,6 @@ R0.5 adds lifecycle checkpoint encoding/restore and modeled local status/transfe
 
 
 R0.6 adds bounded recursive world topology, rational parent-relative clocks and directional read-only boundary summaries. Nested checkpoints, cross-world interactions, and material-inspired dynamics remain future work.
+
+
+R0.7 adds an opt-in material engine with structural connectivity, directional sensing, wear and repair costs. Next: adaptive policies, material persistence and integrated world-machine execution.
