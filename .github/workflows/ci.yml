@@ -42,3 +42,9 @@ jobs:
           name: transmigration-${{ matrix.os }}
           path: lifecycle.csv
           if-no-files-found: error
+      - run: cargo +stable run --locked --release --bin interconnectedness > interconnectedness.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interconnectedness-${{ matrix.os }}
+          path: interconnectedness.csv
+          if-no-files-found: error
