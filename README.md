@@ -1,0 +1,32 @@
+# ΦMatrix — The World Machine
+
+An experimental, deterministic world simulator inspired by Gnostic cosmology, recursive geometry, and the 6 → 36 → 666 construction.
+
+## R0.1: Genesis
+
+A dependency-free Rust reference engine with a finite 6×6×6 world, six axial directions, 36 ordered directional features, and a symmetric interaction matrix stored in exactly 666 independent integer coefficients. Embodied agents ("Sparks") have distinct identities and vessels. A paired experiment changes only the observation boundary.
+
+```sh
+cargo test
+cargo run --release -- 369 36
+```
+
+Arguments are an unsigned seed and a tick count (0–10000). Output is CSV. Each row reports mode, seed, ticks, harvested resource, remaining resource, vessel energy, dissipated energy, and movement count. Compare paired runs; no outcome is assumed.
+
+## Architecture
+
+| Layer | R0.1 status |
+| --- | --- |
+| Monad | Seeded world state |
+| Pleroma | Full world resource state (host only) |
+| Sophia | Deterministic initialization |
+| Demiurge | Bounded world construction and ticks |
+| Archon | Movement, occupancy, resource and energy constraints |
+| Matrix666 | Packed symmetric scoring matrix |
+| Carbon12 | Abstract vessel with 6/6/6 metadata |
+| Pneuma | Stable agent ID, separate vessel state |
+| Gnosis | Paired local versus global-cue observation experiment |
+
+These are modern engineering metaphors, not claims of ancient mathematical discovery or proof of simulation theory. Neutral carbon-12 has six protons, six neutrons and six electrons; the Spark is a software abstraction, not evidence of a spiritual property of carbon. This model is not molecular physics or conscious life.
+
+See [model specification](docs/model.md) and [roadmap](docs/roadmap.md).
