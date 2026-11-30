@@ -47,3 +47,8 @@ See [experiment protocol](docs/emergence.md). The original CLI remains compatibl
 ## R0.3: Continuity
 
 Save and restore the complete current world state with its experimental configuration. See [checkpoint specification](docs/continuity.md). The R0.2 CSV outputs remain unchanged.
+
+
+## R0.4: Transmigration
+
+Opt-in lifecycle experiments separate stable Spark identity from replaceable vessel generations. Run `cargo run --release --bin transmigration`. See [lifecycle specification](docs/transmigration.md). Legacy checkpoints remain unchanged; the new lifecycle engine is in-memory only.
