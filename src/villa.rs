@@ -9,6 +9,7 @@ pub mod orbit;
 pub mod stellar;
 pub mod catalog;
 pub mod historical;
+pub mod mechanical;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error { Range, NonFinite, Singular, UnsupportedDate, InvalidLeapSecond, Overflow, NoConvergence }

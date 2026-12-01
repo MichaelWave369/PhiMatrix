@@ -211,3 +211,7 @@ Main 973125fffd543950a613242582e383266866eecb (PR15 merged; CI 46746523138). Add
 ## R0.16 candidate — Rediscovery
 
 Main 414214731749e03ae4bae2f90de0ae891db8d526 (PR16 merged; CI 46756817063). Rechecked V01/V02/V04 catalog evidence, identified ISBN 8845028925 and inventory 5422, documented acquisition checklist, added synthetic-tested-in-CI candidate map projection calibration harness (fixed center, train/holdout, image digest). See [Rediscovery](rediscovery.md). No master images, 1858/1874 full texts or 1988 mechanism pages acquired; no real control measurements or Villa force law. REN-02/07/08 open; Empirical Reality queued.
+
+## R0.17 candidate — mechanical functional reference
+
+Parent 664cf5f27fd2953967d8792825c9f78543f6588d (PR17 merged; main CI 46758628852 was still running at initial inspection). Adds functional solar dial reference and generic exact rational gear train/phase mathematics with native CLI and test coverage. See [mechanical reference](mechanical.md). No historically attributed gear ratios or physical reconstruction; REN-02/07/08 remain blocked on missing sources. No merge until main and exact candidate head CI green. Empirical Reality remains queued.
