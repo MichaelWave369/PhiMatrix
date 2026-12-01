@@ -4,6 +4,7 @@ pub mod coordinates;
 pub mod time;
 pub mod solar;
 pub mod instrument;
+pub mod web;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error { Range, NonFinite, Singular, UnsupportedDate, InvalidLeapSecond, Overflow }

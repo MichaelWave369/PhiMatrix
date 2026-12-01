@@ -3,6 +3,16 @@
 Authority: [unaltered user mission](mission.md), SHA-256
 `24c2ba819791faa12e6cbb9da38c2484b7e167f4bd9b49793d9176a41bc9697e`.
 Current instruction > mission > bounded milestone > existing conventions.
+
+R0.9 is published as [PR9](https://github.com/MichaelWave369/PhiMatrix/pull/9),
+head `556d33b561b8f19f3831a7b298ff73a099a2eda3`, tree
+`d368c2e32629d0b1dd0833549e526a788f320eeb`. Both exact-head CI runs passed:
+[push](https://github.com/MichaelWave369/PhiMatrix/actions/runs/46718713167) and
+[PR](https://github.com/MichaelWave369/PhiMatrix/actions/runs/46718725825).
+Terminal push could not complete; the connected writer published the identical
+tested tree with a new commit SHA. The local preparation commit is retained.
+R0.10 continues on `villa/r0-10-interactive-instrument`, based on that published
+head; PR9 remains open for human merge review.
 Mission date: 2026-12-01. No Daybreak Defense Factory is used.
 
 ## Live starting audit
@@ -27,13 +37,13 @@ Phase status is **partial**, not complete merely because a PR/test passes.
 | ID / phase | Evidence delivered in R0.9 | Outstanding acceptance | State |
 | --- | --- | --- | --- |
 | REN-01 Foundation | Validated locations; three equidistant projections/inverses; singularity handling; sky coordinate conversion; existing mean-clock/daylight compatibility | Independent broader sky/projection fixtures; historical metric/meridian calibration | IMPLEMENTED, TESTED; external sidereal fixtures REFERENCE_VALIDATED |
-| REN-02 Rediscovery | [20-source register](sources.json); complete Marconi/Matucci PDF recovered; bibliographic contradictions and archive leads | Full-resolution masters, map-region transcription, Villa full texts, manuscripts, clock gear description | PARTIAL RESEARCH |
+| REN-02 Rediscovery | [21-source register](sources.json); two unmodified image derivatives with checked hashes and title-region transcriptions; complete Marconi/Matucci PDF recovered; contradictions and archive leads | Full-resolution masters, complete legend/table transcription, Villa full texts, manuscripts, clock gear description | PARTIAL RESEARCH |
 | REN-03 Chronometry | Gregorian/Julian conversion, JD/MJD, leap labels, UTC↔TAI, TT, supplied DUT1→UT1, approximate GMST/GAST, signed rational tick mapping | Civil-time history, measured EOP ingestion, clock mechanism, external ecosystem adapters | IMPLEMENTED, TESTED; scoped fixtures REFERENCE_VALIDATED |
 | REN-04 Helios | Solar coordinates, equation of time, altitude/azimuth, solar clocks, twilight, event roots, polar states, terminator boundaries | Seasonal-event solver; broader ephemeris grid; high precision / atmospheric modes | IMPLEMENTED, TESTED; NREL sample REFERENCE_VALIDATED |
 | REN-05 Stellarium | Supplied-coordinate horizontal conversion and supplied-angle hour angle | Licensed star data, epochs, precession, catalog proper motion, constellation boundaries | PARTIAL IMPLEMENTATION |
 | REN-06 Mechanica | No orbital implementation in R0.9 | Planetary elements/ephemerides, event validation, controlled gravity | DEFERRED |
 | REN-07 Fluidale | Historical title/catalog lead and explicit claim boundary | Original text and mathematical specification; isolated reproducible model only when warranted | BLOCKED ON SOURCE EVIDENCE |
-| REN-08 Cosmographia | Executable JSON snapshot CLI, versioned contract | Responsive interactive instrument, archival overlays, keyboard/touch, offline UI | CLI IMPLEMENTED, TESTED |
+| REN-08 Cosmographia | Rust-backed responsive local instrument, real coastlines/illumination, rotatable rings, time navigation, observers, JSON replay, original-image pan/zoom and keyboard/touch controls | Faithful clock gearing, catalog constellations, planetary/experimental modes and calibrated archival overlays | IMPLEMENTED, TESTED; local browser/native integration INTEGRATED |
 | REN-09 Unification | Inspected PhiMatrix `nested::Rate`, `Nested::request`, directional permissions and existing checkpoints; stateless additive reference module | Inspect each external repo before any adapter; versioned integration/replay tests | INTERNAL MODULE INTEGRATED; EXTERNAL ADAPTERS DEFERRED |
 
 ## R0.9 bounded increment / implementation receipt
@@ -79,3 +89,38 @@ are removed or treated as satisfied by a prototype. Human release ownership reta
 4. Add reference-validated modern celestial/Keplerian layers in isolated increments.
 5. Hand candidate, controlling mission, fixtures, retained limits and receipts to
    human/independent review. No claim of independent proving-ground verification.
+
+## R0.10 bounded increment / verification receipt
+
+Branch: `villa/r0-10-interactive-instrument`, parent published R0.9 head
+`556d33b561b8f19f3831a7b298ff73a099a2eda3`. Adds the loopback native service,
+responsive browser instrument, 134 real coastline geometries, both retained map
+images, explicit source regions, full control and session replay checks. No application
+dependencies added. See [run and contract guide](instrument.md).
+
+Local result: 67 Rust tests passed (64 unit + 3 independent-reference tests);
+Python native HTTP and source checks passed; 21 records and 8 file digests verified.
+Chromium 158.0.8127.88 passed 12 behavior groups, including real saved-session
+replay, export/import, three projections, polar seasons, ring controls, keyboard,
+touch-emulated zoom and 390px/320px layouts without horizontal overflow. No browser
+errors or non-loopback resource requests were observed.
+
+A first browser check failed because its string regex expected a specific CSS
+whitespace serialization. The retained harness now asserts the actual DOM matrix
+translation equals [30,20], preserving the intended coordinate check. The product
+pan behavior was correct; no acceptance test was removed. Initial local browser
+launcher/CDN setup was unavailable; a separate downloaded headless Chromium was
+used for verification. No browser dependency is added to the product.
+
+Candidate handoff: unaltered mission/hash, all acceptance rows, original R0.8
+reference, fixture digests, runtime checks, browser receipt and declared unresolved
+research are retained. These remain implementer-executed checks; independent
+proving-ground verification and human merge/release review are outstanding.
+
+New research: Google digitized-catalog copies of the 1874 Venus booklet report
+79 and 80 pages; direct acquisition returned HTTP429. The 1872 land-reclamation
+proposal is V21. These are catalog discoveries, not recovered full text.
+
+Next safe increments: add bounded, independently checked Keplerian positions and
+seasonal-event calculations; recover full-resolution legends and the clock
+mechanism; inspect external repositories before defining any adapter.

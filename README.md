@@ -82,3 +82,14 @@ is versioned JSON. See the [mission tracker](docs/renaissance/tracker.md),
 [accuracy and independent fixtures](docs/renaissance/validation.md) and
 [historical source register](docs/renaissance/sources.json). Historical mechanics
 and the electromagnetic-fluid hypothesis are not yet reconstructed.
+
+Run the offline-capable interactive instrument locally:
+
+```sh
+cargo run --locked --release --bin villa_web
+```
+
+Open `http://127.0.0.1:8369`. It includes three projections, native solar and
+sidereal calculations, forward/reverse time navigation, rotatable rings, session
+export/import and the two preserved historical map images. See the
+[instrument controls and verification](docs/renaissance/instrument.md).

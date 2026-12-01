@@ -56,6 +56,9 @@ jobs:
           if-no-files-found: error
       - run: cargo +stable run --locked --release --bin carbon12 > carbon12.csv
       - run: cargo +stable run --locked --release --bin villa -- snapshot 2452930.312847222 39.742476 -105.1786 67 > villa.json
+      - run: cargo +stable build --locked --bin villa_web
+      - run: python tools/check_villa_http.py
+      - run: python tools/check_villa_sources.py
       - uses: actions/upload-artifact@v4
         with:
           name: carbon12-${{ matrix.os }}
