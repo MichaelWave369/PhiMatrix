@@ -215,3 +215,7 @@ Main 414214731749e03ae4bae2f90de0ae891db8d526 (PR16 merged; CI 46756817063). Rec
 ## R0.17 candidate — mechanical functional reference
 
 Parent 664cf5f27fd2953967d8792825c9f78543f6588d (PR17 merged; main CI 46758628852 was still running at initial inspection). Adds functional solar dial reference and generic exact rational gear train/phase mathematics with native CLI and test coverage. See [mechanical reference](mechanical.md). No historically attributed gear ratios or physical reconstruction; REN-02/07/08 remain blocked on missing sources. No merge until main and exact candidate head CI green. Empirical Reality remains queued.
+
+### R0.17 repair — canonical rational ratios
+
+PR18 initial head `3e7d884ef0303911dcc9f17e884f8185b8ae0a11`: [CI 46759022140](https://github.com/MichaelWave369/PhiMatrix/actions/runs/46759022140) failed Ubuntu `exact_ratios_and_reverse` (78/79 passed); Windows cancelled by fail-fast. Incoming gear ratios were not reduced before cross-cancellation, producing 5/60 rather than canonical 1/12. Repair reduces each incoming mesh before multiplying, retaining all assertions and checked overflow; adds exhaustive bounded single/compound mesh invariant tests. Original failure retained. Require new exact-head CI and green main before merging.

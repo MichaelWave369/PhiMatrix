@@ -10,7 +10,10 @@ impl Ratio {
     pub fn numerator(self)->i128 { self.numerator }
     pub fn denominator(self)->i128 { self.denominator }
     fn multiply(self,n:i128,d:i128)->Result<Self,Error>{
-        // Cross-cancel before multiplication; the denominator stays positive.
+        // Reduce the incoming mesh first, then cross-cancel two canonical fractions.
+        // This preserves a positive denominator and coprime numerator/denominator.
+        let g=gcd(n.unsigned_abs(),d as u128) as i128;
+        let (n,d)=(n/g,d/g);
         let a=gcd(self.numerator.unsigned_abs(),d as u128) as i128;
         let b=gcd(n.unsigned_abs(),self.denominator as u128) as i128;
         let numerator=(self.numerator/a).checked_mul(n/b).ok_or(Error::Overflow)?;
@@ -91,6 +94,23 @@ mod tests{
         let internal=ideal_train(&[mesh(12,48,true)]).unwrap();
         assert_eq!(internal.phase(1,1),Ok((1,4)));
         assert_eq!(Ratio::identity().phase(i64::MIN,1),Ok((0,1)));
+    }
+    #[test] fn canonical_mesh_and_compound_invariants(){
+        for driver in 1..=36 {
+            for driven in 1..=48 {
+                for internal in [false,true] {
+                    if internal && driven<=driver { continue; }
+                    let r=ideal_train(&[mesh(driver,driven,internal)]).unwrap();
+                    assert!(r.denominator()>0);
+                    assert_eq!(gcd(r.numerator().unsigned_abs(),r.denominator() as u128),1);
+                    let signed=i128::from(driver)*if internal {1} else {-1};
+                    assert_eq!(r.numerator()*i128::from(driven),signed*r.denominator());
+                    let two=ideal_train(&[mesh(driver,driven,internal),mesh(driven,driver,false)]).unwrap();
+                    assert_eq!((two.numerator(),two.denominator()),(if internal {-1} else {1},1));
+                }
+            }
+        }
+        assert_eq!(ideal_train(&[mesh(10000,10000,false);16]),Ok(Ratio::identity()));
     }
     #[test] fn validation_and_overflow(){
         assert_eq!(ideal_train(&[mesh(0,10,false)]),Err(Error::Range));
