@@ -19,17 +19,48 @@
       "rights": "LOC free-use map collection; credit Library of Congress, Geography and Map Division; item-specific assessment retained.",
       "notes": [
         "Circular south-polar projection, mountain ring, constellation ring and six figures documented by LOC. Projection metric and historical prime meridian not yet calibrated.",
-        "Full-resolution retrieval attempted via LOC item/IIIF endpoints: HTTP 403/503. Original image NOT preserved in this increment."
+        "Full-resolution retrieval attempted via LOC item/IIIF endpoints: HTTP 403/503. Original image NOT preserved in this increment.",
+        "R0.10 recovers the earlier saved derivative byte-for-byte; original full-resolution acquisition remains outstanding. Small body text is not transcribed reliably at this resolution."
       ],
       "authors": [
         "Ignazio Villa"
       ],
       "accessed_utc": "2026-12-01",
-      "original_text_recovered": false,
-      "transcription_status": "NOT_STARTED",
-      "translation_status": "NOT_STARTED",
-      "transcriptions": [],
-      "preserved_files": []
+      "original_text_recovered": true,
+      "transcription_status": "TITLE_EXCERPTS_VISUALLY_TRANSCRIBED",
+      "translation_status": "TITLE_EXCERPTS_TRANSLATED",
+      "transcriptions": [
+        {
+          "classification": "HISTORICAL_SOURCE",
+          "region_pixels": [
+            145,
+            30,
+            1620,
+            88
+          ],
+          "image_dimensions": [
+            1761,
+            2048
+          ],
+          "text_original": "NUOVO PLANISFERIO COSMOGRAFICO OROGRAFICO UNIVERSALE",
+          "translation_en": "New universal cosmographic and orographic planisphere.",
+          "confidence": "HIGH_VISUAL; title excerpt only, not a full legend transcription",
+          "translator": "Computational collaborator, 2026-12-01",
+          "unreadable_text": "Small operating instructions and tables remain untranscribed; no missing words supplied."
+        }
+      ],
+      "preserved_files": [
+        {
+          "path": "web/villa/assets/villa-terrestrial-1858.jpg",
+          "sha256": "e4257efcf95d4e01b2ec09aac17fafac73556a12000ee70df38c5ebc8268c31d",
+          "size_bytes": 1272325,
+          "pixel_dimensions": [
+            1761,
+            2048
+          ],
+          "status": "Preserved unmodified derivative from an earlier user-supplied map image; not a master scan."
+        }
+      ]
     },
     {
       "id": "V02",
@@ -48,17 +79,49 @@
       "rights": "LOC map collection free-use statement; credit Library of Congress, Geography and Map Division.",
       "notes": [
         "Catalog title spelling preserved, not silently corrected to elettro-magnetica. Catalog title is not a verified transcription of the printed legend.",
-        "LOC lists planetary-properties table. Wikimedia mirror lists JPEG 16364 by 10336, 36185975 bytes. Download attempted, HTTP 403. TIFF/JP2 originals remain unrecovered."
+        "LOC lists planetary-properties table. Wikimedia mirror lists JPEG 16364 by 10336, 36185975 bytes. Download attempted, HTTP 403. TIFF/JP2 originals remain unrecovered.",
+        "R0.10 recovers the earlier saved derivative byte-for-byte; original full-resolution acquisition remains outstanding. Small body text is not transcribed reliably at this resolution.",
+        "Retained image visibly reads ELETTRO-MAGNETICA, whereas LOC catalog title is transcribed as Elettro-Magnetiga; both records retained explicitly."
       ],
       "authors": [
         "Ignazio Villa"
       ],
       "accessed_utc": "2026-12-01",
-      "original_text_recovered": false,
-      "transcription_status": "NOT_STARTED",
-      "translation_status": "NOT_STARTED",
-      "transcriptions": [],
-      "preserved_files": []
+      "original_text_recovered": true,
+      "transcription_status": "TITLE_EXCERPTS_VISUALLY_TRANSCRIBED",
+      "translation_status": "TITLE_EXCERPTS_TRANSLATED",
+      "transcriptions": [
+        {
+          "classification": "HISTORICAL_SOURCE",
+          "region_pixels": [
+            80,
+            12,
+            2005,
+            54
+          ],
+          "image_dimensions": [
+            2048,
+            1293
+          ],
+          "text_original": "IPOTESI RELATIVA ALLA SVILUPPATA ORIGINE DEL CREATO SULLA TEORIA FLUIDALE ELETTRO-MAGNETICA",
+          "translation_en": "Hypothesis concerning the developed origin of Creation according to the fluidal electromagnetic theory.",
+          "confidence": "HIGH_VISUAL; title excerpt only, not a full legend transcription",
+          "translator": "Computational collaborator, 2026-12-01",
+          "unreadable_text": "Small operating instructions and tables remain untranscribed; no missing words supplied."
+        }
+      ],
+      "preserved_files": [
+        {
+          "path": "web/villa/assets/villa-celestial-1858.jpg",
+          "sha256": "c7a249abc4e4362f4c3453c175e92ae76c0a6604ed962c63bf0c19bcdf8d7067",
+          "size_bytes": 1196683,
+          "pixel_dimensions": [
+            2048,
+            1293
+          ],
+          "status": "Preserved unmodified derivative from an earlier user-supplied map image; not a master scan."
+        }
+      ]
     },
     {
       "id": "V03",
@@ -122,7 +185,11 @@
       "date_year": 1874,
       "date_certain": true,
       "identifiers": {
-        "catalog_record": "sdiaf_TO01181875"
+        "catalog_record": "sdiaf_TO01181875",
+        "google_books_copies": [
+          "5KZJThD84BIC",
+          "9CcCut-3AW4C"
+        ]
       },
       "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
       "institution": "BiblioToscana",
@@ -130,7 +197,8 @@
       "rights": "Historical text public domain; scan not acquired.",
       "notes": [
         "Milano: Stabilimento tipografico A. Zanaboni. Museum V04 points to pp.69–76.",
-        "Independent contemporary bibliography (Il Buonarroti) gives 79 pages; Houzeau/Lancaster bibliography gives 80. Pagination unresolved; no pages transcribed."
+        "Independent contemporary bibliography (Il Buonarroti) gives 79 pages; Houzeau/Lancaster bibliography gives 80. Pagination unresolved; no pages transcribed.",
+        "Digitized public-domain listings located at Google Play for 79- and 80-page copies; metadata/byte download attempts recorded separately. Full text remains unacquired."
       ],
       "authors": [
         "Ignazio Villa"
@@ -521,6 +589,34 @@
       ],
       "identifiers": {},
       "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V21",
+      "title_original": "Proposta sociale avente un fondo di lire 50 millioni per le generali operazioni dell’agro romano",
+      "date_display": "1872",
+      "date_year": 1872,
+      "date_certain": true,
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {
+        "google_books": "rQhVAAAAcAAJ",
+        "pages_reported": 96
+      },
+      "url": "https://play.google.com/store/books/details/Ignazio_Villa_Proposta_sociale_avente_un_fondo_di?id=rQhVAAAAcAAJ",
+      "institution": "Google Books / Google Play digitized catalog",
+      "evidence_kind": "DIGITIZED_BOOK_CATALOG",
+      "rights": "Historical original public domain; no scan bytes recovered.",
+      "notes": [
+        "Publisher catalog identifies Tipogr. d. Salvi. Subject includes land reclamation, hydraulics, port, Tiber canalization and associated railway.",
+        "Google lists V05 as two digitized copies: IDs 5KZJThD84BIC (79 pages) and 9CcCut-3AW4C (80 pages). Do not collapse pagination without inspecting scans."
+      ],
       "accessed_utc": "2026-12-01",
       "original_text_recovered": false,
       "transcription_status": "NOT_STARTED",
