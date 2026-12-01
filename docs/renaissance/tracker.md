@@ -203,3 +203,7 @@ R0.12 main eab39aacaa631af4d1bff842277d1e519699ab1e green (46743339916). REN-05:
 ## R0.14 candidate — celestial instrument
 
 Main f56c319a4d0706ce684f997d3a0ac2b9f66374e9 (PR14 merged; CI 46745080398). Adds optional local catalog startup, Rust horizon snapshot, interactive chart and constellation-label filter; see [celestial instrument](celestial.md). Missing or singular input explicitly unavailable; supplied data not authenticated by HTTP. Catalog acquisition and real-star validation remain outstanding; browser rendering not independently executed. All Renaissance phases remain tracked; Empirical Reality queued.
+
+## R0.15 candidate — historical sky reference
+
+Main 973125fffd543950a613242582e383266866eecb (PR15 merged; CI 46746523138). Adds explicit local mean solar time/calendar conversion, paired stellar observation comparison and common-frame proper motion, Delta T endpoint sensitivity, native TSV CLI and synthetic analytic tests. See [historical sky](historical-sky.md). Modern approximation only: no original observations, actual catalog acquisition, historical time-scale reference validation or calibrated Villa reconstruction. Remaining REN-02/05/07/08/09 criteria open. Empirical Reality stays queued.
