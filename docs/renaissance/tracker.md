@@ -207,3 +207,7 @@ Main f56c319a4d0706ce684f997d3a0ac2b9f66374e9 (PR14 merged; CI 46745080398). Add
 ## R0.15 candidate — historical sky reference
 
 Main 973125fffd543950a613242582e383266866eecb (PR15 merged; CI 46746523138). Adds explicit local mean solar time/calendar conversion, paired stellar observation comparison and common-frame proper motion, Delta T endpoint sensitivity, native TSV CLI and synthetic analytic tests. See [historical sky](historical-sky.md). Modern approximation only: no original observations, actual catalog acquisition, historical time-scale reference validation or calibrated Villa reconstruction. Remaining REN-02/05/07/08/09 criteria open. Empirical Reality stays queued.
+
+## R0.16 candidate — Rediscovery
+
+Main 414214731749e03ae4bae2f90de0ae891db8d526 (PR16 merged; CI 46756817063). Rechecked V01/V02/V04 catalog evidence, identified ISBN 8845028925 and inventory 5422, documented acquisition checklist, added synthetic-tested-in-CI candidate map projection calibration harness (fixed center, train/holdout, image digest). See [Rediscovery](rediscovery.md). No master images, 1858/1874 full texts or 1988 mechanism pages acquired; no real control measurements or Villa force law. REN-02/07/08 open; Empirical Reality queued.
