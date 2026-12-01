@@ -309,6 +309,39 @@ pub fn illumination_boundary(
     Ok(points)
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Season {
+    MarchEquinox,
+    JuneSolstice,
+    SeptemberEquinox,
+    DecemberSolstice,
+}
+/// Low-precision seasonal longitude crossing in UT1, not a high-precision almanac.
+pub fn season(year: i32, which: Season) -> Result<JulianDate, Error> {
+    if !(1800..=2200).contains(&year) {
+        return Err(Error::UnsupportedDate);
+    }
+    let (month, target) = match which {
+        Season::MarchEquinox => (3, 0.),
+        Season::JuneSolstice => (6, 90.),
+        Season::SeptemberEquinox => (9, 180.),
+        Season::DecemberSolstice => (12, 270.),
+    };
+    let start = Date::new(year, month, 15, Calendar::Gregorian)?.midnight();
+    let mut lo = 0.;
+    let mut hi = 10. * SECONDS_PER_DAY;
+    for _ in 0..32 {
+        let mid = (lo + hi) / 2.;
+        let longitude = solar_coordinates(start.shift_seconds(mid)?)?.ecliptic_longitude_deg;
+        if signed_degrees(longitude - target) < 0. {
+            lo = mid;
+        } else {
+            hi = mid;
+        }
+    }
+    start.shift_seconds((lo + hi) / 2.)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

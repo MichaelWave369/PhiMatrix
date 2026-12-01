@@ -41,6 +41,31 @@ const { chromium } = require('playwright');
     await page.selectOption('#projection', '2'); await settled();
     assert((await page.locator('#coastline path').count()) > 100);
     checks.push('all three projections');
+    await page.locator('#orbits-panel summary').click();
+    await page.waitForFunction(() => document.querySelectorAll('#orbit-table tr').length === 8);
+    assert.equal(await page.locator('#inner-orbits path').count(), 4);
+    assert.equal(await page.locator('#outer-orbits path').count(), 4);
+    for (const selector of ['#inner-orbits', '#outer-orbits']) {
+      const painted = await page.locator(selector).evaluate(async svg => {
+        const copy = svg.cloneNode(true); copy.setAttribute('width', '320'); copy.setAttribute('height', '320');
+        const text = new XMLSerializer().serializeToString(copy), image = new Image();
+        await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(text); });
+        const canvas = document.createElement('canvas'); canvas.width = canvas.height = 320;
+        const context = canvas.getContext('2d'); context.drawImage(image, 0, 0, 320, 320);
+        const rgba = context.getImageData(0, 0, 320, 320).data; let count = 0;
+        for (let i = 3; i < rgba.length; i += 4) if (rgba[i] > 0) count++;
+        return count;
+      });
+      assert(painted > 1000, `${selector} must paint visible orbital geometry, got ${painted} pixels`);
+    }
+    assert.equal(await page.locator('#season-list > div').count(), 4);
+    await page.locator('#date').fill('2100-06-21'); await page.locator('#date').dispatchEvent('change');
+    await page.waitForFunction(() => document.getElementById('orbit-status').textContent.includes('supports 1800'));
+    assert.equal(await page.locator('#orbit-table tr').count(), 0);
+    await page.locator('#date').fill('2026-06-21'); await page.locator('#date').dispatchEvent('change');
+    await page.waitForFunction(() => document.querySelectorAll('#orbit-table tr').length === 8);
+    await page.screenshot({ path: path.join(receipts, 'villa-r0-11-orbits.png'), fullPage: true });
+    checks.push('native eight-body orbital views paint pixels; four seasonal crossings; unsupported planetary range clears measurements');
     const firstTarget = await page.locator('#target-altitude').textContent();
     await page.locator('#target-ra').fill('100'); await page.locator('#target-ra').dispatchEvent('change');
     await page.waitForFunction(before => document.getElementById('target-altitude').textContent !== before, firstTarget);
@@ -121,7 +146,7 @@ const { chromium } = require('playwright');
     await touchContext.close(); checks.push('touch-emulated zoom control');
     assert.deepEqual(errors, []); assert.deepEqual(remoteRequests, []);
     checks.push('no browser errors; no external network requests needed');
-    await fs.writeFile(path.join(receipts, 'villa-r0-10-browser.json'), JSON.stringify({ passed: true, checks, errors, remoteRequests, browserVersion: browser.version() }, null, 2) + '\n');
+    await fs.writeFile(path.join(receipts, process.env.VILLA_BROWSER_RECEIPT || 'villa-r0-10-browser.json'), JSON.stringify({ passed: true, checks, errors, remoteRequests, browserVersion: browser.version() }, null, 2) + '\n');
     console.log(JSON.stringify({ passed: true, checks, browserVersion: browser.version() }));
   } finally { if (browser) await browser.close(); server.kill(); }
 })().catch(error => { console.error(error); process.exit(1); });

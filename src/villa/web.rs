@@ -214,6 +214,27 @@ pub fn instrument_json(query: &str) -> Result<String, Error> {
         projected(projection,observer),projected(projection,snapshot.sun.subsolar_point),
         projected(projection,Location::new(dec,signed_degrees(ra-snapshot.sidereal.apparent_deg))?),
         ra,dec,target.altitude_deg,target_az,hour,epoch.value(),tick,rate));
+    json.pop();
+    let planetary=match super::orbit::snapshot_json(snapshot.tt) {
+        Ok(body)=>body,
+        Err(Error::UnsupportedDate)=>"{\"available\":false,\"reason\":\"JPL fitted model supports 1800-01-01 through 2050-01-01 TDB\"}".into(),
+        Err(error)=>return Err(error),
+    };
+    let (date, _) = instant.to_calendar(super::time::Calendar::Gregorian)?;
+    let mut seasons = Vec::new();
+    for which in [
+        super::solar::Season::MarchEquinox,
+        super::solar::Season::JuneSolstice,
+        super::solar::Season::SeptemberEquinox,
+        super::solar::Season::DecemberSolstice,
+    ] {
+        let jd = super::solar::season(date.year(), which)?;
+        seasons.push(format!(
+            "{{\"event\":\"{which:?}\",\"ut1_jd\":{:.12}}}",
+            jd.value()
+        ));
+    }
+    json.push_str(&format!(",\"planetary\":{planetary},\"planetary_time_assumption\":\"TT approximates TDB; millisecond periodic terms omitted\",\"seasonal_events\":[{}]}}",seasons.join(",")));
     Ok(json)
 }
 

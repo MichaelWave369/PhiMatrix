@@ -93,3 +93,8 @@ Open `http://127.0.0.1:8369`. It includes three projections, native solar and
 sidereal calculations, forward/reverse time navigation, rotatable rings, session
 export/import and the two preserved historical map images. See the
 [instrument controls and verification](docs/renaissance/instrument.md).
+
+R0.11 adds JPL fitted Keplerian positions for eight bodies, separate inner/outer
+orbital views, approximate seasonal crossings and coarse Venus-alignment
+experiments. Run `cargo run --release --bin villa_orbit -- snapshot 2451545`.
+See [orbital frames, accuracy and independent event checks](docs/renaissance/orbits.md).
