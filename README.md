@@ -66,3 +66,19 @@ Bounded parent-child lifecycle worlds, rational local clocks, directional summar
 ## R0.7: Carbon12 material dynamics
 
 Six-vertex structural graphs, wear, sensor degradation, energy-costed repair and paired material experiments. Run `cargo run --release --bin carbon12`. See [material protocol](docs/carbon12.md).
+
+## Villa Engine — Operation Renaissance
+
+The additive Villa reference engine preserves the historical instruments separately
+from modern astronomical calculations. R0.9 supplies calendars, explicit time scales,
+sidereal time, solar coordinates, twilight, sunrise/sunset and spherical projections.
+
+```sh
+cargo run --release --bin villa -- snapshot 2452930.312847222 39.742476 -105.1786 67
+```
+
+Arguments are UT1 Julian date, latitude, east longitude and TT−UT1 seconds. Output
+is versioned JSON. See the [mission tracker](docs/renaissance/tracker.md),
+[accuracy and independent fixtures](docs/renaissance/validation.md) and
+[historical source register](docs/renaissance/sources.json). Historical mechanics
+and the electromagnetic-fluid hypothesis are not yet reconstructed.

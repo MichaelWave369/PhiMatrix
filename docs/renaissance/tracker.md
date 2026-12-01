@@ -1,0 +1,81 @@
+# Φ Operation Renaissance — durable mission tracker
+
+Authority: [unaltered user mission](mission.md), SHA-256
+`24c2ba819791faa12e6cbb9da38c2484b7e167f4bd9b49793d9176a41bc9697e`.
+Current instruction > mission > bounded milestone > existing conventions.
+Mission date: 2026-12-01. No Daybreak Defense Factory is used.
+
+## Live starting audit
+
+- Main: `722cabf84a4ab70d75b7cadb10f6752c5f3c53df`.
+- [PR8](https://github.com/MichaelWave369/PhiMatrix/pull/8): merged 2026-12-01;
+  published head `99e307dc6781c4e96787c50298d0cec05ad8f3ea`.
+- [Exact-head CI](https://github.com/MichaelWave369/PhiMatrix/actions/runs/46708326090):
+  Ubuntu and Windows both successful. [Merge CI](https://github.com/MichaelWave369/PhiMatrix/actions/runs/46710248482) successful.
+- Local baseline: 52 tests passed on Rust 1.91.1, Linux x86_64.
+- No AGENTS.md in this repository, no repository rulesets returned, main reports
+  unprotected. The integration cannot read the administrative protection endpoint.
+  Technical push/admin capability is not standing human merge authorization. Work
+  is published as reviewable PRs; no bypass or automatic merge is assumed.
+
+## Acceptance register
+
+Phase status is **partial**, not complete merely because a PR/test passes.
+`IMPLEMENTED`, `TESTED`, `REFERENCE_VALIDATED`, `HISTORICALLY_RECONSTRUCTED` and
+`INTEGRATED` are distinct evidence states, scoped below.
+
+| ID / phase | Evidence delivered in R0.9 | Outstanding acceptance | State |
+| --- | --- | --- | --- |
+| REN-01 Foundation | Validated locations; three equidistant projections/inverses; singularity handling; sky coordinate conversion; existing mean-clock/daylight compatibility | Independent broader sky/projection fixtures; historical metric/meridian calibration | IMPLEMENTED, TESTED; external sidereal fixtures REFERENCE_VALIDATED |
+| REN-02 Rediscovery | [20-source register](sources.json); complete Marconi/Matucci PDF recovered; bibliographic contradictions and archive leads | Full-resolution masters, map-region transcription, Villa full texts, manuscripts, clock gear description | PARTIAL RESEARCH |
+| REN-03 Chronometry | Gregorian/Julian conversion, JD/MJD, leap labels, UTC↔TAI, TT, supplied DUT1→UT1, approximate GMST/GAST, signed rational tick mapping | Civil-time history, measured EOP ingestion, clock mechanism, external ecosystem adapters | IMPLEMENTED, TESTED; scoped fixtures REFERENCE_VALIDATED |
+| REN-04 Helios | Solar coordinates, equation of time, altitude/azimuth, solar clocks, twilight, event roots, polar states, terminator boundaries | Seasonal-event solver; broader ephemeris grid; high precision / atmospheric modes | IMPLEMENTED, TESTED; NREL sample REFERENCE_VALIDATED |
+| REN-05 Stellarium | Supplied-coordinate horizontal conversion and supplied-angle hour angle | Licensed star data, epochs, precession, catalog proper motion, constellation boundaries | PARTIAL IMPLEMENTATION |
+| REN-06 Mechanica | No orbital implementation in R0.9 | Planetary elements/ephemerides, event validation, controlled gravity | DEFERRED |
+| REN-07 Fluidale | Historical title/catalog lead and explicit claim boundary | Original text and mathematical specification; isolated reproducible model only when warranted | BLOCKED ON SOURCE EVIDENCE |
+| REN-08 Cosmographia | Executable JSON snapshot CLI, versioned contract | Responsive interactive instrument, archival overlays, keyboard/touch, offline UI | CLI IMPLEMENTED, TESTED |
+| REN-09 Unification | Inspected PhiMatrix `nested::Rate`, `Nested::request`, directional permissions and existing checkpoints; stateless additive reference module | Inspect each external repo before any adapter; versioned integration/replay tests | INTERNAL MODULE INTEGRATED; EXTERNAL ADAPTERS DEFERRED |
+
+## R0.9 bounded increment / implementation receipt
+
+Branch: `villa/r0-9-chronometry-helios`, based on audited main. Added modules under
+`src/villa/`, `villa snapshot` CLI, independently sourced fixtures and this archive.
+No third-party Rust dependencies, migrations or existing checkpoint changes.
+Compatibility: R0.8 function signatures/behavior retained; new error cases are additive.
+Rollback: revert the scoped PR; original integer engine files are unchanged.
+
+Local checks and source details: [validation protocol](validation.md). Local validation: 65 tests passed (62 unit + 3 independent-reference integration),
+all 15 original/new CI-equivalent commands passed, JSON snapshot parsed, and resumed
+legacy checkpoint bytes equal uninterrupted checkpoint bytes. Exact publication SHA, PR and CI receipt
+will be recorded with the published increment and carried into the next checkpoint.
+These checks were executed by the implementing collaborator, not an independent reviewer.
+
+Scope boundaries are inherited from the mission's incremental execution and resource
+management instructions. All unfinished requirements remain in this register; none
+are removed or treated as satisfied by a prototype. Human release ownership retained.
+
+## Historical questions / contradictions
+
+1. Which mathematical projection and prime meridian did each Villa edition use?
+   LOC says south polar; a dealer says stereographic. Equidistant is only our modern
+   comparison mode until scales can be calibrated from the original.
+2. V19's catalog year 1821 conflicts with the author's life dates; title-page inspection
+   is needed. V12 is a distinct 1888 work, not an automatic correction.
+3. V06 is approximately dated; 1874/1879 institutional dates reported by a dealer
+   need independent confirmation. Do not call Venus transits solar eclipses.
+4. V09's PDF filename ends in `-3`, but the article prints DOI `-2`; exact download
+   locator and printed identity are both preserved.
+5. A catalog title does not specify a force law. Fluidal equations, constants and
+   predictions have not been recovered. No Villa-attributed dynamics are fabricated.
+6. Full-resolution LOC/IIIF and Wikimedia downloads encountered 403/503; a surviving
+   metadata record is not an acquired scan. Rights for dealer images remain separate.
+
+## Next executable work
+
+1. Publish R0.9 and verify exact-head Ubuntu/Windows CI; retain all failures if any.
+2. Build a responsive local instrument driven by the Rust snapshot contract; verify
+   desktop/mobile controls, temporal scrubbing, import/export and offline assets.
+3. Recover originals and transcribe cited image regions; calibrate historical rings.
+4. Add reference-validated modern celestial/Keplerian layers in isolated increments.
+5. Hand candidate, controlling mission, fixtures, retained limits and receipts to
+   human/independent review. No claim of independent proving-ground verification.
