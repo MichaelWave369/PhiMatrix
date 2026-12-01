@@ -238,7 +238,56 @@ pub fn instrument_json(query: &str) -> Result<String, Error> {
     Ok(json)
 }
 
+
+/// Observer-centered geometric horizon disk. North up, east right, zenith center.
+/// The user-supplied catalog is not independently authenticated by the HTTP service.
+fn celestial_json(query: &str, catalog: Option<&[super::catalog::Star]>) -> Result<String, Error> {
+    let Some(stars) = catalog else {
+        return Ok(r#"{"available":false,"reason":"No local stellar catalog loaded"}"#.into());
+    };
+    let q = query_map(query)?;
+    let epoch = JulianDate::from_f64(number(&q,"epoch",2458913.375)?)?;
+    let instant = RationalClock::new(epoch,integer(&q,"rate",1)?,5)?.at_tick(integer(&q,"tick",0)?)?;
+    let observer = Location::new(number(&q,"lat",43.77)?,number(&q,"lon",11.25)?)?;
+    let tt = instant.shift_seconds(number(&q,"dt",69.2)?)?;
+    let gmst = super::time::sidereal_time(instant,tt)?.mean_deg;
+    // At a geographic pole, azimuth is undefined in the existing coordinate contract.
+    if observer.latitude_deg().abs()==90. {
+        return Ok(r#"{"available":false,"reason":"Azimuth undefined at geographic pole"}"#.into());
+    }
+    let mut visible = Vec::new();
+    for star in stars {
+        let o = match star.observe(tt,observer,gmst) {
+            Ok(o)=>o,
+            Err(Error::UnsupportedDate)=>return Ok(r#"{"available":false,"reason":"Stellar model outside supported epoch"}"#.into()),
+            Err(Error::Singular)=>continue,
+            Err(e)=>return Err(e),
+        };
+        let alt=o.horizontal.altitude_deg;
+        if alt < 0. { continue; }
+        let radius=(90.-alt)/90.;
+        let (x,y)=match o.horizontal.azimuth_deg {
+            Some(az)=>(radius*az.to_radians().sin(),radius*az.to_radians().cos()),
+            None if radius.abs()<1e-12=>(0.,0.),
+            None=>continue,
+        };
+        visible.push((star,x,y,alt,o.hour_angle_deg));
+    }
+    visible.sort_by(|a,b|a.0.magnitude.total_cmp(&b.0.magnitude).then(a.0.id.cmp(&b.0.id)));
+    let count=visible.len();
+    let mut rows=Vec::new();
+    for (s,x,y,alt,h) in visible.into_iter().take(1000) {
+        // The catalog parser rejects control characters. Escape JSON metacharacters.
+        let name=s.name.replace('\\',"\\\\").replace('"',"\\\"");
+        rows.push(format!(r#"{{"id":{},"name":"{}","constellation":"{}","mag":{},"x":{:.8},"y":{:.8},"altitude_deg":{:.8},"hour_angle_deg":{:.8}}}"#,s.id,name,s.constellation,s.magnitude,x,y,alt,h));
+    }
+    Ok(format!(r#"{{"available":true,"provenance":"USER_SUPPLIED_UNVERIFIED","frame":"mean equator/equinox of date; geometric horizon","catalog_count":{},"visible_count":{},"stars":[{}]}}"#,stars.len(),count,rows.join(",")))
+}
+
 pub fn response(method: &str, target: &str) -> Response {
+    response_with_catalog(method,target,None)
+}
+pub fn response_with_catalog(method: &str, target: &str, catalog: Option<&[super::catalog::Star]>) -> Response {
     if !["GET", "HEAD"].contains(&method) {
         return Response::new(405, "text/plain; charset=utf-8", "GET and HEAD only");
     }
@@ -259,7 +308,10 @@ pub fn response(method: &str, target: &str) -> Response {
         "/sources.json" => include_bytes!("../../docs/renaissance/sources.json"),
         "/api/instrument" => {
             return match instrument_json(query) {
-                Ok(body) => Response::new(200, "application/json; charset=utf-8", body),
+                Ok(mut body) => match celestial_json(query,catalog) {
+                    Ok(sky)=>{ body.pop(); body.push_str(",\"celestial\":"); body.push_str(&sky); body.push('}'); Response::new(200,"application/json; charset=utf-8",body) }
+                    Err(e)=>Response::new(400,"text/plain; charset=utf-8",format!("Invalid celestial input: {e}")),
+                },
                 Err(e) => Response::new(
                     400,
                     "text/plain; charset=utf-8",
@@ -286,6 +338,24 @@ pub fn response(method: &str, target: &str) -> Response {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn celestial_local_input_and_missing_data() {
+        let missing=celestial_json("",None).unwrap();
+        assert!(missing.contains("\"available\":false"));
+        let input=format!("{}\n1\tSynthetic \"A\"\t30\t0\t0\t0\t1\tOri\n",super::super::catalog::HEADER);
+        let stars=super::super::catalog::read_catalog(input.as_bytes()).unwrap();
+        let g=super::super::time::sidereal_time(JulianDate::from_f64(2451545.).unwrap(),JulianDate::from_f64(2451545.).unwrap()).unwrap().mean_deg;
+        let lon=signed_degrees(30.-g);
+        let q=format!("epoch=2451545&dt=0&lat=0&lon={lon}");
+        let a=celestial_json(&q,Some(&stars)).unwrap();
+        assert!(a.contains("\"visible_count\":1"));
+        assert!(a.contains("Synthetic \\\"A\\\""));
+        assert_eq!(a,celestial_json(&q,Some(&stars)).unwrap());
+        assert!(celestial_json("lat=90",Some(&stars)).unwrap().contains("\"available\":false"));
+        let response=response_with_catalog("GET",&format!("/api/instrument?{q}"),Some(&stars));
+        assert_eq!(response.status,200);
+        assert!(String::from_utf8(response.body).unwrap().contains("\"celestial\":{"));
+    }
     #[test]
     fn malformed_and_unbounded_requests_reject_without_running_a_fake_snapshot() {
         for query in [

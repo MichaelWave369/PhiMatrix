@@ -58,6 +58,36 @@
   function path(points) { let drawing = false, s = ''; for (const p of points) { if (!p) { drawing = false; continue; } s += `${drawing ? 'L' : 'M'}${(p[0] * 354).toFixed(2)},${(-p[1] * 354).toFixed(2)} `; drawing = true; } return s; }
   function marker(point, color, label, shape) { if (!point) return ''; const x = point[0] * 354, y = -point[1] * 354; return `<g transform="translate(${x},${y})"><circle r="11" fill="${color}" opacity=".16"/>${shape === 'sun' ? `<circle r="5" fill="${color}"/><circle r="9" fill="none" stroke="${color}" stroke-width=".8"/>` : `<circle r="4" fill="${color}" stroke="#0b2831" stroke-width="1.5"/>`}<text x="10" y="-11" class="marker-label">${label}</text></g>`; }
   function lightColor(altitude) { if (altitude >= 0) return '#245761'; if (altitude >= -6) return '#23444f'; if (altitude >= -12) return '#1c3443'; if (altitude >= -18) return '#162a3b'; return '#102331'; }
+  let lastCelestial = null;
+  function renderCelestial(result) {
+    lastCelestial = result.celestial || null;
+    const sky=lastCelestial, view=$('celestial-view'), status=$('celestial-status'), stars=$('sky-stars'), table=$('sky-table');
+    stars.replaceChildren(); table.replaceChildren();
+    if (!sky || !sky.available) { view.hidden=true; status.textContent=sky?.reason || 'No catalog loaded'; return; }
+    view.hidden=false;
+    status.textContent='User-supplied catalog (unverified by server) · '+sky.catalog_count+' records · '+sky.visible_count+' geometrically above horizon';
+    const select=$('sky-constellation'), prior=select.value;
+    const labels=[...new Set(sky.stars.map(s=>s.constellation))].sort();
+    select.replaceChildren(new Option('All catalog labels',''),...labels.map(s=>new Option(s,s)));
+    if(labels.includes(prior)) select.value=prior;
+    const rows=sky.stars.filter(s=>!select.value || s.constellation===select.value);
+    $('sky-count').textContent=rows.length+' displayed · maximum 1,000 brightest above-horizon records before label filtering';
+    const fragment=document.createDocumentFragment();
+    for(const s of rows) {
+      const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('cx',String(s.x*180)); dot.setAttribute('cy',String(-s.y*180));
+      dot.setAttribute('r',String(Math.max(1.1,Math.min(4.5,4.2-s.mag*.48))));
+      dot.setAttribute('class','sky-star');
+      const title=document.createElementNS('http://www.w3.org/2000/svg','title'); title.textContent=s.name || 'HYG '+s.id; dot.append(title); fragment.append(dot);
+    }
+    stars.append(fragment);
+    for(const s of rows.slice(0,12)) {
+      const tr=document.createElement('tr');
+      for(const value of [s.name || 'HYG '+s.id,s.mag.toFixed(2),s.altitude_deg.toFixed(2),s.hour_angle_deg.toFixed(2)]) { const td=document.createElement('td'); td.textContent=value; tr.append(td); }
+      table.append(tr);
+    }
+  }
+  $('sky-constellation').addEventListener('change',()=>renderCelestial({celestial:lastCelestial}));
   function render(result) {
     data = result;
     const sun = result.sun, events = result.events, view = result.view;
@@ -79,7 +109,7 @@
     $('coastline').innerHTML = view.coast.map(p => `<path class="coast-path" d="${path(p)}"/>`).join('');
     $('terminator').setAttribute('d', path(view.terminator));
     $('markers').innerHTML = marker(view.subsolar, '#f3cb7e', 'SUN', 'sun') + marker(view.observer, '#8ce4cd', 'OBSERVER') + marker(view.target_subpoint, '#c7ace5', 'RA');
-    renderOrbits(result); updateTimeControls(result.ut1_jd); applyView();
+    renderOrbits(result); renderCelestial(result); updateTimeControls(result.ut1_jd); applyView();
   }
   function renderOrbits(result) {
     const labels = { MarchEquinox: 'March equinox', JuneSolstice: 'June solstice', SeptemberEquinox: 'September equinox', DecemberSolstice: 'December solstice' };

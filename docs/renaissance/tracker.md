@@ -199,3 +199,7 @@ Main baseline 7c80aa864e998612eca13b1edbbd6891690990b3 (PR12 integrated R0.11; m
 ## R0.13 candidate — pinned catalog ingestion
 
 R0.12 main eab39aacaa631af4d1bff842277d1e519699ab1e green (46743339916). REN-05: pinned HYG v4.1 source metadata/license, bounded offline TSV reader, hash-checked importer and native horizon CLI. See [catalog contract](catalog.md). Acquisition blocked by file-size/DNS restrictions; real rows not acquired, reference validation and UI pending. Preserve all Renaissance acceptance criteria; Empirical Reality remains queued until Renaissance milestones complete.
+
+## R0.14 candidate — celestial instrument
+
+Main f56c319a4d0706ce684f997d3a0ac2b9f66374e9 (PR14 merged; CI 46745080398). Adds optional local catalog startup, Rust horizon snapshot, interactive chart and constellation-label filter; see [celestial instrument](celestial.md). Missing or singular input explicitly unavailable; supplied data not authenticated by HTTP. Catalog acquisition and real-star validation remain outstanding; browser rendering not independently executed. All Renaissance phases remain tracked; Empirical Reality queued.
