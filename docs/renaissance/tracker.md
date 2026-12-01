@@ -195,3 +195,7 @@ outstanding. No phase is declared complete solely from green checks.
 ## R0.12 candidate — bounded Stellarium reference
 
 Main baseline 7c80aa864e998612eca13b1edbbd6891690990b3 (PR12 integrated R0.11; main CI 46741736125). Adds mean-of-date precession, tangential proper motion and observer meridian geometry; see [stellar reference](stellar.md). REN-05 remains partial: tests written, exact-head CI pending, no licensed catalog imported or browser integration. No other phase declared complete. Historical source recovery and external adapters remain open.
+
+## R0.13 candidate — pinned catalog ingestion
+
+R0.12 main eab39aacaa631af4d1bff842277d1e519699ab1e green (46743339916). REN-05: pinned HYG v4.1 source metadata/license, bounded offline TSV reader, hash-checked importer and native horizon CLI. See [catalog contract](catalog.md). Acquisition blocked by file-size/DNS restrictions; real rows not acquired, reference validation and UI pending. Preserve all Renaissance acceptance criteria; Empirical Reality remains queued until Renaissance milestones complete.

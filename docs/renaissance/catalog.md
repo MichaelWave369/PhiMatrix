@@ -1,0 +1,11 @@
+# R0.13 candidate: reproducible HYG catalog import
+Pinned upstream HYG v4.1, David Nash / Astronexus, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . Derived TSV and receipt retain this attribution/license; MIT engine code remains separately licensed. Source https://github.com/astronexus/HYG-Database/blob/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/hyg/README.md ; raw CSV revision c7f7f883fe678cc7680169a50ccd7dcc49b060ce, Git blob SHA-1 ba2dec4eb0f6768914c7fc1051258100214ddf84, 33932548 bytes. The upstream README confirms epoch/equinox 2000 and mas/year proper motions. RA hours converted to degrees; approximate mean J2000 axes and Hipparcos-style mu_alpha*cos(dec) convention are assumed for this low-precision mode, not a precision frame transformation. Verify convention against upstream data and independent astrometry before claiming reference validation. Zero proper motion cannot be distinguished from upstream unknowns in every case. Conservative exclusion of +/-9999.99 is a local filter, not an assertion that this value is documented by HYG. Constellation codes are catalog labels, not computed historical boundaries.
+
+Acquisition blocked in authoring environment (DNS unavailable locally; connected fetch rejected 34 MB file). No real star rows or source SHA-256 are claimed acquired. The importer verifies exact source size and Git object hash before deriving a bounded magnitude <=6.5 subset, excludes the Sun, emits SHA-256 receipt and exclusion counts. The parser accepts normalized TSV only; it does not itself verify provenance, so retain and independently verify the importer receipt. Synthetic tests are not observations.
+
+Run locally with Python 3:
+```
+python tools/import_villa_hyg.py --download --output data/local/hyg-v41-bright.tsv
+cargo run --locked --bin villa_catalog -- data/local/hyg-v41-bright.tsv 2451545 43.77 11.25 280.46
+```
+Or supply a byte-identical local CSV via --source instead of --download. Output lists geometrically above-horizon stars at supplied mean sidereal angle; no refraction or apparent positions. Keep generated data and its receipt together; distribute under CC BY-SA 4.0 if redistributing. No external requests at engine runtime. Real catalog acquisition, measured fixture validation, browser visualization and full historical reconstruction are still open.
