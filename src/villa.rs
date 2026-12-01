@@ -7,6 +7,7 @@ pub mod instrument;
 pub mod web;
 pub mod orbit;
 pub mod stellar;
+pub mod catalog;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error { Range, NonFinite, Singular, UnsupportedDate, InvalidLeapSecond, Overflow, NoConvergence }
