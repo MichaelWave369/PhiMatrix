@@ -22,7 +22,11 @@ size/hash checks failed after automatic LF→CRLF checkout conversion. The failu
 was reproduced locally with `git -c core.autocrlf=true checkout-index`.
 `.gitattributes` now preserves `tests/fixtures/**` as exact bytes and explicitly
 marks historical JPEGs binary. The checksum test and expected digests are unchanged.
-The same Windows-style checkout then passes the original provenance check. Initial
+The same Windows-style checkout then passes the original provenance check. The repair
+head is `bf44f7cc45f6d1d1980ee73f9eff1c9ca46d0f5a`, tree
+`9e908e775fae58a27b6e8ea13cd6d74e92cc7e02`. Both updated exact-head CI runs passed:
+https://github.com/MichaelWave369/PhiMatrix/actions/runs/46724087751 and
+https://github.com/MichaelWave369/PhiMatrix/actions/runs/46724073193. Initial
 failed run retained: https://github.com/MichaelWave369/PhiMatrix/actions/runs/46722722298
 Mission date: 2026-12-01. No Daybreak Defense Factory is used.
 
@@ -50,12 +54,12 @@ Phase status is **partial**, not complete merely because a PR/test passes.
 | REN-01 Foundation | Validated locations; three equidistant projections/inverses; singularity handling; sky coordinate conversion; existing mean-clock/daylight compatibility | Independent broader sky/projection fixtures; historical metric/meridian calibration | IMPLEMENTED, TESTED; external sidereal fixtures REFERENCE_VALIDATED |
 | REN-02 Rediscovery | [21-source register](sources.json); two unmodified image derivatives with checked hashes and title-region transcriptions; complete Marconi/Matucci PDF recovered; contradictions and archive leads | Full-resolution masters, complete legend/table transcription, Villa full texts, manuscripts, clock gear description | PARTIAL RESEARCH |
 | REN-03 Chronometry | Gregorian/Julian conversion, JD/MJD, leap labels, UTC↔TAI, TT, supplied DUT1→UT1, approximate GMST/GAST, signed rational tick mapping | Civil-time history, measured EOP ingestion, clock mechanism, external ecosystem adapters | IMPLEMENTED, TESTED; scoped fixtures REFERENCE_VALIDATED |
-| REN-04 Helios | Solar coordinates, equation of time, altitude/azimuth, solar clocks, twilight, event roots, polar states, terminator boundaries | Seasonal-event solver; broader ephemeris grid; high precision / atmospheric modes | IMPLEMENTED, TESTED; NREL sample REFERENCE_VALIDATED |
+| REN-04 Helios | Solar coordinates, equation of time, altitude/azimuth, solar clocks, twilight, event roots, polar states, terminator boundaries; four seasonal roots with independent year-2000 check | Broader ephemeris grid; high precision / atmospheric modes | IMPLEMENTED, TESTED; NREL sample REFERENCE_VALIDATED |
 | REN-05 Stellarium | Supplied-coordinate horizontal conversion and supplied-angle hour angle | Licensed star data, epochs, precession, catalog proper motion, constellation boundaries | PARTIAL IMPLEMENTATION |
-| REN-06 Mechanica | No orbital implementation in R0.9 | Planetary elements/ephemerides, event validation, controlled gravity | DEFERRED |
+| REN-06 Mechanica | R0.11: eight-body JPL fitted Kepler model, heliocentric/J2000/EMB-relative vectors, ellipses, sky rates/retrograde, 24 independent vector samples and four coarse Venus alignments | Integrated precision ephemerides, actual geocenter, light time, contact/eclipsing events and controlled gravity | IMPLEMENTED, TESTED; scoped samples REFERENCE_VALIDATED |
 | REN-07 Fluidale | Historical title/catalog lead and explicit claim boundary | Original text and mathematical specification; isolated reproducible model only when warranted | BLOCKED ON SOURCE EVIDENCE |
 | REN-08 Cosmographia | Rust-backed responsive local instrument, real coastlines/illumination, rotatable rings, time navigation, observers, JSON replay, original-image pan/zoom and keyboard/touch controls | Faithful clock gearing, catalog constellations, planetary/experimental modes and calibrated archival overlays | IMPLEMENTED, TESTED; local browser/native integration INTEGRATED |
-| REN-09 Unification | Inspected PhiMatrix `nested::Rate`, `Nested::request`, directional permissions and existing checkpoints; stateless additive reference module | Inspect each external repo before any adapter; versioned integration/replay tests | INTERNAL MODULE INTEGRATED; EXTERNAL ADAPTERS DEFERRED |
+| REN-09 Unification | Inspected PhiMatrix `nested::Rate`, `Nested::request`, permissions/checkpoints plus pinned PhiChronos/PhiSpacetime/XiPhiOmega implementations; stateless native reference service | Inspect remaining repos; agree bounded units/epoch/authority contracts; independent adapter conformance tests | INTERNAL MODULE INTEGRATED; EXTERNAL ADAPTERS DEFERRED |
 
 ## R0.9 bounded increment / implementation receipt
 
@@ -135,3 +139,55 @@ proposal is V21. These are catalog discoveries, not recovered full text.
 Next safe increments: add bounded, independently checked Keplerian positions and
 seasonal-event calculations; recover full-resolution legends and the clock
 mechanism; inspect external repositories before defining any adapter.
+
+## R0.11 bounded increment / continuation checkpoint
+
+Branch: `villa/r0-11-orbital-reference`, based on the green repaired R0.10 head
+`bf44f7cc45f6d1d1980ee73f9eff1c9ca46d0f5a`. Requirements advanced: REN-04
+(seasonal crossings), REN-06 (fitted orbital reference and coarse events), REN-08
+(actual planetary views) and REN-09 (three pinned interface inspections).
+
+Delivered: [orbital reference contract and limits](orbits.md), native CLI, eight
+fitted bodies, safeguarded elliptic solver/residuals, frozen-epoch ellipses, fixed
+J2000 equatorial rotation, EMB-relative solar separation and sky-rate diagnostics,
+four independently compared Venus event neighborhoods and a non-transit control.
+There is no numerical force law attributed to Villa.
+
+Local verification: 72 Rust tests passed (66 unit + 6 integration), 24 JPL vector
+samples and four NASA alignment experiments within the predeclared budgets.
+13 browser behavior groups passed, including native orbital views painting
+nonempty pixels, model-range clearing, session replay, keyboard/touch and narrow
+mobile layouts. HTTP/source checks passed; 21 historical source records and 18
+preserved file digests verified. Cross-platform CI is required at the published
+head; its live PR snapshot is the authority for publication SHA and CI state.
+
+A visual inspection found blank orbital SVGs despite passing numerical/DOM checks.
+Quoted SVG attributes repaired fragment parsing. A new image-rasterization assertion
+requires each inner/outer plot to paint more than 1000 nontransparent pixels; the
+full browser run and visual inspection then passed. This failure is retained to
+distinguish numerical correctness from visible functionality.
+
+Measured sample errors, including the largest Neptune discrepancy (~0.00735 AU),
+and all Venus time/separation differences are in
+[evidence/orbit-validation.json](evidence/orbit-validation.json). Do not replace
+these with a favorable nominal-error claim. Nominal JPL errors are not rigorous
+upper bounds; no full-domain certification is claimed.
+
+[External integration audit](integration-audit.json): three repositories inspected
+at pinned revisions; none modified, imported or executed. PhiChronos proper time,
+PhiSpacetime numerical wave time and XiPhiOmega exact rational clock domains are
+not interchangeable with astronomical standards. No external integration claim.
+
+Safe resumption: inspect live PRs and main before any edits; finish any exact-head
+CI failure first. Review/merge the stack in order only under human or explicit
+repository authorization. Next executable science slice is a provenance-licensed
+stellar catalog and epoch/coordinate transformations with independent fixtures.
+In parallel, recover Villa’s 1858/1874 full texts, scan masters and the 1988 clock
+mechanism description; transcribe by image region before reconstructing gears or
+fluidal equations. Maintain all nine phase rows above.
+
+Candidate handoff includes the controlling mission/hash, preserved baseline,
+versioned snapshot/session/orbital contracts, source/fixture hashes, implementation
+receipts, retained failures, scientific limits and the pinned interface audit.
+Independent proving-ground verification and human merge/release authority remain
+outstanding. No phase is declared complete solely from green checks.

@@ -59,6 +59,8 @@ jobs:
       - run: cargo +stable build --locked --bin villa_web
       - run: python tools/check_villa_http.py
       - run: python tools/check_villa_sources.py
+      - run: cargo +stable run --locked --release --bin villa_orbit -- snapshot 2451545 > villa-orbits.json
+      - run: cargo +stable run --locked --release --bin villa_orbit -- venus 2456084.5 > villa-venus.json
       - uses: actions/upload-artifact@v4
         with:
           name: carbon12-${{ matrix.os }}
