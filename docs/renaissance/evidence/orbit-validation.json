@@ -1,0 +1,132 @@
+{
+  "schema": "phimatrix.villa.orbit-validation/1",
+  "classification": "MODERN_VALIDATED",
+  "scope": "24 sampled geometric vectors, four coarse alignment experiments; not full-domain error certification",
+  "time_scale": "TDB; alignment UT conversion uses explicit approximate Delta T assumptions, TT approximates TDB",
+  "vector_reference": "JPL Horizons, Sun-centered ecliptic J2000, barycenters 1..8, no light-time correction",
+  "vector_sample_epochs_tdb_jd": [
+    "2405866.500000000",
+    "2451545.000000000",
+    "2456084.500000000"
+  ],
+  "vector_maximum_observed": {
+    "Mercury": {
+      "max_vector_error_au": 7.84356730310628e-06,
+      "test_envelope_au": 0.0001,
+      "nominal_errors": {
+        "longitude_arcsec": 15,
+        "latitude_arcsec": 1,
+        "range_km": 1000
+      }
+    },
+    "Venus": {
+      "max_vector_error_au": 5.422749582944484e-05,
+      "test_envelope_au": 0.0002,
+      "nominal_errors": {
+        "longitude_arcsec": 20,
+        "latitude_arcsec": 1,
+        "range_km": 4000
+      }
+    },
+    "Earth/Moon barycenter": {
+      "max_vector_error_au": 4.42356704361551e-05,
+      "test_envelope_au": 0.0003,
+      "nominal_errors": {
+        "longitude_arcsec": 20,
+        "latitude_arcsec": 8,
+        "range_km": 6000
+      }
+    },
+    "Mars": {
+      "max_vector_error_au": 0.00016301246835279806,
+      "test_envelope_au": 0.001,
+      "nominal_errors": {
+        "longitude_arcsec": 40,
+        "latitude_arcsec": 2,
+        "range_km": 25000
+      }
+    },
+    "Jupiter": {
+      "max_vector_error_au": 0.007685569687309846,
+      "test_envelope_au": 0.03,
+      "nominal_errors": {
+        "longitude_arcsec": 400,
+        "latitude_arcsec": 10,
+        "range_km": 600000
+      }
+    },
+    "Saturn": {
+      "max_vector_error_au": 0.025723980400948084,
+      "test_envelope_au": 0.08,
+      "nominal_errors": {
+        "longitude_arcsec": 600,
+        "latitude_arcsec": 25,
+        "range_km": 1500000
+      }
+    },
+    "Uranus": {
+      "max_vector_error_au": 0.007204437868097316,
+      "test_envelope_au": 0.025,
+      "nominal_errors": {
+        "longitude_arcsec": 50,
+        "latitude_arcsec": 2,
+        "range_km": 1000000
+      }
+    },
+    "Neptune": {
+      "max_vector_error_au": 0.007347666551203858,
+      "test_envelope_au": 0.008,
+      "nominal_errors": {
+        "longitude_arcsec": 10,
+        "latitude_arcsec": 1,
+        "range_km": 200000
+      }
+    }
+  },
+  "venus_reference": "Transit Predictions by Fred Espenak, NASA/GSFC; https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html",
+  "venus_test_budget_seconds": 3600,
+  "venus_test_budget_separation_deg": 0.05,
+  "venus_experiments": [
+    {
+      "date": "1874-12-09",
+      "assumed_tt_minus_ut1_seconds": 0,
+      "nasa_greatest_ut": "04:07",
+      "model_ut1_seconds_of_day": 14202.488324046135,
+      "time_difference_seconds": -617.511675953865,
+      "nasa_min_separation_arcsec": 829.9,
+      "model_min_separation_arcsec": 829.0664459999999,
+      "foreground": true
+    },
+    {
+      "date": "1882-12-06",
+      "assumed_tt_minus_ut1_seconds": 0,
+      "nasa_greatest_ut": "17:06",
+      "model_ut1_seconds_of_day": 61296.489813923836,
+      "time_difference_seconds": -263.51018607616425,
+      "nasa_min_separation_arcsec": 637.3,
+      "model_min_separation_arcsec": 633.8881872,
+      "foreground": true
+    },
+    {
+      "date": "2004-06-08",
+      "assumed_tt_minus_ut1_seconds": 64,
+      "nasa_greatest_ut": "08:20",
+      "model_ut1_seconds_of_day": 30068.01093375683,
+      "time_difference_seconds": 68.01093375682831,
+      "nasa_min_separation_arcsec": 626.9,
+      "model_min_separation_arcsec": 627.7216968,
+      "foreground": true
+    },
+    {
+      "date": "2012-06-06",
+      "assumed_tt_minus_ut1_seconds": 67,
+      "nasa_greatest_ut": "01:29",
+      "model_ut1_seconds_of_day": 5431.774439096451,
+      "time_difference_seconds": 91.7744390964508,
+      "nasa_min_separation_arcsec": 554.4,
+      "model_min_separation_arcsec": 553.46715,
+      "foreground": true
+    }
+  ],
+  "independent_reviewer": false
+}

@@ -5,9 +5,10 @@ pub mod time;
 pub mod solar;
 pub mod instrument;
 pub mod web;
+pub mod orbit;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Error { Range, NonFinite, Singular, UnsupportedDate, InvalidLeapSecond, Overflow }
+pub enum Error { Range, NonFinite, Singular, UnsupportedDate, InvalidLeapSecond, Overflow, NoConvergence }
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "Villa reference engine: {self:?}")

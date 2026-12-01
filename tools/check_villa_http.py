@@ -40,6 +40,10 @@ def main():
         assert data['events']['state'] == 'AlwaysBelow'
         assert len(data['view']['coast']) == 134
         assert len(data['view']['illumination']) > 1700
+        assert data['planetary']['available'] and len(data['planetary']['bodies']) == 8
+        assert len(data['seasonal_events']) == 4
+        later, _ = fetch('/api/instrument?epoch=2488070&dt=69.2')
+        assert not json.loads(later)['planetary']['available']
         checks.append('deterministic native snapshot, rational reverse clock and polar night')
         for query in ['/api/instrument?lat=NaN', '/api/instrument?lon=181', '/api/instrument?lat=1&lat=2', '/api/instrument?tick=1000000001', '/api/instrument?dt=%GG', '/api/instrument?epoch=2000000']:
             try:

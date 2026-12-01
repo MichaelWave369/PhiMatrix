@@ -1,0 +1,35 @@
+{
+  "schema": "phimatrix.villa.check-receipt/1",
+  "runtime": "Rust 1.91.1 Linux x86_64",
+  "current_tests": 72,
+  "unit_tests": 66,
+  "integration_tests": 6,
+  "external_vector_samples": 24,
+  "nasa_alignment_experiments": 4,
+  "http_check": "passed",
+  "source_records": 21,
+  "verified_file_checksums": 18,
+  "browser": {
+    "passed": true,
+    "checks": [
+      "desktop rendering, no horizontal overflow",
+      "observer presets and seasonal polar day/night from native engine",
+      "all three projections",
+      "native eight-body orbital views paint pixels; four seasonal crossings; unsupported planetary range clears measurements",
+      "sky coordinates, both independent rings, illumination toggle, keyboard rotation and zoom",
+      "time slider, manual time, Now and custom observer submission",
+      "forward playback, pause and reverse clock",
+      "real export/import replay, reload restoration and rejected invalid import preserves prior state",
+      "both authentic archival images, zoom and pointer pan",
+      "source inventory dialog and keyboard dismissal",
+      "390px and 320px layouts without horizontal overflow",
+      "touch-emulated zoom control",
+      "no browser errors; no external network requests needed"
+    ],
+    "errors": [],
+    "remoteRequests": [],
+    "browserVersion": "158.0.8127.88"
+  },
+  "independent_review": false,
+  "resolved_visual_failure": "Malformed unquoted SVG attributes produced blank plots; quoted attributes and >1000 painted-pixel assertions now pass."
+}

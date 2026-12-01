@@ -48,6 +48,86 @@
       "source": "docs/renaissance/validation.md",
       "retrieved_utc": "2026-12-01",
       "rights": "US government factual reference data; compiled fixture CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/horizons-planet-1.txt",
+      "sha256": "b9d8c5173b1649c061ae875835653326c29fb83fce7809064228a0f3d020fb8f",
+      "size_bytes": 6205,
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%271%27&CENTER=%27500%4010%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272405866.5%2C2451545.0%2C2456084.5%27&TLIST_TYPE=%27JD%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27AU-D%27&VEC_TABLE=%271%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government numerical reference data; compiled CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/horizons-planet-2.txt",
+      "sha256": "60a823813002a3cd00a38f15a900c5e9f330b6bfcb993dfd71f077995f832d28",
+      "size_bytes": 6194,
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%272%27&CENTER=%27500%4010%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272405866.5%2C2451545.0%2C2456084.5%27&TLIST_TYPE=%27JD%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27AU-D%27&VEC_TABLE=%271%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government numerical reference data; compiled CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/horizons-planet-3.txt",
+      "sha256": "97eebfadf162e4944f9119229890e6bb42f0bbcb565a50ae4b1b6566a364cd20",
+      "size_bytes": 5225,
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%273%27&CENTER=%27500%4010%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272405866.5%2C2451545.0%2C2456084.5%27&TLIST_TYPE=%27JD%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27AU-D%27&VEC_TABLE=%271%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government numerical reference data; compiled CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/horizons-planet-4.txt",
+      "sha256": "7704094f2cff8eae9a56e69cf7f820641f4f21c8fe77ae151ac301104a354922",
+      "size_bytes": 5097,
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%274%27&CENTER=%27500%4010%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272405866.5%2C2451545.0%2C2456084.5%27&TLIST_TYPE=%27JD%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27AU-D%27&VEC_TABLE=%271%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government numerical reference data; compiled CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/horizons-planet-5.txt",
+      "sha256": "1de09a3a029eab09e5726af96fe95aea9a02729b4f68884f123ff1ab7352ff3c",
+      "size_bytes": 5134,
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%275%27&CENTER=%27500%4010%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272405866.5%2C2451545.0%2C2456084.5%27&TLIST_TYPE=%27JD%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27AU-D%27&VEC_TABLE=%271%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government numerical reference data; compiled CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/horizons-planet-6.txt",
+      "sha256": "8bfecc14c2d06abe7f8817353b8e63661bb6879615228820f476477f40099cf9",
+      "size_bytes": 5130,
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%276%27&CENTER=%27500%4010%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272405866.5%2C2451545.0%2C2456084.5%27&TLIST_TYPE=%27JD%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27AU-D%27&VEC_TABLE=%271%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government numerical reference data; compiled CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/horizons-planet-7.txt",
+      "sha256": "b2b526bd2ed346e9485dbfcc9f4d474f7528f2b1cd58f5406c87290e7bdc4c6b",
+      "size_bytes": 5131,
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%277%27&CENTER=%27500%4010%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272405866.5%2C2451545.0%2C2456084.5%27&TLIST_TYPE=%27JD%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27AU-D%27&VEC_TABLE=%271%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government numerical reference data; compiled CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/horizons-planet-8.txt",
+      "sha256": "2a5cf97c3639b9c2b64f4adb421fdccf8e6829ebbb2b3deb7bf628c7df35e808",
+      "size_bytes": 5134,
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%278%27&CENTER=%27500%4010%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27VECTORS%27&TLIST=%272405866.5%2C2451545.0%2C2456084.5%27&TLIST_TYPE=%27JD%27&REF_PLANE=%27ECLIPTIC%27&REF_SYSTEM=%27ICRF%27&OUT_UNITS=%27AU-D%27&VEC_TABLE=%271%27&VEC_CORR=%27NONE%27&CSV_FORMAT=%27YES%27",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government numerical reference data; compiled CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/usno-seasons-2000.json",
+      "sha256": "7b6c999de6559fd9dda86b831665ed6546d4a1ceacb5f2814d04f09a0ec06047",
+      "size_bytes": 829,
+      "source": "https://aa.usno.navy.mil/api/seasons?year=2000&tz=0&dst=false",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government numerical reference data; compiled CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/villa-orbits.csv",
+      "sha256": "330cc721c8f9791ab03e31e5aba94f5f7e807545e88b293f7a55444587f70df0",
+      "size_bytes": 2380,
+      "source": "docs/renaissance/orbits.md",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government numerical reference data; compiled CSV is project-authored."
     }
   ]
 }

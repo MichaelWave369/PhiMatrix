@@ -1,0 +1,87 @@
+{
+  "schema": "phimatrix.villa.integration-audit/1",
+  "inspected_utc": "2026-12-01",
+  "scope": "Pinned read-only API/source inspection. No external repository was modified, imported or executed.",
+  "observations": [
+    {
+      "repository": "PhiChronos",
+      "head": "150af447c007ff9411492cc1c8333675d53628be",
+      "observed": [
+        "Python standard-library relativity model: proper_time_years, lorentz_factor, schwarzschild_clock_rate and altitude_time_gain_ns_per_day.",
+        "SI constants and local model assumptions are explicit. No UTC/UT1/TAI/TT or Villa snapshot interchange API was established from these inspected files."
+      ],
+      "adapter_requirements": [
+        "Agree on the physical frame, epoch and duration unit before conversion.",
+        "Do not equate relativistic proper-time rates with arbitrary rational simulation clocks."
+      ],
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "inspected_files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/MichaelWave369/PhiChronos/blob/150af447c007ff9411492cc1c8333675d53628be/README.md"
+        },
+        {
+          "path": "src/phichronos/relativity.py",
+          "url": "https://github.com/MichaelWave369/PhiChronos/blob/150af447c007ff9411492cc1c8333675d53628be/src/phichronos/relativity.py"
+        }
+      ]
+    },
+    {
+      "repository": "PhiSpacetime",
+      "head": "ada1763b675b8cecf0f06bb1cd83c6c8374eef54",
+      "observed": [
+        "Scalar-wave/coordinate-map laboratory; evolve_steps and matched_experiment operate on explicit numerical grids and finite simulation intervals.",
+        "The inspected implementation has R1c interfaces while README describes R0; do not infer full API scope from README alone.",
+        "No astronomical reference-frame or ephemeris API was established."
+      ],
+      "adapter_requirements": [
+        "Define dimensioned spatial/time scaling and numerical sampling boundaries explicitly.",
+        "Keep geometric optics/scalar fields separate from celestial orbital claims."
+      ],
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "inspected_files": [
+        {
+          "path": "README.md",
+          "url": "https://github.com/MichaelWave369/PhiSpacetime/blob/ada1763b675b8cecf0f06bb1cd83c6c8374eef54/README.md"
+        },
+        {
+          "path": "phispacetime/interface.py",
+          "url": "https://github.com/MichaelWave369/PhiSpacetime/blob/ada1763b675b8cecf0f06bb1cd83c6c8374eef54/phispacetime/interface.py"
+        }
+      ]
+    },
+    {
+      "repository": "XiPhiOmega",
+      "head": "f652ef37d564f7913faa5cca3f725c3de448ded9",
+      "observed": [
+        "compile_domains, local_tick, snapshot and align implement exact rational clock domains.",
+        "Composition occurs before mathematical floor; signed huge global indices and reduced fractions are supported under explicit caps.",
+        "These are synthetic mathematical clocks with authority NONE, not measured physical synchronization."
+      ],
+      "adapter_requirements": [
+        "Preserve compose-before-floor semantics and exact rational offsets.",
+        "Villa's i64 tick/f64 date mapping must reject oversized indices explicitly; it cannot silently preserve 200-digit values.",
+        "Version and independently test a bounded interchange schema before any integration claim."
+      ],
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "inspected_files": [
+        {
+          "path": "docs/XPO-032.md",
+          "url": "https://github.com/MichaelWave369/XiPhiOmega/blob/f652ef37d564f7913faa5cca3f725c3de448ded9/docs/XPO-032.md"
+        },
+        {
+          "path": "src/nested_phase.py",
+          "url": "https://github.com/MichaelWave369/XiPhiOmega/blob/f652ef37d564f7913faa5cca3f725c3de448ded9/src/nested_phase.py"
+        }
+      ]
+    }
+  ],
+  "remaining_repositories": [
+    "Parallax Watchtower",
+    "PhiPocketRotator",
+    "PhiGenesis",
+    "PhiMemory9",
+    "PhiOS"
+  ],
+  "next_action": "Choose a bounded versioned clock/data seam and execute independent cross-runtime conformance tests before describing an external adapter as integrated."
+}

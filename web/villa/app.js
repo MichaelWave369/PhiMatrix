@@ -79,7 +79,41 @@
     $('coastline').innerHTML = view.coast.map(p => `<path class="coast-path" d="${path(p)}"/>`).join('');
     $('terminator').setAttribute('d', path(view.terminator));
     $('markers').innerHTML = marker(view.subsolar, '#f3cb7e', 'SUN', 'sun') + marker(view.observer, '#8ce4cd', 'OBSERVER') + marker(view.target_subpoint, '#c7ace5', 'RA');
-    updateTimeControls(result.ut1_jd); applyView();
+    renderOrbits(result); updateTimeControls(result.ut1_jd); applyView();
+  }
+  function renderOrbits(result) {
+    const labels = { MarchEquinox: 'March equinox', JuneSolstice: 'June solstice', SeptemberEquinox: 'September equinox', DecemberSolstice: 'December solstice' };
+    $('season-list').replaceChildren();
+    for (const event of result.seasonal_events) {
+      const cell = document.createElement('div'), name = document.createElement('span'), value = document.createElement('strong');
+      name.textContent = labels[event.event]; value.textContent = dateForJD(event.ut1_jd).toISOString().replace('T', ' ').slice(0, 16);
+      cell.append(name, value); $('season-list').appendChild(cell);
+    }
+    const model = result.planetary;
+    $('orbit-status').textContent = model.available ? 'Geometric Kepler approximation · all eight fitted bodies · TDB ≈ TT' : model.reason;
+    $('orbit-views').hidden = !model.available; $('orbit-table').replaceChildren();
+    if (!model.available) { $('inner-orbits').replaceChildren(); $('outer-orbits').replaceChildren(); return; }
+    const colors = ['#a1a29e', '#e5bd7d', '#87d2c1', '#d48b73', '#d7bca5', '#bcb78c', '#8bc8d1', '#8f9fd7'];
+    const diagram = (bodies, extent) => {
+      let output = '<line x1="-280" y1="0" x2="280" y2="0" class="orbit-axis"/><line x1="0" y1="-280" x2="0" y2="280" class="orbit-axis"/><circle r="6" fill="#edc77f"/><text x="11" y="-9" class="orbit-label">SUN</text>';
+      const scale = 280 / extent;
+      for (const body of bodies) {
+        const color = colors[body.id - 1];
+        const curve = body.ellipse_au.map((point, i) => `${i ? 'L' : 'M'}${(point[0] * scale).toFixed(2)},${(-point[1] * scale).toFixed(2)}`).join(' ');
+        const x = body.heliocentric_au[0] * scale, y = -body.heliocentric_au[1] * scale;
+        output += `<path d="${curve}" fill="none" stroke="${color}" stroke-width=".8" opacity=".65"/><circle cx="${x}" cy="${y}" r="4" fill="${color}"/><text x="${x + 8}" y="${y - 8}" class="orbit-label">${body.id === 3 ? 'EMB' : body.name.toUpperCase()}</text>`;
+      }
+      return output;
+    };
+    $('inner-orbits').innerHTML = diagram(model.bodies.filter(body => body.id <= 4), 1.8);
+    $('outer-orbits').innerHTML = diagram(model.bodies.filter(body => body.id >= 5), 32);
+    for (const body of model.bodies) {
+      const row = document.createElement('tr');
+      for (const value of [body.name, body.distance_au.toFixed(6), body.eccentricity.toFixed(6), body.inclination_deg.toFixed(5), body.apparent_longitude_rate_deg_day === null ? '—' : body.apparent_longitude_rate_deg_day.toFixed(5)]) {
+        const cell = document.createElement('td'); cell.textContent = value; row.appendChild(cell);
+      }
+      $('orbit-table').appendChild(row);
+    }
   }
   function applyView() {
     const jd = data?.ut1_jd ?? currentJD(), date = dateForJD(jd), hours = date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600;

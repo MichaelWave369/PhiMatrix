@@ -42,15 +42,24 @@ Query size ≤1024 bytes, request header ≤8192 bytes, tick magnitude ≤1e9 an
 magnitude ≤86400. Duplicate/unknown fields, invalid encodings and nonfinite numbers
 reject. The service exposes only a fixed asset allowlist and performs no state writes.
 
-The JSON extends `phimatrix.villa.snapshot/1` with `clock`, `target` and `view`.
+The Now control uses the device UTC clock as an approximation to UT1 with DUT1
+assumed zero; its tooltip and accuracy panel disclose this. Manually entered
+dates/times are explicitly UT1.
+
+The JSON extends `phimatrix.villa.snapshot/1` with `clock`, `target`, `view`,
+`planetary` and `seasonal_events`.
 The separate session file is `phimatrix.villa.session/1`; all fields are required,
 unknown fields reject, and import size is limited to 16KiB. Original simulation
 checkpoint formats remain unchanged. Time/coordinate assumptions are in
 [validation.md](validation.md).
 
 The UI limits dates to 1800-01-01 through 2200-12-30, leaving a day for event-root
-sampling within the solar model. No civil time zones, planetary mode, catalog star
-overlay, historical gear simulator or electromagnetic model are presented as available.
+sampling within the solar model. R0.11 adds seasonal crossings and an expandable
+planetary system: separate linear-scale inner/outer plots and eight-body readouts,
+driven by the same native rational clock. Planetary fitting has the narrower
+1800-01-01 through 2050-01-01 TDB interval and clears its measurements outside it.
+See [orbital reference conventions](orbits.md). Civil time zones, a catalog star
+overlay, historical gearing and an electromagnetic model remain unavailable.
 
 ## Reproduce verification
 

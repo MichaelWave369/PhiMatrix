@@ -1,0 +1,20 @@
+{
+  "schema": "phimatrix.villa.source-downloads/1",
+  "classification": "MODERN_VALIDATED",
+  "sources": [
+    {
+      "download_url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+      "sha256_original_download": "9f7b30ca81cc548a879565bb3f70e6899a38ff5877cb1ff16bb04892f9c4d742",
+      "size_bytes": 29585,
+      "retrieved_utc": "2026-12-01",
+      "preservation": "Original transient download inspected; numerical reference values preserved in tests/source, stable canonical locator retained."
+    },
+    {
+      "download_url": "https://eclipse.gsfc.nasa.gov/transit/catalog/VenusCatalog.html",
+      "sha256_original_download": "c06f2f10efc8554328bb51ed1725d13f1ec53a5a82a0c25089dcf1104994ca7f",
+      "size_bytes": 24852,
+      "retrieved_utc": "2026-12-01",
+      "preservation": "Original transient download inspected; numerical reference values preserved in tests/source, stable canonical locator retained."
+    }
+  ]
+}
