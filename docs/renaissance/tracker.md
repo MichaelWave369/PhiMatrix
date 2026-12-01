@@ -191,3 +191,7 @@ versioned snapshot/session/orbital contracts, source/fixture hashes, implementat
 receipts, retained failures, scientific limits and the pinned interface audit.
 Independent proving-ground verification and human merge/release authority remain
 outstanding. No phase is declared complete solely from green checks.
+
+## R0.12 candidate — bounded Stellarium reference
+
+Main baseline 7c80aa864e998612eca13b1edbbd6891690990b3 (PR12 integrated R0.11; main CI 46741736125). Adds mean-of-date precession, tangential proper motion and observer meridian geometry; see [stellar reference](stellar.md). REN-05 remains partial: tests written, exact-head CI pending, no licensed catalog imported or browser integration. No other phase declared complete. Historical source recovery and external adapters remain open.
