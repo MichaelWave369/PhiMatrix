@@ -13,6 +13,17 @@ Terminal push could not complete; the connected writer published the identical
 tested tree with a new commit SHA. The local preparation commit is retained.
 R0.10 continues on `villa/r0-10-interactive-instrument`, based on that published
 head; PR9 remains open for human merge review.
+
+R0.10 initial head `ab0e3c56f612287e1deae1af45b2833d121f057f`, tree
+`cfa38ff29dc6610d35a529b3b53832fbcec021bb`, is published as
+[PR10](https://github.com/MichaelWave369/PhiMatrix/pull/10), based on PR9.
+Initial CI: Ubuntu passed; Windows engine/native HTTP checks passed but archival
+size/hash checks failed after automatic LF→CRLF checkout conversion. The failure
+was reproduced locally with `git -c core.autocrlf=true checkout-index`.
+`.gitattributes` now preserves `tests/fixtures/**` as exact bytes and explicitly
+marks historical JPEGs binary. The checksum test and expected digests are unchanged.
+The same Windows-style checkout then passes the original provenance check. Initial
+failed run retained: https://github.com/MichaelWave369/PhiMatrix/actions/runs/46722722298
 Mission date: 2026-12-01. No Daybreak Defense Factory is used.
 
 ## Live starting audit

@@ -1,0 +1,3 @@
+# Preserve the exact archived/fixture bytes on every checkout, including Windows.
+tests/fixtures/** -text
+web/villa/assets/*.jpg binary
