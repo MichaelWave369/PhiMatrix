@@ -1,0 +1,53 @@
+{
+  "schema": "phimatrix.villa.fixture-manifest/1",
+  "files": [
+    {
+      "path": "tests/fixtures/horizons-sun-1874-12-09.txt",
+      "sha256": "a8e5da426ad0829622545032a0fc8c2571942c349c833c3840bc404c72e37ac4",
+      "size_bytes": 7500,
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&CENTER=%27500%40399%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&START_TIME=%271874-12-09%27&STOP_TIME=%271874-12-10%27&STEP_SIZE=%271+d%27&QUANTITIES=%272%2C20%27&REF_SYSTEM=%27ICRF%27&CAL_FORMAT=%27JD%27&CSV_FORMAT=%27YES%27&ANG_FORMAT=%27DEG%27&APPARENT=%27AIRLESS%27",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government factual reference data; compiled fixture CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/horizons-sun-2012-06-06.txt",
+      "sha256": "b023e5194b176ef274582688cdce1ecfe756212533f6ec321caa880e91290764",
+      "size_bytes": 7500,
+      "source": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&CENTER=%27500%40399%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&START_TIME=%272012-06-06%27&STOP_TIME=%272012-06-07%27&STEP_SIZE=%271+d%27&QUANTITIES=%272%2C20%27&REF_SYSTEM=%27ICRF%27&CAL_FORMAT=%27JD%27&CSV_FORMAT=%27YES%27&ANG_FORMAT=%27DEG%27&APPARENT=%27AIRLESS%27",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government factual reference data; compiled fixture CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/iers-leap-seconds.dat",
+      "sha256": "6cb6f5d4b819f2e568e25db4b0b26d89dedf031fdffb18bc94d40f4e94e268d7",
+      "size_bytes": 1352,
+      "source": "https://hpiers.obspm.fr/iers/bul/bulc/Leap_Second.dat",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government factual reference data; compiled fixture CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/usno-sidereal-2020.json",
+      "sha256": "cc27f10f7c912996c8370a21a1c67948a06cafa92b10a0229db810b252ae505d",
+      "size_bytes": 514,
+      "source": "https://aa.usno.navy.mil/api/siderealtime?date=2020-03-04&time=21:00:00&coords=41.89,12.48&reps=1&intv_mag=1&intv_unit=hours",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government factual reference data; compiled fixture CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/usno-sidereal-j2000.json",
+      "sha256": "626b32ae86d4e6af6bb2fd47e1cb2df57c9bd7974933fa68a7d5ddeba32ae571",
+      "size_bytes": 510,
+      "source": "https://aa.usno.navy.mil/api/siderealtime?date=2000-01-01&time=12:00:00&coords=0,0&reps=1&intv_mag=1&intv_unit=hours",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government factual reference data; compiled fixture CSV is project-authored."
+    },
+    {
+      "path": "tests/fixtures/villa-reference.csv",
+      "sha256": "251bc135cca784dc6282378d284465aea4d9cccc2da0a0ef645769b718bc91c8",
+      "size_bytes": 861,
+      "source": "docs/renaissance/validation.md",
+      "retrieved_utc": "2026-12-01",
+      "rights": "US government factual reference data; compiled fixture CSV is project-authored."
+    }
+  ]
+}

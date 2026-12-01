@@ -1,0 +1,28 @@
+{
+  "apiversion": "4.0.1", 
+  "geometry": {
+    "coordinates": [
+      12.48, 
+      41.89
+    ], 
+    "height": "0m", 
+    "type": "Point"
+  }, 
+  "properties": {
+    "data": [
+      {
+        "day": 4, 
+        "eqofeq": "-1.0048", 
+        "gast": "07:52:18.2036", 
+        "gmst": "07:52:19.2085", 
+        "last": "08:42:13.4036", 
+        "lmst": "08:42:14.4085", 
+        "month": 3, 
+        "ut1time": "21:00:00.0", 
+        "year": 2020
+      }
+    ], 
+    "truncated": false
+  }, 
+  "type": "Feature"
+}

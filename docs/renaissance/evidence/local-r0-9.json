@@ -1,0 +1,232 @@
+{
+  "schema": "phimatrix.villa.check-receipt/1",
+  "runtime": "Rust 1.91.1 Linux x86_64",
+  "baseline_tests": 52,
+  "current_tests": 65,
+  "commands": [
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 3.265
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--",
+        "369",
+        "36"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 1.466
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--",
+        "0",
+        "0"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.014
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "emergence",
+        "--",
+        "summary",
+        "36"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.34
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "emergence",
+        "--",
+        "history",
+        "36"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.087
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "emergence",
+        "--",
+        "replay",
+        "36"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.075
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "transmigration",
+        "--"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.246
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "interconnectedness",
+        "--"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.228
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "nested",
+        "--"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.219
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "carbon12",
+        "--"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.23
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "villa",
+        "--",
+        "snapshot",
+        "2452930.312847222",
+        "39.742476",
+        "-105.1786",
+        "67"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.264
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "continuity",
+        "--",
+        "create",
+        "369",
+        "global",
+        "16",
+        "9",
+        "../receipts/first.phmx"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.292
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "continuity",
+        "--",
+        "resume",
+        "../receipts/first.phmx",
+        "27",
+        "../receipts/resumed.phmx"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.016
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "continuity",
+        "--",
+        "create",
+        "369",
+        "global",
+        "16",
+        "36",
+        "../receipts/direct.phmx"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.017
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--locked",
+        "--release",
+        "--bin",
+        "continuity",
+        "--",
+        "compare",
+        "../receipts/resumed.phmx",
+        "../receipts/direct.phmx"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.011
+    }
+  ],
+  "checkpoint_bytes_identical": true,
+  "json_snapshot_parsed": true,
+  "independent_review": false
+}

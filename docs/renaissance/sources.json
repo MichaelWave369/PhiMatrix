@@ -1,0 +1,532 @@
+{
+  "schema": "phimatrix.villa.sources/1",
+  "scope": "Verified records and explicitly qualified acquisition leads; not a complete catalogue raisonne",
+  "sources": [
+    {
+      "id": "V01",
+      "title_original": "Nuovo planisferio cosmografico orografico universale ed orologico mondiale per uso di generale istruzione",
+      "date_display": "[1858?]",
+      "date_year": 1858,
+      "date_certain": false,
+      "identifiers": {
+        "lccn": "2019360485",
+        "digital_id": "g3201b.ct011756",
+        "shelfmark": "G3201.B72 1858 .V5"
+      },
+      "url": "https://www.loc.gov/item/2019360485/",
+      "institution": "Library of Congress, Geography and Map Division",
+      "evidence_kind": "PRIMARY_ARTIFACT_CATALOG",
+      "rights": "LOC free-use map collection; credit Library of Congress, Geography and Map Division; item-specific assessment retained.",
+      "notes": [
+        "Circular south-polar projection, mountain ring, constellation ring and six figures documented by LOC. Projection metric and historical prime meridian not yet calibrated.",
+        "Full-resolution retrieval attempted via LOC item/IIIF endpoints: HTTP 403/503. Original image NOT preserved in this increment."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V02",
+      "title_original": "Ipotesi relativa alla sviluppata origine del Creato Sulla Teoria Fluidale Elettro-Magnetiga : con il nuovo planisferio celeste che da a conoscere in ogni istante I passaggi di ogni costellazione boreale ed Australe per Tutti I meridiani del mondo",
+      "date_display": "1858",
+      "date_year": 1858,
+      "date_certain": true,
+      "identifiers": {
+        "lccn": "2013593224",
+        "digital_id": "g3190.ct003916",
+        "shelfmark": "G3190 1858 .V5"
+      },
+      "url": "https://www.loc.gov/item/2013593224/?loclr=twmap",
+      "institution": "Library of Congress, Geography and Map Division",
+      "evidence_kind": "PRIMARY_ARTIFACT_CATALOG",
+      "rights": "LOC map collection free-use statement; credit Library of Congress, Geography and Map Division.",
+      "notes": [
+        "Catalog title spelling preserved, not silently corrected to elettro-magnetica. Catalog title is not a verified transcription of the printed legend.",
+        "LOC lists planetary-properties table. Wikimedia mirror lists JPEG 16364 by 10336, 36185975 bytes. Download attempted, HTTP 403. TIFF/JP2 originals remain unrecovered."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V03",
+      "title_original": "Ipotesi sulla fisica e meccanica celeste. Parte prima secondo il sistema fluidale-elettro-magnetico",
+      "date_display": "1858",
+      "date_year": 1858,
+      "date_certain": true,
+      "identifiers": {
+        "catalog_record": "sdiaf_MORT10CP00020923"
+      },
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "rights": "Historical work public domain by publication date; modern catalog data has its own terms. No full text recovered.",
+      "notes": [
+        "Firenze: Stamperia Granducale. Extended title attributes rotation, derived translation and luminous supply to the fluidal-electromagnetic system. No force law or equation recovered.",
+        "Record URL returned 403. Do not invent equations from title."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V04",
+      "title_original": "Orologio mondiale inventato da Ignazio Villa",
+      "date_display": "1861",
+      "date_year": 1861,
+      "date_certain": true,
+      "identifiers": {
+        "iccd": "0100216111",
+        "inventory": "5422"
+      },
+      "url": "https://catalogo.cultura.gov.it/detail/HistoricOrArtisticProperty/0100216111",
+      "institution": "Museo di Palazzo Reale, Torino",
+      "evidence_kind": "PRIMARY_OBJECT_CATALOG",
+      "rights": "Metadata CC BY 4.0; object photo rights must be checked separately.",
+      "notes": [
+        "Catalog verifies meridian time and sunrise/sunset at parallels; Villa supplied design and mechanical instructions in 1861.",
+        "P. San Martino entry 76 p.241 and G. Brusa mechanism description in Orologi negli arredi del Palazzo Reale di Torino e delle residenze sabaude (Brusa, Griseri, Pinto, 1988) are acquisition leads. Gear counts and mechanical transmission not recovered."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V05",
+      "title_original": "Passaggio di Venere pel 1874 e 1882: cenni sui vantaggi che arreca l'astronomia alle umane famiglie; conferenza tenuta nell'ottobre 1874",
+      "date_display": "1874",
+      "date_year": 1874,
+      "date_certain": true,
+      "identifiers": {
+        "catalog_record": "sdiaf_TO01181875"
+      },
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "rights": "Historical text public domain; scan not acquired.",
+      "notes": [
+        "Milano: Stabilimento tipografico A. Zanaboni. Museum V04 points to pp.69–76.",
+        "Independent contemporary bibliography (Il Buonarroti) gives 79 pages; Houzeau/Lancaster bibliography gives 80. Pagination unresolved; no pages transcribed."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V06",
+      "title_original": "Planisferio Villa: Servibile ad Orologio Mondiale, Geografia Fisica Generale",
+      "date_display": "circa 1879 (dealer attribution; uncertain)",
+      "date_year": 1879,
+      "date_certain": false,
+      "identifiers": {
+        "dealer_stock": "90951"
+      },
+      "url": "https://raremaps.com/gallery/detail/90951/planisferio-villa-servibile-ad-orologio-mondiale-geografia-fisica-generale",
+      "institution": "Barry Lawrence Ruderman Antique Maps",
+      "evidence_kind": "DEALER_DESCRIPTION_LEAD",
+      "rights": "Original historical work public domain; dealer photography/text rights not cleared for redistribution.",
+      "notes": [
+        "Description reports 1874/1882/2004/2012 transit paths and rotatable central volvelle. These are dealer statements pending image-region verification.",
+        "Dealer calls projection stereographic; R0.8 uses a chosen equidistant reference. Neither establishes historical metric.",
+        "British Library and Bavarian State Library holdings, plus revised stream-themed Nuovo Planisferio, need independent catalog verification."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V07",
+      "title_original": "Documenti sulle opere scientifiche e alcune artistiche del cav. Ignazio Villa",
+      "date_display": "1881",
+      "date_year": 1881,
+      "date_certain": true,
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "notes": [
+        "Firenze: Stab. tip. Mariani. Full text not acquired."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V08",
+      "title_original": "Turin exhibition catalogue: astronomical instruments (lead)",
+      "date_display": "unverified edition",
+      "date_year": null,
+      "date_certain": false,
+      "url": "https://www.museotorino.it/resources/pdf/books/229/files/assets/common/downloads/publication.pdf",
+      "institution": "MuseoTorino",
+      "evidence_kind": "UNVERIFIED_LEAD",
+      "notes": [
+        "Do not infer year, stellar-clock mechanism or object survival from the initial mission reference.",
+        "Separate book 226 p.61 (PDF page67) search result lists planisphere showing corresponding times by longitude; not yet inspected in original."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V09",
+      "title_original": "Ignazio Villa: un eclettico dell’800 da riscoprire attraverso alcune inedite sculture tra Palazzo Pitti e la sua Palazzina-studio a Firenze",
+      "date_display": "2016-07-27",
+      "date_year": 2016,
+      "date_certain": true,
+      "authors": [
+        "Elena Marconi",
+        "Benedetta Matucci"
+      ],
+      "identifiers": {
+        "doi": "10.14277/2280-8841/MDCCC-5-16-2",
+        "pages": "25–44",
+        "journal": "MDCCC 1800, vol.5"
+      },
+      "url": "https://edizionicafoscari.unive.it/riviste/mdccc-1800/2016/5/ignazio-villa-un-eclettico-dell800-da-riscoprire-a/",
+      "download_url": "https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2016/5/art-10.14277-2280-8841-MDCCC-5-16-3.pdf",
+      "institution": "Edizioni Ca’ Foscari / Gallerie degli Uffizi",
+      "evidence_kind": "MODERN_SCHOLARSHIP",
+      "rights": "CC BY 4.0; authors and journal credited.",
+      "notes": [
+        "Full 20-page PDF recovered and inspected. Printed DOI is -2, file name ends -3; preserve exact locator, not a second article identity.",
+        "p.26 footnote4 identifies Album di Ignazio Villa, Archivio Mario Sironi, Rome; privately held research lead, not an acquired manuscript.",
+        "p.32 footnote27 gives Firenze historical municipal dossiers, 1851–1886.",
+        "p.34 footnote31 cites letters to T.A. Gallarati Scotti dated 1852-01-29, 1853-02-05, 1853-12-24, private archive; not acquired.",
+        "p.43 bibliography verifies V10–V12."
+      ],
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": true,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": [
+        {
+          "sha256": "2fae1536d39d18b22c348378ab47d6fd96b7f6874aff842d740b736b2e16bc95",
+          "size_bytes": 5485110,
+          "publication_pages": "25–44",
+          "filename": "marconi-matucci-2016.pdf",
+          "download_url": "https://edizionicafoscari.unive.it/media/pdf/article/mdccc-1800/2016/5/art-10.14277-2280-8841-MDCCC-5-16-3.pdf",
+          "archival_status": "Full byte-exact copy saved as a session deliverable; canonical publisher URL retained."
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "title_original": "Opere scientifiche ed artistiche: Parte II – Arte",
+      "date_display": "1860",
+      "date_year": 1860,
+      "date_certain": true,
+      "url": "https://doi.org/10.14277/2280-8841/MDCCC-5-16-2",
+      "institution": "Biblioteca Comunale Pietro Siciliani, Galatina (figures cited in V09)",
+      "evidence_kind": "SECONDARY_BIBLIOGRAPHIC_LEAD",
+      "notes": [
+        "Two volumes, Firenze: Stamperia Granducale, per V09 p.43. Do not merge this 1860 art part into the 1858 scientific part."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V11",
+      "title_original": "Cenni biografici e relazione delle imprese artistico-commerciali di Angiolo Gatti da Pistoia",
+      "date_display": "1861",
+      "date_year": 1861,
+      "date_certain": true,
+      "url": "https://doi.org/10.14277/2280-8841/MDCCC-5-16-2",
+      "institution": "V09 bibliography p.43",
+      "evidence_kind": "SECONDARY_BIBLIOGRAPHIC_LEAD",
+      "notes": [
+        "Firenze: Coi Tipi di M. Cellini e Co. alla Galileiana."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V12",
+      "title_original": "Elenco generale dei documenti, onorificenze e giornali avuti dal Cav. Prof. Ignazio Villa dal 1827 al 1888 sulle arti e scienze",
+      "date_display": "1888",
+      "date_year": 1888,
+      "date_certain": true,
+      "url": "https://doi.org/10.14277/2280-8841/MDCCC-5-16-2",
+      "institution": "V09 bibliography p.43",
+      "evidence_kind": "SECONDARY_BIBLIOGRAPHIC_LEAD",
+      "notes": [
+        "Roma: Tip. economica dell'impresa di pubblicità. Full text is a priority source for awards, exhibitions and criticism; not acquired."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V13",
+      "title_original": "La bonificazione dell’agro romano da farsi senza alcuna operazione di prestito: considerazioni tecniche, amministrative, idrauliche, agricole e direttive",
+      "date_display": "1875",
+      "date_year": 1875,
+      "date_certain": true,
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "notes": [
+        "Original full text not acquired; title shortened with ellipsis only where shown."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V14",
+      "title_original": "Tutto ha progredito e l’arte?",
+      "date_display": "1875",
+      "date_year": 1875,
+      "date_certain": true,
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "notes": [
+        "Original full text not acquired; title shortened with ellipsis only where shown."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V15",
+      "title_original": "Invito nazionale per erigere nel Centro d’Italia [...] edificio ad uso di Esposizione permanente",
+      "date_display": "1865",
+      "date_year": 1865,
+      "date_certain": true,
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "notes": [
+        "Original full text not acquired; title shortened with ellipsis only where shown."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V16",
+      "title_original": "Relazione del progetto della facciata di Santa Maria del Fiore e suoi relativi tagli",
+      "date_display": "1864",
+      "date_year": 1864,
+      "date_certain": true,
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "notes": [
+        "Original full text not acquired; title shortened with ellipsis only where shown."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V17",
+      "title_original": "Alla illustre commissione per l’erezione della facciata di S. Maria del Fiore ed ai soscrittori e non soscrittori",
+      "date_display": "1883 / 1883?",
+      "date_year": 1883,
+      "date_certain": false,
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "notes": [
+        "Original full text not acquired; title shortened with ellipsis only where shown."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V18",
+      "title_original": "Memoria. Proposta di statistica sulle arti della architettura, scultura e pittura esistenti oltre i musei in tutte le nazioni del mondo",
+      "date_display": "19..? (catalog entry; unresolved)",
+      "date_year": null,
+      "date_certain": false,
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "notes": [
+        "Original full text not acquired; title shortened with ellipsis only where shown."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V19",
+      "title_original": "Elenco delle opere d’arte e scienze con relativi lavori delle pubblicazioni letterarie e conferenze tutto a stimolo del bene sociale",
+      "date_display": "1821 (catalog value; suspect)",
+      "date_year": null,
+      "date_certain": false,
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "notes": [
+        "Original full text not acquired; title shortened with ellipsis only where shown.",
+        "1821 would make this author about eight years old; probable catalog/identity error, not a corrected date. Must inspect title page; do not silently substitute V12 (1888)."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    },
+    {
+      "id": "V20",
+      "title_original": "Opere scientifiche ed artistiche",
+      "date_display": "1858",
+      "date_year": 1858,
+      "date_certain": true,
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "institution": "BiblioToscana",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD",
+      "notes": [
+        "Original full text not acquired; title shortened with ellipsis only where shown.",
+        "Accademia dei Georgofili catalog independently lists XVI pages and a folded plate; connection to separately paginated scientific part needs a physical/digital copy."
+      ],
+      "authors": [
+        "Ignazio Villa"
+      ],
+      "identifiers": {},
+      "rights": "Original historical work potentially public domain; modern catalog or scan rights require separate review.",
+      "accessed_utc": "2026-12-01",
+      "original_text_recovered": false,
+      "transcription_status": "NOT_STARTED",
+      "translation_status": "NOT_STARTED",
+      "transcriptions": [],
+      "preserved_files": []
+    }
+  ]
+}

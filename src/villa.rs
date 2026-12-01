@@ -1,7 +1,18 @@
 //! Villa-inspired modern reference mathematics; not a reconstruction of the 1858 equations.
 //! Longitude east-positive. UTC input is an idealized 86400-second day, no leap seconds.
+pub mod coordinates;
+pub mod time;
+pub mod solar;
+pub mod instrument;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Error { Range, NonFinite }
+pub enum Error { Range, NonFinite, Singular, UnsupportedDate, InvalidLeapSecond, Overflow }
+impl std::fmt::Display for Error {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "Villa reference engine: {self:?}")
+    }
+}
+impl std::error::Error for Error {}
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SolarClock { pub day_offset: i64, pub micros_of_day: i64 }
 pub fn mean_solar_clock(utc_second: u32, east_microdeg: i32) -> Result<SolarClock, Error> {
