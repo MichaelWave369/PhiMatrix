@@ -73,6 +73,15 @@ jobs:
       - run: cargo +stable run --locked --bin cosmology_growth -- 0.315 0 1
       - run: python tools/empirical_datasets.py check
       - run: python tools/empirical_datasets.py self-test
+      - run: cargo +stable build --locked --bin cosmology --bin cosmology_curved --bin cosmology_growth
+      - run: python tools/empirical_experiments.py self-test
+      - run: python tools/empirical_experiments.py run docs/empirical-reality/experiments/background-reference.json > empirical-receipt.json
+      - run: python tools/empirical_experiments.py replay empirical-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: empirical-receipt-${{ matrix.os }}
+          path: empirical-receipt.json
+          if-no-files-found: error
       - run: cargo +stable run --locked --release --bin villa_orbit -- snapshot 2451545 > villa-orbits.json
       - run: cargo +stable run --locked --release --bin villa_orbit -- venus 2456084.5 > villa-venus.json
       - uses: actions/upload-artifact@v4

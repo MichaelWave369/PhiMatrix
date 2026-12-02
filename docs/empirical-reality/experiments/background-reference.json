@@ -1,0 +1,84 @@
+{
+  "schema": "phimatrix.empirical-experiment/1",
+  "id": "background-reference",
+  "classification": "MODERN_REFERENCE",
+  "datasets": [],
+  "cases": [
+    {
+      "id": "flat-today",
+      "model": "flat-flrw",
+      "parameters": {
+        "h0_km_s_mpc": 67.4,
+        "omega_m0": 0.315,
+        "omega_r0": 0.000092,
+        "redshift": 0
+      },
+      "expect": "SUCCESS"
+    },
+    {
+      "id": "flat-early",
+      "model": "flat-flrw",
+      "parameters": {
+        "h0_km_s_mpc": 67.4,
+        "omega_m0": 0.315,
+        "omega_r0": 0.000092,
+        "redshift": 1100
+      },
+      "expect": "SUCCESS"
+    },
+    {
+      "id": "open-geometry",
+      "model": "curved-flrw",
+      "parameters": {
+        "h0_km_s_mpc": 70,
+        "omega_m0": 0.3,
+        "omega_r0": 0.00009,
+        "omega_k0": 0.1,
+        "redshift": 1
+      },
+      "expect": "SUCCESS"
+    },
+    {
+      "id": "closed-geometry",
+      "model": "curved-flrw",
+      "parameters": {
+        "h0_km_s_mpc": 70,
+        "omega_m0": 0.4,
+        "omega_r0": 0.00009,
+        "omega_k0": -0.1,
+        "redshift": 3
+      },
+      "expect": "SUCCESS"
+    },
+    {
+      "id": "matter-growth",
+      "model": "linear-growth",
+      "parameters": {
+        "omega_m0": 1,
+        "omega_k0": 0,
+        "redshift": 5
+      },
+      "expect": "SUCCESS"
+    },
+    {
+      "id": "lambda-growth",
+      "model": "linear-growth",
+      "parameters": {
+        "omega_m0": 0.315,
+        "omega_k0": 0,
+        "redshift": 1
+      },
+      "expect": "SUCCESS"
+    },
+    {
+      "id": "unsupported-growth-redshift",
+      "model": "linear-growth",
+      "parameters": {
+        "omega_m0": 0.315,
+        "omega_k0": 0,
+        "redshift": 21
+      },
+      "expect": "REJECTED"
+    }
+  ]
+}
