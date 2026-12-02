@@ -1,6 +1,7 @@
 //! Bounded flat FLRW background with matter, radiation and cosmological constant.
 //! Model inputs are supplied parameters, not an observational fit.
 pub mod curvature;
+pub mod growth;
 pub const C_KM_S:f64=299_792.458;
 pub const MPC_KM:f64=3.0856775814913673e19;
 pub const GYR_SECONDS:f64=31_557_600_000_000_000.;

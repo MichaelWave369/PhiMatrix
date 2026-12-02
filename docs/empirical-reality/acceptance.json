@@ -33,7 +33,9 @@
             "src/cosmology.rs",
             "tests/fixtures/flrw-mpmath.csv",
             "docs/empirical-reality/curvature.md",
-            "tests/fixtures/flrw-curvature-mpmath.csv"
+            "tests/fixtures/flrw-curvature-mpmath.csv",
+            "docs/empirical-reality/growth.md",
+            "tests/fixtures/flrw-growth-mpmath.csv"
           ]
         },
         {
@@ -45,7 +47,9 @@
             "src/cosmology.rs",
             "tests/fixtures/flrw-mpmath.csv",
             "docs/empirical-reality/curvature.md",
-            "tests/fixtures/flrw-curvature-mpmath.csv"
+            "tests/fixtures/flrw-curvature-mpmath.csv",
+            "docs/empirical-reality/growth.md",
+            "tests/fixtures/flrw-growth-mpmath.csv"
           ]
         },
         {
@@ -63,7 +67,8 @@
           "requirement": "Cross-platform CI",
           "state": "PARTIAL",
           "evidence": [
-            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46802130018"
+            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46802130018",
+            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46803835869"
           ]
         }
       ]

@@ -41,3 +41,7 @@ PR21 merged at ff5564c1f36fc1f48996bfa672725d499624f64b, CI 46787926677 green. N
 ## R0.22 — ER01 curved FLRW candidate
 
 PR22 merged at 59088985eb0e88ff39641efe7aae24fd0f8f9277; main CI 46802130018 green. Separate curved expanding background, signed curvature closure, radial/transverse distances, stable near-flat limit and six locally generated mpmath fixtures. See [curvature reference](curvature.md). Local Rust execution unavailable; candidate CI pending. Growth, dataset registry, manifest/replay and workbench remain partial or planned.
+
+## R0.23 — ER01 linear growth candidate
+
+PR23 merged at e5e816da173becc6d03b1fb5f57caaad47d6b500; CI 46803835869 green. Radiation-free matter/curvature/Lambda linear growth via RK4, nine locally computed 55-digit independent Heath integral references, analytic limits and step refinement. See [growth](growth.md). No observed power spectrum or fit. Native CI pending; registry/manifest/workbench remain open.
