@@ -125,6 +125,26 @@
       "pin": null,
       "max_bytes": 250000000,
       "notes": "Measured flux-transmission fluctuations, not a 3D matter power spectrum. Product path, rights, units, masks and covariance review pending."
+    },
+    {
+      "id": "sparc-mass-models-mrt",
+      "phase": "ER02",
+      "classification": "OBSERVATIONAL_DATA",
+      "status": "DISCOVERED",
+      "title": "SPARC mass models Table 2",
+      "version": "Lelli et al. 2016c",
+      "source": "https://astroweb.cwru.edu/SPARC/",
+      "download": "https://astroweb.cwru.edu/SPARC/MassModels_Lelli2016c.mrt",
+      "attribution": "Lelli, McGaugh, Schombert, 2016 AJ 152 157; original rotation-curve references in Table 1",
+      "rights": {
+        "state": "REVIEW_REQUIRED",
+        "license": null,
+        "evidence": "https://astroweb.cwru.edu/SPARC/",
+        "redistribution": "NOT_AUTHORIZED_BY_REGISTRY"
+      },
+      "pin": null,
+      "max_bytes": 2000000,
+      "notes": "Official MRT format and text inspected; original complete bytes not acquired. Signed velocity components and uncertainty notes retained in importer contract."
     }
   ]
 }
