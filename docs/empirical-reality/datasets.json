@@ -1,0 +1,130 @@
+{
+  "schema": "phimatrix.dataset-registry/1",
+  "review_date": "2026-12-01",
+  "entries": [
+    {
+      "id": "hyg-v41-bright",
+      "phase": "REN-05",
+      "classification": "OBSERVATIONAL_DATA",
+      "status": "PINNED_LOCAL",
+      "title": "HYG v4.1 bright-star derivative",
+      "version": "c7f7f883fe678cc7680169a50ccd7dcc49b060ce",
+      "source": "https://github.com/astronexus/HYG-Database/tree/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/hyg",
+      "download": null,
+      "attribution": "David Nash / Astronexus, HYG v4.1",
+      "rights": {
+        "state": "DOCUMENTED",
+        "license": "CC-BY-SA-4.0",
+        "evidence": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "redistribution": "LICENSE_CONDITIONS"
+      },
+      "pin": {
+        "sha256": "1d42c6b1af1ae0f244f191d99f29e21abc98af8a87d12ddafd45d932b16825da",
+        "bytes": 459345,
+        "path": "data/catalogs/hyg-v41-bright.tsv"
+      },
+      "max_bytes": 1000000,
+      "notes": "Existing derived catalog, 8920 rows; see data/catalogs/README.md and sidecar. Pin covers derivative, not upstream raw CSV."
+    },
+    {
+      "id": "sparc-rotmod",
+      "phase": "ER02",
+      "classification": "OBSERVATIONAL_DATA",
+      "status": "DISCOVERED",
+      "title": "SPARC late-type galaxy rotation curves and Newtonian mass models",
+      "version": "Lelli et al. 2016c",
+      "source": "https://astroweb.cwru.edu/SPARC/",
+      "download": "https://astroweb.cwru.edu/SPARC/Rotmod_LTG.zip",
+      "attribution": "Federico Lelli, Stacy S. McGaugh, James M. Schombert; cite 2016 AJ 152 157 and underlying rotation-curve sources as appropriate",
+      "rights": {
+        "state": "REVIEW_REQUIRED",
+        "license": null,
+        "evidence": "https://astroweb.cwru.edu/SPARC/",
+        "redistribution": "NOT_AUTHORIZED_BY_REGISTRY"
+      },
+      "pin": null,
+      "max_bytes": 5000000,
+      "notes": "Official page lists 175 late-type galaxies and mass-model ZIP. Container DNS failed; no bytes acquired. Zenodo record 16284118 lists MD5 e4c8b92766026770ed35e5889064e12b and CC BY 4.0; depositor authority and equivalence to official bytes not confirmed. Do not adopt mirror license or checksum as official."
+    },
+    {
+      "id": "sparc-sample",
+      "phase": "ER02",
+      "classification": "OBSERVATIONAL_DATA",
+      "status": "DISCOVERED",
+      "title": "SPARC galaxy sample Table 1",
+      "version": "Lelli et al. 2016c",
+      "source": "https://astroweb.cwru.edu/SPARC/",
+      "download": "https://astroweb.cwru.edu/SPARC/SPARC_Lelli2016c.mrt",
+      "attribution": "Lelli, McGaugh, Schombert, 2016 AJ 152 157",
+      "rights": {
+        "state": "REVIEW_REQUIRED",
+        "license": null,
+        "evidence": "https://astroweb.cwru.edu/SPARC/",
+        "redistribution": "NOT_AUTHORIZED_BY_REGISTRY"
+      },
+      "pin": null,
+      "max_bytes": 1000000,
+      "notes": "Fixed-width documented table with distance, inclination, quality flags 1 high/2 medium/3 low, references. Web text inspected, exact bytes not acquired. No quality exclusion policy finalized."
+    },
+    {
+      "id": "bullet-cluster-maps",
+      "phase": "ER03",
+      "classification": "OBSERVATIONAL_DATA",
+      "status": "DISCOVERED",
+      "title": "Bullet Cluster quantitative mass/gas map research lead",
+      "version": "Product selection pending",
+      "source": "https://doi.org/10.1051/0004-6361/201527959",
+      "download": null,
+      "attribution": "Cite selected quantitative map and instrument teams; exact product pending",
+      "rights": {
+        "state": "REVIEW_REQUIRED",
+        "license": null,
+        "evidence": "https://doi.org/10.1051/0004-6361/201527959",
+        "redistribution": "NOT_AUTHORIZED_BY_REGISTRY"
+      },
+      "pin": null,
+      "max_bytes": 100000000,
+      "notes": "Research paper describes inferred mass map; actual quantitative FITS products, coordinate registration and uncertainties not acquired. No promotional-image science."
+    },
+    {
+      "id": "planck-pr3-spectra",
+      "phase": "ER07",
+      "classification": "OBSERVATIONAL_DATA",
+      "status": "DISCOVERED",
+      "title": "Planck PR3 CMB spectra and likelihood product lead",
+      "version": "PR3 (2018); exact file release pending",
+      "source": "https://pla.esac.esa.int/pla/",
+      "download": null,
+      "attribution": "Planck Collaboration; exact product citation pending",
+      "rights": {
+        "state": "REVIEW_REQUIRED",
+        "license": null,
+        "evidence": "https://esdcdoi.esac.esa.int/doi/html/data/astronomy/planck/Catalogue_PCNT.html",
+        "redistribution": "NOT_AUTHORIZED_BY_REGISTRY"
+      },
+      "pin": null,
+      "max_bytes": 250000000,
+      "notes": "ESA archive record reports CC BY-NC 3.0 IGO for its archive data; confirm selected spectra/likelihood product terms individually. No spectra acquired."
+    },
+    {
+      "id": "desi-dr1-lya-deltas",
+      "phase": "ER08",
+      "classification": "OBSERVATIONAL_DATA",
+      "status": "DISCOVERED",
+      "title": "DESI DR1 Lyman-alpha Year 1 Deltas VAC",
+      "version": "DR1 Y1; exact file release pending",
+      "source": "https://data.desi.lbl.gov/doc/releases/dr1/vac/lya-deltas/",
+      "download": null,
+      "attribution": "DESI Collaboration and relevant VAC paper",
+      "rights": {
+        "state": "REVIEW_REQUIRED",
+        "license": null,
+        "evidence": "https://data.desi.lbl.gov/doc/releases/dr1/",
+        "redistribution": "NOT_AUTHORIZED_BY_REGISTRY"
+      },
+      "pin": null,
+      "max_bytes": 250000000,
+      "notes": "Measured flux-transmission fluctuations, not a 3D matter power spectrum. Product path, rights, units, masks and covariance review pending."
+    }
+  ]
+}

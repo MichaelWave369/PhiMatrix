@@ -21,8 +21,12 @@
         {
           "id": "ER01-02",
           "requirement": "Dataset provenance/acquisition/checksums/licenses",
-          "state": "PLANNED",
-          "evidence": []
+          "state": "PARTIAL",
+          "evidence": [
+            "docs/empirical-reality/datasets.json",
+            "docs/empirical-reality/datasets.md",
+            "tools/empirical_datasets.py"
+          ]
         },
         {
           "id": "ER01-03",
@@ -68,7 +72,8 @@
           "state": "PARTIAL",
           "evidence": [
             "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46802130018",
-            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46803835869"
+            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46803835869",
+            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46809802384"
           ]
         }
       ]
