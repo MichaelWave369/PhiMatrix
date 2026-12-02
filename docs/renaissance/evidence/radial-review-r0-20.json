@@ -1,0 +1,37 @@
+{
+  "schema": "phimatrix.villa.radial-review/1",
+  "classification": "MANUFACTURED_TEST",
+  "review_scope": "Controlled repair after source review; not independent scientific certification or georeferencing.",
+  "issues_reproduced_before_fix": [
+    {
+      "mutant": "Copy every training control into holdout with renamed IDs",
+      "observed": "Accepted; train and holdout RMSE identical for every model"
+    },
+    {
+      "mutant": "Set one training x to -100",
+      "observed": "Accepted despite declared image bounds"
+    },
+    {
+      "mutant": "Change classification to SYNTHETIC",
+      "observed": "Accepted and silently relabeled MEASURED_UNVERIFIED"
+    }
+  ],
+  "repair": "Require measured-unverified schema classification, valid digest and image geometry; reject controls outside image, repeated pixel readings, shared latitude rings across splits, and insufficient latitude diversity.",
+  "split_contract": "At least two distinct latitude rings per split; training and holdout rings disjoint; no reused measured pixel even under renamed IDs.",
+  "verification": [
+    {
+      "command": "python tools/check_villa_map_calibration.py",
+      "result": "PASS; preserved real results and sensitivity tolerances; 11 invalid-control mutants rejected"
+    },
+    {
+      "command": "python tools/calibrate_villa_map.py --self-test",
+      "result": "PASS; existing separate manufactured 2D comparison unchanged"
+    },
+    {
+      "command": "compare(real_controls) == retained_results_without_measurement_sensitivity",
+      "result": "PASS; exact Python data equality, no numerical result/tolerance edits"
+    }
+  ],
+  "preserved_results_sha256": "35f3994671af0e146a73b09c62d6c7c1b1af3c6b3ff3624e06aa11d0feb688ad",
+  "limitations": "Retained visual measurements remain MEASURED_UNVERIFIED. Holdout diagnostics do not prove a historical projection, a calibrated error distribution, or 2D registration."
+}

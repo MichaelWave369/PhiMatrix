@@ -1,0 +1,71 @@
+{
+  "schema": "phimatrix.renaissance.instrument-evidence/1",
+  "baseline_commit": "e298e690a4f91583fa32fbc4384fd60d83c63412",
+  "execution_environment": "Linux x86_64; Rust stable 1.100.1; Chrome for Testing 151.0.7922.34",
+  "verification_authority": "IMPLEMENTER_EXECUTED_NOT_INDEPENDENT_REVIEW",
+  "native_tests": {
+    "command": "cargo test --locked villa::web --lib",
+    "passed": 4,
+    "failed": 0
+  },
+  "http_check": "instrument-http-r0-20.json",
+  "browser_check": "instrument-browser-r0-20.json",
+  "visual_inspection": {
+    "desktop": "Mean/apparent dial hands and actual numerical sine profile visible; no blank panels.",
+    "mobile": "Opened dial/wave/catalog panels fit 390px and 320px; actual dial and wave screenshots inspected."
+  },
+  "retained_failures": [
+    {
+      "step": "initial targeted compilation",
+      "reason": "Malformed format construction in the new wave JSON; fixed before native test passed. Concurrent modules not yet present caused independent temporary compile errors.",
+      "assertions_removed": false
+    },
+    {
+      "step": "system Chromium launch",
+      "reason": "/usr/bin/chromium launcher exists but /usr/lib/chromium/chromium binary is missing.",
+      "product_failure": false
+    },
+    {
+      "step": "Playwright browser install",
+      "reason": "cdn.playwright.dev returned HTTP403; official Google storage fallback succeeded.",
+      "product_failure": false
+    }
+  ],
+  "browser_acquisition": {
+    "url": "https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip",
+    "role": "optional developer verification tool; no product dependency"
+  },
+  "screenshots": [
+    {
+      "filename": "villa-r0-20-references.png",
+      "sha256": "6acd621ff96198e182b5e35aa7200c6ab77f1908854191a1ce5b181e48db9c9b",
+      "bytes": 848361,
+      "storage": "local development receipt; not embedded in repository"
+    },
+    {
+      "filename": "villa-r0-20-dial-mobile.png",
+      "sha256": "791030554f58805c47c5c240e69fcd7d3bce660d363fc4ee065f834c24aed1de",
+      "bytes": 50551,
+      "storage": "local development receipt; not embedded in repository"
+    },
+    {
+      "filename": "villa-r0-20-wave-mobile.png",
+      "sha256": "4a81b4a5cd4a9b1dbccda8478fffbef125b0135fda2eb7b702148b7eb1905bb1",
+      "bytes": 44510,
+      "storage": "local development receipt; not embedded in repository"
+    },
+    {
+      "filename": "villa-r0-10-mobile.png",
+      "sha256": "0d7b601d9f683f35e84601e97a8ad466087100cabe06b0291e8c20ca049c36c5",
+      "bytes": 491795,
+      "storage": "local development receipt; not embedded in repository"
+    }
+  ],
+  "scientific_limits": [
+    "Mechanical view is modern indication geometry, not recovered historical gearing.",
+    "Manufactured MHD is dimensionless linear transverse reference with prescribed initial state; not cosmological hydrodynamics or Villa force law.",
+    "Finite-volume upwind numerical diffusion is visible and measured; energy is not exactly conserved below CFL1.",
+    "Catalog files remain user-supplied/unverified at server boundary even when tests load the pinned acquired subset."
+  ],
+  "candidate_status": "LOCALLY_TESTED; exact published-head CI and post-merge CI required"
+}

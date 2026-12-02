@@ -1,0 +1,295 @@
+{
+  "schema": "phimatrix.acceptance/1",
+  "mission_sha256": "978525fdb0df7a6c6aa7909b0e19b7d31d04fb978289067d70ce3ff033ebb3f8",
+  "phases": [
+    {
+      "id": "ER01",
+      "name": "GROUND TRUTH",
+      "implementation_state": "PLANNED",
+      "validation_state": "PLANNED",
+      "criteria": [
+        {
+          "id": "ER01-01",
+          "requirement": "Versioned units/constants",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER01-02",
+          "requirement": "Dataset provenance/acquisition/checksums/licenses",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER01-03",
+          "requirement": "FLRW expansion/ages/distances/density/growth domains",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER01-04",
+          "requirement": "Independent reference fixtures",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER01-05",
+          "requirement": "Reproducible experiments/error budgets",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER01-06",
+          "requirement": "Cross-platform CI",
+          "state": "PLANNED",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ER02",
+      "name": "GALACTIC DYNAMICS",
+      "implementation_state": "PLANNED",
+      "validation_state": "PLANNED",
+      "criteria": [
+        {
+          "id": "ER02-01",
+          "requirement": "Verified full usable SPARC sample and documented exclusions",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER02-02",
+          "requirement": "Competing rotation models",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER02-03",
+          "requirement": "Residuals/uncertainties/holdout",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER02-04",
+          "requirement": "Population and individual visualization",
+          "state": "PLANNED",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ER03",
+      "name": "COLLISION",
+      "implementation_state": "PLANNED",
+      "validation_state": "PLANNED",
+      "criteria": [
+        {
+          "id": "ER03-01",
+          "requirement": "Quantitative registered Bullet Cluster data",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER03-02",
+          "requirement": "Lensing/centroid/separation uncertainties",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER03-03",
+          "requirement": "Competing model limits",
+          "state": "PLANNED",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ER04",
+      "name": "HYDRODYNAMICS",
+      "implementation_state": "PLANNED",
+      "validation_state": "PLANNED",
+      "criteria": [
+        {
+          "id": "ER04-01",
+          "requirement": "Conservative 1D and multidimensional references",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER04-02",
+          "requirement": "Validated3D finite-volume solver",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER04-03",
+          "requirement": "Stability/convergence/conservation",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER04-04",
+          "requirement": "Bounded resources and exports",
+          "state": "PLANNED",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ER05",
+      "name": "QUANTUM CONDENSATE",
+      "implementation_state": "PLANNED",
+      "validation_state": "PLANNED",
+      "criteria": [
+        {
+          "id": "ER05-01",
+          "requirement": "Validated GPE",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER05-02",
+          "requirement": "Validated Schrodinger-Poisson",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER05-03",
+          "requirement": "3D experiments/norm/energy/convergence",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER05-04",
+          "requirement": "Explicit boson physics and units",
+          "state": "PLANNED",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ER06",
+      "name": "RECOMBINATION",
+      "implementation_state": "PLANNED",
+      "validation_state": "PLANNED",
+      "criteria": [
+        {
+          "id": "ER06-01",
+          "requirement": "Nonequilibrium hydrogen/helium histories",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER06-02",
+          "requirement": "Temperature/opticaldepth/visibility",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER06-03",
+          "requirement": "Independent recombination references",
+          "state": "PLANNED",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ER07",
+      "name": "COSMIC ECHO",
+      "implementation_state": "PLANNED",
+      "validation_state": "PLANNED",
+      "criteria": [
+        {
+          "id": "ER07-01",
+          "requirement": "Verified real TT/TE/EE data",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER07-02",
+          "requirement": "Pinned Boltzmann baseline",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER07-03",
+          "requirement": "Uncertainty/covariance/likelihood domains",
+          "state": "PLANNED",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ER08",
+      "name": "COSMIC WEB",
+      "implementation_state": "PLANNED",
+      "validation_state": "PLANNED",
+      "criteria": [
+        {
+          "id": "ER08-01",
+          "requirement": "Verified survey spectra/statistics",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER08-02",
+          "requirement": "Flux/matter power tools",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER08-03",
+          "requirement": "Thermal/velocity/resolution systematics",
+          "state": "PLANNED",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "ER09",
+      "name": "EMPIRICAL REALITY",
+      "implementation_state": "PLANNED",
+      "validation_state": "PLANNED",
+      "criteria": [
+        {
+          "id": "ER09-01",
+          "requirement": "Versioned unified model/data contracts",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER09-02",
+          "requirement": "Quantitative preregistered multi-dataset comparison",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER09-03",
+          "requirement": "Replay/negative results/falsification",
+          "state": "PLANNED",
+          "evidence": []
+        },
+        {
+          "id": "ER09-04",
+          "requirement": "Independent model and review procedures",
+          "state": "PLANNED",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "states": [
+    "PLANNED",
+    "RESEARCHED",
+    "IMPLEMENTED",
+    "TESTED",
+    "REFERENCE_VALIDATED",
+    "OBSERVATIONALLY_COMPARED",
+    "INTEGRATED",
+    "BLOCKED",
+    "PARTIAL",
+    "FALSIFIED_WITHIN_TEST_DOMAIN"
+  ],
+  "policy": "Implementation and validation are separate. Tests and simulations are not observations. No completion percentages."
+}

@@ -59,6 +59,9 @@ jobs:
       - run: cargo +stable build --locked --bin villa_web
       - run: python tools/check_villa_http.py
       - run: python tools/check_villa_sources.py
+      - run: python tools/check_villa_catalog.py
+      - run: python tools/check_villa_celestial_reference.py
+      - run: python tools/check_villa_map_calibration.py
       - run: python tools/calibrate_villa_map.py --self-test
       - run: cargo +stable run --locked --bin villa_mechanical -- dial 2451545 43.77 11.25 -0.833
       - run: cargo +stable run --locked --bin villa_mechanical -- train 1 1 12:48:external 20:60:external

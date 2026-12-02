@@ -12,6 +12,7 @@ pub mod historical;
 pub mod mechanical;
 pub mod fluidale;
 pub mod handoff;
+pub mod celestial;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Error { Range, NonFinite, Singular, UnsupportedDate, InvalidLeapSecond, Overflow, NoConvergence }

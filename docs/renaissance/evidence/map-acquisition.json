@@ -1,0 +1,147 @@
+{
+  "schema": "phimatrix.villa.map-acquisition/1",
+  "classification": "HISTORICAL_SOURCE",
+  "status": "ACQUIRED_AND_IMAGE_HASH_VERIFIED",
+  "files": [
+    {
+      "path": "villa-celestial-1858.jp2",
+      "source_url": "https://tile.loc.gov/storage-services/service/gmd/gmd3/g3190/g3190/ct003916.jp2",
+      "size_bytes": 39302748,
+      "sha256": "d091a7a878f33ed1838e1bc88fc0045ca0d2d4de4445782bd6727e06fa576ce3",
+      "integrity": "PINNED_IMAGE_BYTES",
+      "classification": "HISTORICAL_SOURCE"
+    },
+    {
+      "path": "villa-terrestrial-1858.jp2",
+      "source_url": "https://tile.loc.gov/storage-services/service/gmd/gmd3/g3201/g3201b/ct011756.jp2",
+      "size_bytes": 87907568,
+      "sha256": "c9e79f3f47c833a45e68c768d4f2726a5ecf448bdf24ad2157c5a03c92413203",
+      "integrity": "PINNED_IMAGE_BYTES",
+      "classification": "HISTORICAL_SOURCE"
+    },
+    {
+      "path": "villa-celestial-1858-pct25.jpg",
+      "source_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3190:g3190:ct003916/full/pct:25/0/default.jpg",
+      "size_bytes": 2605580,
+      "sha256": "dfbc1e3dd6608d16256568b9ee9d7272522b593a3dd67bbffb64e4e6ea24d830",
+      "integrity": "PINNED_IMAGE_BYTES",
+      "classification": "HISTORICAL_SOURCE"
+    },
+    {
+      "path": "villa-terrestrial-1858-pct25.jpg",
+      "source_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3201:g3201b:ct011756/full/pct:25/0/default.jpg",
+      "size_bytes": 3382733,
+      "sha256": "e550589505e44f8978980fb13ffdfc6723b28af22a3b1706376b8e5ffa0d5fd8",
+      "integrity": "PINNED_IMAGE_BYTES",
+      "classification": "HISTORICAL_SOURCE"
+    },
+    {
+      "path": "villa-celestial-1858-item.json",
+      "source_url": "https://www.loc.gov/item/2013593224/?fo=json",
+      "size_bytes": 38754,
+      "sha256": "7c0d835583cb9bf41495bf1e0828bb7fbdee02b19a32a96976d87525caf879b7",
+      "integrity": "ACQUIRED_MUTABLE_METADATA",
+      "classification": "MODERN_REFERENCE"
+    },
+    {
+      "path": "villa-terrestrial-1858-item.json",
+      "source_url": "https://www.loc.gov/item/2019360485/?fo=json",
+      "size_bytes": 49666,
+      "sha256": "db6613d9501ecb88b7dd2e29e1647d0fcea457d155c394f0b72aa7cf4cf17e8a",
+      "integrity": "ACQUIRED_MUTABLE_METADATA",
+      "classification": "MODERN_REFERENCE"
+    },
+    {
+      "path": "villa-celestial-1858-info.json",
+      "source_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3190:g3190:ct003916/info.json",
+      "size_bytes": 1389,
+      "sha256": "ad8383e22bdaadfc6ef01e8800c2ae118542db0065b8bf23a69fa7ce15ef6a2f",
+      "integrity": "ACQUIRED_MUTABLE_METADATA",
+      "classification": "MODERN_REFERENCE"
+    },
+    {
+      "path": "villa-terrestrial-1858-info.json",
+      "source_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3201:g3201b:ct011756/info.json",
+      "size_bytes": 1390,
+      "sha256": "d1525ab440e77429da0168eef19529f7d97303fdfb9638a7a4155eab90d00e5c",
+      "integrity": "ACQUIRED_MUTABLE_METADATA",
+      "classification": "MODERN_REFERENCE"
+    }
+  ],
+  "total_bytes": 133289828,
+  "maximum_bytes": 135000000,
+  "credit": "Library of Congress, Geography and Map Division",
+  "rights": "LOC item-specific free-use/reuse statement in preserved metadata; no contrary rights advisory observed.",
+  "limitations": [
+    "JP2 service derivatives acquired; TIFF preservation masters not acquired.",
+    "Image integrity is not a transcription, projection calibration or validation of Villa's physical hypotheses.",
+    "Mutable LOC JSON may change; every acquired metadata file receives its own checksum."
+  ],
+  "acquired_utc": "2026-12-02",
+  "full_resolution_derivatives": [
+    {
+      "source_id": "V02",
+      "path": "data/local/maps/villa-celestial-1858.jp2",
+      "pixel_dimensions": [
+        16364,
+        10336
+      ]
+    },
+    {
+      "source_id": "V01",
+      "path": "data/local/maps/villa-terrestrial-1858.jp2",
+      "pixel_dimensions": [
+        15592,
+        18132
+      ]
+    }
+  ],
+  "metadata_snapshot_pins": [
+    {
+      "path": "villa-celestial-1858-item.json",
+      "source_url": "https://www.loc.gov/item/2013593224/?fo=json",
+      "size_bytes": 38754,
+      "sha256": "7c0d835583cb9bf41495bf1e0828bb7fbdee02b19a32a96976d87525caf879b7",
+      "integrity": "ACQUIRED_MUTABLE_METADATA",
+      "classification": "MODERN_REFERENCE"
+    },
+    {
+      "path": "villa-terrestrial-1858-item.json",
+      "source_url": "https://www.loc.gov/item/2019360485/?fo=json",
+      "size_bytes": 49666,
+      "sha256": "db6613d9501ecb88b7dd2e29e1647d0fcea457d155c394f0b72aa7cf4cf17e8a",
+      "integrity": "ACQUIRED_MUTABLE_METADATA",
+      "classification": "MODERN_REFERENCE"
+    },
+    {
+      "path": "villa-celestial-1858-info.json",
+      "source_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3190:g3190:ct003916/info.json",
+      "size_bytes": 1389,
+      "sha256": "ad8383e22bdaadfc6ef01e8800c2ae118542db0065b8bf23a69fa7ce15ef6a2f",
+      "integrity": "ACQUIRED_MUTABLE_METADATA",
+      "classification": "MODERN_REFERENCE"
+    },
+    {
+      "path": "villa-terrestrial-1858-info.json",
+      "source_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3201:g3201b:ct011756/info.json",
+      "size_bytes": 1390,
+      "sha256": "d1525ab440e77429da0168eef19529f7d97303fdfb9638a7a4155eab90d00e5c",
+      "integrity": "ACQUIRED_MUTABLE_METADATA",
+      "classification": "MODERN_REFERENCE"
+    }
+  ],
+  "reproduce": [
+    "python tools/import_villa_maps.py --download --output data/local/maps",
+    "python tools/import_villa_maps.py --verify --output data/local/maps",
+    "python tools/import_villa_maps.py --source-dir /path/to/acquired/maps --output data/local/maps"
+  ],
+  "verification_receipt": {
+    "local_python_import": "PASS: 8 files; 133289828 total bytes, all four pinned image hashes matched.",
+    "offline_verification": "PASS; no image decode/network request.",
+    "tamper_control": "PASS: corrupted first JP2 rejected by size/SHA256 before publication; temporary files removed.",
+    "cross_platform": "Python standard library; hosted CI not yet run for this new tool."
+  },
+  "socket_timeout_seconds": 45,
+  "file_wall_seconds": 120,
+  "total_wall_seconds": 360
+}

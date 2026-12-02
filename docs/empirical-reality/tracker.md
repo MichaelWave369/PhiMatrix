@@ -1,0 +1,35 @@
+# Operation Empirical Reality — durable tracker
+
+Controlling authority: [unaltered user mission](mission.md), SHA-256 `978525fdb0df7a6c6aa7909b0e19b7d31d04fb978289067d70ce3ff033ebb3f8`.
+Current explicit user instruction takes precedence over prior acceptance-gate wording.
+The Renaissance mission and all its unmet requirements are preserved.
+
+Baseline: PR20 merged as `e298e690a4f91583fa32fbc4384fd60d83c63412`; main CI [46782535945](https://github.com/MichaelWave369/PhiMatrix/actions/runs/46782535945) successful on Ubuntu and Windows. No open PRs or issues at initial inspection. Local untouched baseline:91 Rust tests passed (85unit+6integration).
+
+[Renaissance current handoff](../renaissance/handoff-current.md) records actual catalog acquisition, reference extensions, functional views and newly recovered full-resolution maps. Incomplete historical reconstruction is not declared complete. Further modern improvements remain in its ledger. Source-dependent historical models do not block independent modern scientific work indefinitely.
+
+## Nine-phase acceptance
+
+The [machine-readable acceptance register](acceptance.json) separates implementation and validation. All Empirical Reality phases start PLANNED; local in-progress code is not published evidence.
+
+| Phase | Implementation | Validation | Next executable acceptance |
+|---|---|---|---|
+| ER01 Ground Truth | PLANNED | PLANNED | Bounded units, constants, FLRW reference, independent fixtures and experiment replay |
+| ER02 Galactic Dynamics | PLANNED | PLANNED | Acquire/verify SPARC distribution and its redistribution terms |
+| ER03 Collision | PLANNED | PLANNED | Quantitative cluster map provenance/coordinate contracts |
+| ER04 Hydrodynamics | PLANNED | PLANNED | Conservative1D solver and analytic benchmarks before3D |
+| ER05 Quantum Condensate | PLANNED | PLANNED | Explicit normalized units and analytical wave benchmarks |
+| ER06 Recombination | PLANNED | PLANNED | Versioned Saha approximation before nonequilibrium references |
+| ER07 Cosmic Echo | PLANNED | PLANNED | Pin real spectra and independently reproducible backend |
+| ER08 Cosmic Web | PLANNED | PLANNED | Dataset/flux convention and uncertainty audit |
+| ER09 Empirical Reality | PLANNED | PLANNED | Contracts first; no unquantified model receives a fabricated score |
+
+## Integration boundary
+
+[Pinned interface audit](interface-audit.json): actual selected source read in10external repositories. No external integration or adapter conformance claimed. PhiGPU has no numerical hardware backend; CPU reference path is required. PhiPocketRotator repository identity remains unresolved. No other repository changed.
+
+## Continuity and publication
+
+Work is staged in cohesive increments. Main and candidate CI must pass before a merge; resulting main must pass before advancing. Branches are retained; no force pushes, test bypass or Daybreak use. Publication receipts are recorded in the next durable increment, avoiding a self-referential commit-hash receipt.
+
+Next action: publish the Renaissance remediation/handoff increment with exact-head Ubuntu/Windows CI, then publish the independently checked ER01 scientific foundation. Subsequent phases remain required; this checkpoint is not the final deliverable.

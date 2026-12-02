@@ -227,3 +227,17 @@ Main 6a11456eafc886e6a163d5c2b1ee0d8ceb920ec8 (PR18 repaired and merged; main CI
 ## R0.19 candidate — Unification
 
 Main e9e2fa720b049cfd83ece7ff7a7e04c5f9bf0019 (PR19 merged; CI 46778450440 green). Read-only permitted nested-world tick snapshot adapter, canonical bounded fractional clock handoff with authority NONE, independent Python Fraction comparison harness and acceptance ledger. See [Unification](unification.md). No external integration or full historical reconstruction claimed. All unresolved criteria retained. Empirical Reality queued pending acceptance of bounded handoff; no silent waiver. Exact-head CI required.
+
+## R0.20 — acquired evidence and bounded reference completion
+
+Audited PR20 merged; main `e298e690a4f91583fa32fbc4384fd60d83c63412` green (run46782535945). Current user mission is [Operation Empirical Reality](../empirical-reality/mission.md); it authorizes continued implementation and an honest bounded handoff without treating historical blockers as science completed.
+
+Acquired exact pinned HYGv4.1 (33,932,548bytes), preserved8,920 bright-star rows with CC-BY-SA attribution/license and hashes. Sixty ERFA cases and four CDS position checks validate stated approximations; shared Hipparcos ancestry is explicit. Additional fixed-J2000ecliptic/separateICRSgalactic transforms have24 compiled-ERFA cases. Frozen-mean-direction rise/set/grazing/circumpolar/meridian UT1 events are implemented with explicit limits. Current [catalog](catalog.md) and [celestial reference](celestial-reference.md) supersede the earlier acquisition-blocked statements.
+
+Both full-resolution official LOCJP2service derivatives plus JPEG/metadata are now acquired and hash verified. [Actual radial calibration](map-calibration-current.md) preserves disagreements for every tested projection and primary-source northern expansion text. No standard projection/prime meridian is asserted from an attractive overlay. Original1858/1874 books and1988clock mechanism pages remain unacquired; see [fresh recovery evidence](evidence/source-recovery-2026-12-02.json).
+
+Mechanical dial and manufactured modern linearMHD plots now calculate/display actual native outputs. Four web unit tests, HTTPanalytic/convergence/rejection checks and15browser groups passed with real catalog data, desktop and390/320px layouts, no browser errors/nonlocal requests. Scientific labels preserve modernreference vs manufacturedtest vs historicalsource distinctions.
+
+The [current nine-phase handoff](handoff-current.md) retains all outstanding modern and historical requirements. No phase is fully historically reconstructed; nutation/boundaries, measured historical astrometry/EOP, precision event/gravity extensions, further regional map transcription and justified external conformance remain open. Independent modern Empirical Reality work proceeds under its explicit concurrency directive without claiming these complete. All existing engine/checkpoint behavior and tests preserved.
+
+Local checks and exact publication evidence are retained per increment. Candidate CI and resulting main must be green before advancing. No branch deletion or force push.
