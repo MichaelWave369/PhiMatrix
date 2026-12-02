@@ -223,3 +223,7 @@ PR18 initial head `3e7d884ef0303911dcc9f17e884f8185b8ae0a11`: [CI 46759022140](h
 ## R0.18 candidate — Fluidale evidence and modern reference
 
 Main 6a11456eafc886e6a163d5c2b1ee0d8ceb920ec8 (PR18 repaired and merged; main CI 46777539222 green). V02/V03 rechecked, new dealer pagination lead recorded, claim-to-missing-evidence register. Historical force law BLOCKED_ON_SOURCE_EVIDENCE. Isolated modern manufactured linear transverse MHD reference with bounded periodic upwind solver, analytic convergence and conservation tests, native diagnostic CLI; see [Fluidale](fluidale.md). Not Villa's theory and not observational cosmology. Local Rust execution not performed; exact candidate CI required. Empirical Reality remains queued; next R0.19 Unification and honest acceptance handoff.
+
+## R0.19 candidate — Unification
+
+Main e9e2fa720b049cfd83ece7ff7a7e04c5f9bf0019 (PR19 merged; CI 46778450440 green). Read-only permitted nested-world tick snapshot adapter, canonical bounded fractional clock handoff with authority NONE, independent Python Fraction comparison harness and acceptance ledger. See [Unification](unification.md). No external integration or full historical reconstruction claimed. All unresolved criteria retained. Empirical Reality queued pending acceptance of bounded handoff; no silent waiver. Exact-head CI required.
