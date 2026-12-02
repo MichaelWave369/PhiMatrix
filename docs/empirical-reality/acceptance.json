@@ -81,7 +81,8 @@
             "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46809802384",
             "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46811420009",
             "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46814066174",
-            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46819814543"
+            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46819814543",
+            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46823623053"
           ]
         }
       ]
@@ -105,8 +106,13 @@
         {
           "id": "ER02-02",
           "requirement": "Competing rotation models",
-          "state": "PLANNED",
-          "evidence": []
+          "state": "PARTIAL",
+          "evidence": [
+            "src/galactic.rs",
+            "src/bin/galactic_baryonic.rs",
+            "tools/check_galactic_baryonic.py",
+            "docs/empirical-reality/baryonic.md"
+          ]
         },
         {
           "id": "ER02-03",

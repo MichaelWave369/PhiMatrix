@@ -61,3 +61,7 @@ PR26 merged at 595a0811b7f20d6563ffa73943c1817031f1cdda; CI 46814066174 green. S
 ## R0.27 — ER02 SPARC candidate ingestion
 
 PR27 merged at 37905428a184ea8f60583ae2dacca8ff462762f3; main CI 46819814543 green. Official Table1/Table2 MRT format reviewed, new mass-model source lead, bounded pair importer with all flags and signed contributions retained, exact input digests and manufactured self-tests. See [SPARC ingestion](sparc-ingestion.md). Direct source acquisition remains blocked; no observation admitted, no models fitted. Candidate CI required. ER01 gaps remain open.
+
+## R0.28 — ER02 Newtonian baryonic control candidate
+
+PR28 merged at 169fb41b24fbb9247675a5ba2dd072696c71e22c; main CI 46823623053 green. Native signed radial-force calculation, explicit stellar ratios and outward-force null speed, SI acceleration, native CLI, eight manufactured Decimal oracle cases and rejection checks. See [baryonic reference](baryonic.md). Local Rust unavailable; candidate CI required. Real SPARC acquisition, batch analysis and observational validation remain open. Next NFW halo reference.
