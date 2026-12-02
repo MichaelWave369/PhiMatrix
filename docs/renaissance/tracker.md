@@ -219,3 +219,7 @@ Parent 664cf5f27fd2953967d8792825c9f78543f6588d (PR17 merged; main CI 4675862885
 ### R0.17 repair — canonical rational ratios
 
 PR18 initial head `3e7d884ef0303911dcc9f17e884f8185b8ae0a11`: [CI 46759022140](https://github.com/MichaelWave369/PhiMatrix/actions/runs/46759022140) failed Ubuntu `exact_ratios_and_reverse` (78/79 passed); Windows cancelled by fail-fast. Incoming gear ratios were not reduced before cross-cancellation, producing 5/60 rather than canonical 1/12. Repair reduces each incoming mesh before multiplying, retaining all assertions and checked overflow; adds exhaustive bounded single/compound mesh invariant tests. Original failure retained. Require new exact-head CI and green main before merging.
+
+## R0.18 candidate — Fluidale evidence and modern reference
+
+Main 6a11456eafc886e6a163d5c2b1ee0d8ceb920ec8 (PR18 repaired and merged; main CI 46777539222 green). V02/V03 rechecked, new dealer pagination lead recorded, claim-to-missing-evidence register. Historical force law BLOCKED_ON_SOURCE_EVIDENCE. Isolated modern manufactured linear transverse MHD reference with bounded periodic upwind solver, analytic convergence and conservation tests, native diagnostic CLI; see [Fluidale](fluidale.md). Not Villa's theory and not observational cosmology. Local Rust execution not performed; exact candidate CI required. Empirical Reality remains queued; next R0.19 Unification and honest acceptance handoff.
