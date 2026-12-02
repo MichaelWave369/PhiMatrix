@@ -317,6 +317,54 @@ pub fn fluidale_json(query: &str) -> Result<String, Error> {
 pub fn response(method: &str, target: &str) -> Response {
     response_with_catalog(method,target,None)
 }
+
+// Separate Empirical Reality reference surface. No observational or historical claims.
+pub fn empirical_json(query: &str) -> Result<String, Error> {
+    use crate::cosmology::{FlatFlrw, curvature::CurvedFlrw, growth::GrowthModel};
+    let q = parse_query(query, &["model","h0","m","r","k","z"])?;
+    let model = q.get("model").map(String::as_str).ok_or(Error::Range)?;
+    let keys: &[&str] = match model {
+        "flat-flrw" => &["h0","m","r","z"],
+        "curved-flrw" => &["h0","m","r","k","z"],
+        "linear-growth" => &["m","k","z"],
+        _ => return Err(Error::Range),
+    };
+    if q.len() != keys.len()+1 || keys.iter().any(|k| !q.contains_key(*k)) {return Err(Error::Range);}
+    let z = number(&q,"z",0.)?;
+    let m = number(&q,"m",0.)?;
+    let k = number(&q,"k",0.)?;
+    let h = number(&q,"h0",0.)?;
+    let r = number(&q,"r",0.)?;
+    let mut rows = Vec::new();
+    let mut parameters = format!(r#"{{"omega_m0":{m},"redshift":{z}"#);
+    if model != "linear-growth" {parameters.push_str(&format!(r#","h0_km_s_mpc":{h},"omega_r0":{r}"#));}
+    if model != "flat-flrw" {parameters.push_str(&format!(r#","omega_k0":{k}"#));}
+    parameters.push('}');
+    let mut metric = "hubble_km_s_mpc";
+    // Fixed 17 samples including both endpoints; no arbitrary workload parameter.
+    for i in 0..=16 {
+        let x = if i==16 {z} else {z*f64::from(i)/16.};
+        let row = match model {
+            "flat-flrw" => {
+                let s=FlatFlrw::new(h,m,r).and_then(|f|f.sample(x)).map_err(|_|Error::Range)?;
+                format!(r#"{{"redshift":{},"scale_factor":{},"hubble_km_s_mpc":{},"age_gyr":{},"lookback_gyr":{},"radial_mpc":{},"transverse_mpc":{},"angular_mpc":{},"luminosity_mpc":{},"omega_m_z":{},"omega_r_z":{},"omega_k_z":0,"omega_lambda_z":{}}}"#,s.z,s.scale_factor,s.hubble_km_s_mpc,s.age_gyr,s.lookback_gyr,s.comoving_mpc,s.comoving_mpc,s.angular_mpc,s.luminosity_mpc,s.omega_m_z,s.omega_r_z,s.omega_lambda_z)
+            }
+            "curved-flrw" => {
+                let s=CurvedFlrw::new(h,m,r,k).and_then(|f|f.sample(x)).map_err(|_|Error::Range)?;
+                format!(r#"{{"redshift":{},"scale_factor":{},"hubble_km_s_mpc":{},"age_gyr":{},"lookback_gyr":{},"radial_mpc":{},"transverse_mpc":{},"angular_mpc":{},"luminosity_mpc":{},"omega_m_z":{},"omega_r_z":{},"omega_k_z":{},"omega_lambda_z":{}}}"#,s.z,s.scale_factor,s.hubble_km_s_mpc,s.age_gyr,s.lookback_gyr,s.radial_mpc,s.transverse_mpc,s.angular_mpc,s.luminosity_mpc,s.omega_m,s.omega_r,s.omega_k,s.omega_lambda)
+            }
+            "linear-growth" => {
+                metric="D_normalized_today";
+                let s=GrowthModel::new(m,k).and_then(|f|f.sample(x)).map_err(|_|Error::Range)?;
+                format!(r#"{{"redshift":{},"scale_factor":{},"D_normalized_today":{},"f_dlnD_dlna":{}}}"#,s.z,s.scale_factor,s.growth,s.growth_rate)
+            }
+            _=>unreachable!(),
+        };
+        rows.push(row);
+    }
+    Ok(format!(r#"{{"schema":"phimatrix.empirical-workbench/1","classification":"MODERN_REFERENCE","model":"{model}","parameters":{parameters},"default_metric":"{metric}","samples":[{}]}}"#,rows.join(",")))
+}
+
 pub fn response_with_catalog(method: &str, target: &str, catalog: Option<&[super::catalog::Star]>) -> Response {
     if !["GET", "HEAD"].contains(&method) {
         return Response::new(405, "text/plain; charset=utf-8", "GET and HEAD only");
@@ -336,6 +384,15 @@ pub fn response_with_catalog(method: &str, target: &str, catalog: Option<&[super
             include_bytes!("../../web/villa/assets/villa-celestial-1858.jpg")
         }
         "/sources.json" => include_bytes!("../../docs/renaissance/sources.json"),
+        "/empirical" | "/empirical/" => include_bytes!("../../web/empirical/index.html"),
+        "/empirical/app.js" => include_bytes!("../../web/empirical/app.js"),
+        "/empirical/style.css" => include_bytes!("../../web/empirical/style.css"),
+        "/api/empirical" => {
+            return match empirical_json(query) {
+                Ok(body) => Response::new(200,"application/json; charset=utf-8",body),
+                Err(e) => Response::new(400,"text/plain; charset=utf-8",format!("Unsupported cosmology input: {e}")),
+            }
+        }
         "/api/fluidale" => {
             return match fluidale_json(query) {
                 Ok(body) => Response::new(200, "application/json; charset=utf-8", body),

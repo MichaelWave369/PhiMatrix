@@ -53,3 +53,7 @@ PR24 merged at 725c132f0af9e49301e912a3ed493616ccc3d46e; main CI 46809802384 gre
 ## R0.25 — ER01 experiment receipt candidate
 
 PR25 merged at 55779d43a4c8cbd86ae6fd1744beb718e742adb0; main CI 46811420009 green. Bounded manifest runner for three native cosmology models, canonical receipt and native executable fingerprints, explicit expected rejection and mismatched-result retention, same-binary exact replay, example with seven cases and CI artifact exports. See [experiment receipts](experiments.md). No local native run, observational fit or cross-platform byte equality claim. Exact-head CI required. Workbench next; dataset-aware model contracts and broader reference/error budgets remain open.
+
+## R0.26 — ER01 native workbench candidate
+
+PR26 merged at 595a0811b7f20d6563ffa73943c1817031f1cdda; CI 46814066174 green. Separate /empirical view served by existing loopback Rust instrument, three models, bounded 17-point sweep, native values, SVG, reset and result/endpoint-manifest exports; HTTP parity and rejection checks. See [workbench](workbench.md). No browser/native execution locally; candidate CI pending. ER01 remains partial; SPARC acquisition next, remaining gaps retained.
