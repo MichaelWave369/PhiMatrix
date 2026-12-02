@@ -45,3 +45,7 @@ PR22 merged at 59088985eb0e88ff39641efe7aae24fd0f8f9277; main CI 46802130018 gre
 ## R0.23 — ER01 linear growth candidate
 
 PR23 merged at e5e816da173becc6d03b1fb5f57caaad47d6b500; CI 46803835869 green. Radiation-free matter/curvature/Lambda linear growth via RK4, nine locally computed 55-digit independent Heath integral references, analytic limits and step refinement. See [growth](growth.md). No observed power spectrum or fit. Native CI pending; registry/manifest/workbench remain open.
+
+## R0.24 — ER01 dataset registry candidate
+
+PR24 merged at 725c132f0af9e49301e912a3ed493616ccc3d46e; main CI 46809802384 green. Registry v1 records six datasets/source leads, including existing HYG derivative pin (8920 rows); SPARC direct ZIP acquisition blocked on DNS, other products unacquired. Bounded SHA-256 checks, provenance/rights schema and explicit UNVERIFIED_CANDIDATE inspection, offline CI guard. See [dataset registry](datasets.md). No new observations acquired or scientific validation claimed; exact candidate CI pending. Next experiment manifests, workbench and SPARC acquisition.
