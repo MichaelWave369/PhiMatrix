@@ -69,6 +69,7 @@ jobs:
       - run: cargo +stable build --locked --bin villa_handoff
       - run: python tools/check_villa_handoff.py
       - run: cargo +stable run --locked --bin cosmology -- 67.4 0.315 0.000092 1100
+      - run: cargo +stable run --locked --bin cosmology_curved -- 70 0.3 0.00009 0.1 1
       - run: cargo +stable run --locked --release --bin villa_orbit -- snapshot 2451545 > villa-orbits.json
       - run: cargo +stable run --locked --release --bin villa_orbit -- venus 2456084.5 > villa-venus.json
       - uses: actions/upload-artifact@v4

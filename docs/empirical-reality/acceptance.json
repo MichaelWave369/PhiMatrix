@@ -31,7 +31,9 @@
           "evidence": [
             "docs/empirical-reality/flrw.md",
             "src/cosmology.rs",
-            "tests/fixtures/flrw-mpmath.csv"
+            "tests/fixtures/flrw-mpmath.csv",
+            "docs/empirical-reality/curvature.md",
+            "tests/fixtures/flrw-curvature-mpmath.csv"
           ]
         },
         {
@@ -41,7 +43,9 @@
           "evidence": [
             "docs/empirical-reality/flrw.md",
             "src/cosmology.rs",
-            "tests/fixtures/flrw-mpmath.csv"
+            "tests/fixtures/flrw-mpmath.csv",
+            "docs/empirical-reality/curvature.md",
+            "tests/fixtures/flrw-curvature-mpmath.csv"
           ]
         },
         {
@@ -57,8 +61,10 @@
         {
           "id": "ER01-06",
           "requirement": "Cross-platform CI",
-          "state": "PLANNED",
-          "evidence": []
+          "state": "PARTIAL",
+          "evidence": [
+            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46802130018"
+          ]
         }
       ]
     },

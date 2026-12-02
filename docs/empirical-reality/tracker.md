@@ -37,3 +37,7 @@ Next action: publish the Renaissance remediation/handoff increment with exact-he
 ## R0.21 — ER01 flat FLRW candidate
 
 PR21 merged at ff5564c1f36fc1f48996bfa672725d499624f64b, CI 46787926677 green. No unpublished Work cosmology source accessible on GitHub; implemented bounded flat radiation/matter/Lambda reference independently, with nine locally generated high-precision mpmath reference rows, analytic limits and native JSON CLI. See [FLRW reference](flrw.md). Local Rust compiler unavailable; CI required. No observational data or full ER01 acceptance claimed. All Renaissance gaps preserved.
+
+## R0.22 — ER01 curved FLRW candidate
+
+PR22 merged at 59088985eb0e88ff39641efe7aae24fd0f8f9277; main CI 46802130018 green. Separate curved expanding background, signed curvature closure, radial/transverse distances, stable near-flat limit and six locally generated mpmath fixtures. See [curvature reference](curvature.md). Local Rust execution unavailable; candidate CI pending. Growth, dataset registry, manifest/replay and workbench remain partial or planned.
