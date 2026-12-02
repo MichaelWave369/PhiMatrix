@@ -49,3 +49,7 @@ PR23 merged at e5e816da173becc6d03b1fb5f57caaad47d6b500; CI 46803835869 green. R
 ## R0.24 — ER01 dataset registry candidate
 
 PR24 merged at 725c132f0af9e49301e912a3ed493616ccc3d46e; main CI 46809802384 green. Registry v1 records six datasets/source leads, including existing HYG derivative pin (8920 rows); SPARC direct ZIP acquisition blocked on DNS, other products unacquired. Bounded SHA-256 checks, provenance/rights schema and explicit UNVERIFIED_CANDIDATE inspection, offline CI guard. See [dataset registry](datasets.md). No new observations acquired or scientific validation claimed; exact candidate CI pending. Next experiment manifests, workbench and SPARC acquisition.
+
+## R0.25 — ER01 experiment receipt candidate
+
+PR25 merged at 55779d43a4c8cbd86ae6fd1744beb718e742adb0; main CI 46811420009 green. Bounded manifest runner for three native cosmology models, canonical receipt and native executable fingerprints, explicit expected rejection and mismatched-result retention, same-binary exact replay, example with seven cases and CI artifact exports. See [experiment receipts](experiments.md). No local native run, observational fit or cross-platform byte equality claim. Exact-head CI required. Workbench next; dataset-aware model contracts and broader reference/error budgets remain open.
