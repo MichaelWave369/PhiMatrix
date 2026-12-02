@@ -1,0 +1,47 @@
+{
+  "schema": "phimatrix.villa.celestial-fixtures/1",
+  "classification": "MANUFACTURED_TEST",
+  "validation": "Independent numerical reference comparison; not observational data",
+  "reference": {
+    "name": "ERFA",
+    "version": "2.0.1",
+    "commit": "9915ba38c9365f8b0738269b8c2ac1fdd5f8dee3",
+    "repository": "https://github.com/liberfa/erfa",
+    "source_files": [
+      {
+        "path": "src/icrs2g.c",
+        "sha256": "9ba716ebf3c5a13d77ecc9818d4e4071f17c7d6371c6b6dd97b0f87133fd59b7"
+      },
+      {
+        "path": "src/obl80.c",
+        "sha256": "74e53b23c209f9101615015db7a4e7097c8d0ce0d0c8fa005476bf9e32a882fe"
+      },
+      {
+        "path": "src/t_erfa_c.c",
+        "sha256": "8a92d0099c48df31ca566bea881c19497dc295dba58dba7136cc2f8443c31f15"
+      }
+    ]
+  },
+  "generator": "tools/generate_villa_celestial_reference.c",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "fixture_files": [
+    {
+      "path": "tests/fixtures/villa-celestial/coordinates.csv",
+      "bytes": 1647,
+      "sha256": "4edcaffa1d4942ed1ac97730a3bbc1836a46663333c3646773289eab6c11dd3e"
+    },
+    {
+      "path": "tests/fixtures/villa-celestial/ERFA-LICENSE",
+      "bytes": 2651,
+      "sha256": "b1858f9a263f22c438a455a32945da51a31a0ae25a21055da13bb7ed57cc3b51"
+    }
+  ],
+  "coordinate_cases": 24,
+  "coordinate_absolute_tolerance_deg": 2e-11,
+  "published_erfa_example_tolerance_rad": 1e-14,
+  "event_numerical_bracket_seconds": 0.001,
+  "known_failures": [
+    "C oracle initially omitted cp.c; no executable produced. Rebuilt with dependency.",
+    "At-start transit originally wrapped roundoff to next day. Endpoint canonicalization fixed root; assertion retained."
+  ]
+}

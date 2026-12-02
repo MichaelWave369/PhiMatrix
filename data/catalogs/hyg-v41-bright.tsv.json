@@ -1,0 +1,16 @@
+{
+  "attribution": "David Nash / Astronexus HYG v4.1",
+  "excluded": {
+    "faint": 110705,
+    "solar_reference": 1
+  },
+  "frame": "epoch/equinox J2000; treated as mean J2000 approximation; pmra treated as mu_alpha*cos(dec)",
+  "license": "CC-BY-SA-4.0",
+  "output_sha256": "1d42c6b1af1ae0f244f191d99f29e21abc98af8a87d12ddafd45d932b16825da",
+  "rows": 8920,
+  "source_git_blob_sha1": "ba2dec4eb0f6768914c7fc1051258100214ddf84",
+  "source_revision": "c7f7f883fe678cc7680169a50ccd7dcc49b060ce",
+  "source_sha256": "d9f69fd86bbf90a4e4d52b4c5c53eacfa6dfc0bfdef85bfd94f095e0bebe4ebd",
+  "source_url": "https://raw.githubusercontent.com/astronexus/HYG-Database/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/hyg/CURRENT/hygdata_v41.csv",
+  "transform": "mag <= 6.5; RA hours to degrees; selected fields; sorted ID; excluded invalid rows and Sun"
+}

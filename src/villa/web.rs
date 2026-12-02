@@ -15,7 +15,7 @@ pub struct Response {
     pub body: Vec<u8>,
 }
 impl Response {
-    fn new(status: u16, content_type: &'static str, body: impl Into<Vec<u8>>) -> Self {
+    pub(crate) fn new(status: u16, content_type: &'static str, body: impl Into<Vec<u8>>) -> Self {
         Self {
             status,
             content_type,
@@ -60,7 +60,7 @@ fn decode(value: &str) -> Result<String, Error> {
     }
     String::from_utf8(bytes).map_err(|_| Error::Range)
 }
-fn query_map(query: &str) -> Result<BTreeMap<String, String>, Error> {
+fn parse_query(query: &str, allowed: &[&str]) -> Result<BTreeMap<String, String>, Error> {
     if query.len() > 1024 {
         return Err(Error::Range);
     }
@@ -69,18 +69,7 @@ fn query_map(query: &str) -> Result<BTreeMap<String, String>, Error> {
         let (key, value) = pair.split_once('=').ok_or(Error::Range)?;
         let key = decode(key)?;
         let value = decode(value)?;
-        if ![
-            "epoch",
-            "tick",
-            "rate",
-            "lat",
-            "lon",
-            "dt",
-            "projection",
-            "ra",
-            "dec",
-        ]
-        .contains(&key.as_str())
+        if !allowed.contains(&key.as_str())
             || values.insert(key, value).is_some()
         {
             return Err(Error::Range);
@@ -88,6 +77,10 @@ fn query_map(query: &str) -> Result<BTreeMap<String, String>, Error> {
     }
     Ok(values)
 }
+fn query_map(query: &str) -> Result<BTreeMap<String, String>, Error> {
+    parse_query(query, &["epoch", "tick", "rate", "lat", "lon", "dt", "projection", "ra", "dec"])
+}
+
 fn number(map: &BTreeMap<String, String>, key: &str, default: f64) -> Result<f64, Error> {
     let value = map
         .get(key)
@@ -234,6 +227,13 @@ pub fn instrument_json(query: &str) -> Result<String, Error> {
             jd.value()
         ));
     }
+    let dial = super::mechanical::dial_reference(instant, observer, -0.833)?;
+    let daylight = match dial.daylight {
+        super::Daylight::Normal { rise_hour, set_hour } => format!(r#"{{"state":"Normal","rising_apparent_hours":{rise_hour:.10},"setting_apparent_hours":{set_hour:.10}}}"#),
+        other => format!(r#"{{"state":"{other:?}"}}"#),
+    };
+    json.push_str(&format!(r#","mechanical":{{"classification":"MODERN_REFERENCE","mean_hour_deg":{:.10},"apparent_hour_deg":{:.10},"mean_twelve_hour_deg":{:.10},"apparent_solar_hours":{:.10},"declination_deg":{:.10},"daylight":{},"horizon_deg":-0.833,"historical_gearing_reconstructed":false}}"#,
+        dial.mean_hour_deg, dial.apparent_hour_deg, dial.mean_twelve_hour_deg, dial.apparent_solar_hours, dial.declination_deg, daylight));
     json.push_str(&format!(",\"planetary\":{planetary},\"planetary_time_assumption\":\"TT approximates TDB; millisecond periodic terms omitted\",\"seasonal_events\":[{}]}}",seasons.join(",")));
     Ok(json)
 }
@@ -284,6 +284,36 @@ fn celestial_json(query: &str, catalog: Option<&[super::catalog::Star]>) -> Resu
     Ok(format!(r#"{{"available":true,"provenance":"USER_SUPPLIED_UNVERIFIED","frame":"mean equator/equinox of date; geometric horizon","catalog_count":{},"visible_count":{},"stars":[{}]}}"#,stars.len(),count,rows.join(",")))
 }
 
+/// Stateless bounded replay of an explicitly manufactured linear MHD initial state.
+/// The analytical solution is independent of the discrete upwind update.
+pub fn fluidale_json(query: &str) -> Result<String, Error> {
+    let q = parse_query(query, &["cells", "cfl", "steps"])?;
+    let n = integer(&q, "cells", 64)?;
+    let steps = integer(&q, "steps", 32)?;
+    if ![32, 64, 128, 256].contains(&n) || !(0..=1024).contains(&steps) { return Err(Error::Range); }
+    let cfl = number(&q, "cfl", 0.5)?;
+    if ![0.25, 0.5, 1.].contains(&cfl) { return Err(Error::Range); }
+    let n = n as usize;
+    let dt = cfl / n as f64;
+    let elapsed = dt * steps as f64;
+    let mut wave = super::fluidale::sine_wave(n, 1.)?;
+    let initial = wave.diagnostics();
+    wave.advance(dt, steps as usize)?;
+    let after = wave.diagnostics();
+    let mut rows = Vec::with_capacity(n);
+    let mut error = 0.;
+    for i in 0..n {
+        let x = i as f64 / n as f64;
+        let (u, b) = wave.sample(i).unwrap();
+        let exact = 0.1 * (std::f64::consts::TAU * (x + elapsed)).sin();
+        error += (u - exact).powi(2);
+        rows.push(format!("[{x:.12},{u:.12},{b:.12},{exact:.12}]"));
+    }
+    let l2 = (error / n as f64).sqrt();
+    Ok(format!(r#"{{"schema":"phimatrix.fluidale.experiment/1","classification":"MANUFACTURED_TEST","model":"linear transverse ideal MHD; periodic unit domain; dimensionless; speed=1","method":"first-order conservative upwind","config":{{"cells":{n},"cfl":{cfl},"steps":{steps}}},"dt":{dt:.14},"elapsed":{elapsed:.14},"initial_energy":{initial_energy:.14},"energy":{energy:.14},"mean_u":{mean_u:.14},"mean_b":{mean_b:.14},"l2_u_error":{l2:.14},"columns":["x","numerical_u","numerical_b","analytical_u"],"samples":[{samples}]}}"#,
+        initial_energy=initial.energy,energy=after.energy,mean_u=after.mean_u,mean_b=after.mean_b,samples=rows.join(",")))
+}
+
 pub fn response(method: &str, target: &str) -> Response {
     response_with_catalog(method,target,None)
 }
@@ -306,6 +336,12 @@ pub fn response_with_catalog(method: &str, target: &str, catalog: Option<&[super
             include_bytes!("../../web/villa/assets/villa-celestial-1858.jpg")
         }
         "/sources.json" => include_bytes!("../../docs/renaissance/sources.json"),
+        "/api/fluidale" => {
+            return match fluidale_json(query) {
+                Ok(body) => Response::new(200, "application/json; charset=utf-8", body),
+                Err(error) => Response::new(400, "text/plain; charset=utf-8", format!("Invalid manufactured-wave input: {error}")),
+            }
+        }
         "/api/instrument" => {
             return match instrument_json(query) {
                 Ok(mut body) => match celestial_json(query,catalog) {
@@ -338,6 +374,17 @@ pub fn response_with_catalog(method: &str, target: &str, catalog: Option<&[super
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn manufactured_wave_http_rejects_unbounded_work() {
+        for q in ["cells=0", "cells=4096", "steps=-1", "steps=1025", "cfl=NaN", "cfl=1.1", "cells=64&cells=32", "speed=99"] {
+            assert!(fluidale_json(q).is_err(), "{q}");
+        }
+        let a = fluidale_json("cells=64&cfl=1&steps=64").unwrap();
+        assert_eq!(a, fluidale_json("cells=64&cfl=1&steps=64").unwrap());
+        assert!(a.contains("\"classification\":\"MANUFACTURED_TEST\""));
+        assert!(a.contains("\"l2_u_error\":0.00000000000000"));
+        assert_eq!(response("GET", "/api/fluidale?steps=1025").status, 400);
+    }
     #[test]
     fn celestial_local_input_and_missing_data() {
         let missing=celestial_json("",None).unwrap();

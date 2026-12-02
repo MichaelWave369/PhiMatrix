@@ -88,6 +88,59 @@
     }
   }
   $('sky-constellation').addEventListener('change',()=>renderCelestial({celestial:lastCelestial}));
+  function renderMechanical(result) {
+    const dial = result.mechanical;
+    $('dial-mean-hand').setAttribute('transform', `rotate(${dial.mean_hour_deg})`);
+    $('dial-apparent-hand').setAttribute('transform', `rotate(${dial.apparent_hour_deg})`);
+    $('dial-mean-value').textContent = clock(dial.mean_hour_deg / 15);
+    $('dial-apparent-value').textContent = clock(dial.apparent_solar_hours);
+    const light = dial.daylight;
+    $('dial-daylight').textContent = light.state === 'Normal' ? `Fixed-declination rise ${clock(light.rising_apparent_hours).slice(0,5)} · set ${clock(light.setting_apparent_hours).slice(0,5)} apparent solar time` : `Fixed-declination horizon state: ${light.state}`;
+  }
+  $('dial-scale').innerHTML = Array.from({ length: 24 }, (_, hour) => {
+    const a = hour * Math.PI / 12, x = Math.sin(a), y = -Math.cos(a);
+    return `<line x1="${x*137}" y1="${y*137}" x2="${x*146}" y2="${y*146}" stroke="#8a9b94"/><text x="${x*119}" y="${y*119+4}" class="dial-label">${String(hour).padStart(2,'0')}</text>`;
+  }).join('');
+  let waveConfig = { cells: 64, cfl: 0.5, steps: 32 }, waveResult = null, wavePlaying = false, waveGeneration = 0;
+  function validateWave(c) {
+    if (!c || typeof c !== 'object' || Array.isArray(c) || Object.keys(c).length !== 3 || !Object.keys(c).every(k=>['cells','cfl','steps'].includes(k)) || ![32,64,128,256].includes(c.cells) || ![0.25,0.5,1].includes(c.cfl) || !Number.isInteger(c.steps) || c.steps < 0 || c.steps > 1024) throw new Error('Unsupported manufactured-wave configuration.');
+    return { cells: c.cells, cfl: c.cfl, steps: c.steps };
+  }
+  try { const prior = localStorage.getItem('phimatrix.fluidale.config.v1'); if (prior) waveConfig = validateWave(JSON.parse(prior)); } catch (_) { /* A rejected checkpoint uses the explicit default. */ }
+  function waveControls() { $('wave-cells').value=String(waveConfig.cells); $('wave-cfl').value=String(waveConfig.cfl); $('wave-steps').value=String(waveConfig.steps); $('wave-step-value').textContent=String(waveConfig.steps); }
+  function wavePause() { wavePlaying=false; $('wave-play').textContent='Play'; $('wave-play').setAttribute('aria-label','Play manufactured wave'); }
+  function downloadJSON(value, filename) {
+    const link=document.createElement('a'), url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'}));
+    link.href=url; link.download=filename; link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  async function refreshWave() {
+    const config = validateWave(waveConfig), generation=++waveGeneration;
+    try {
+      const response=await fetch('/api/fluidale?'+new URLSearchParams(config));
+      if (!response.ok) throw new Error(await response.text());
+      const result=await response.json();
+      if (result.schema !== 'phimatrix.fluidale.experiment/1' || result.classification !== 'MANUFACTURED_TEST') throw new Error('Unsupported manufactured-wave response.');
+      if (generation !== waveGeneration) return null;
+      waveResult=result;
+      const curve=column=>result.samples.map((row,i)=>`${i?'L':'M'}${45+row[0]*645},${130-row[column]*950}`).join(' ');
+      $('wave-numerical').setAttribute('d',curve(1)); $('wave-exact').setAttribute('d',curve(3));
+      $('wave-status').textContent=`MANUFACTURED_TEST · t=${result.elapsed.toFixed(4)} · L₂ error ${result.l2_u_error.toExponential(3)} · energy ${result.energy.toExponential(4)} (initial ${result.initial_energy.toExponential(4)}) · mean u ${result.mean_u.toExponential(2)}`;
+      try { localStorage.setItem('phimatrix.fluidale.config.v1',JSON.stringify(config)); } catch (_) { /* Export remains available. */ }
+      return result;
+    } catch (error) {
+      if (generation !== waveGeneration) return null;
+      wavePause(); waveResult=null; $('wave-numerical').removeAttribute('d'); $('wave-exact').removeAttribute('d'); $('wave-status').textContent=error.message; return null;
+    }
+  }
+  $('wave-form').addEventListener('submit',event=>event.preventDefault());
+  for (const id of ['wave-cells','wave-cfl']) $(id).addEventListener('change',()=>{wavePause();waveConfig=validateWave({cells:Number($('wave-cells').value),cfl:Number($('wave-cfl').value),steps:Number($('wave-steps').value)});refreshWave();});
+  $('wave-steps').addEventListener('input',()=>{wavePause();waveConfig.steps=Number($('wave-steps').value);waveControls();refreshWave();});
+  $('wave-play').addEventListener('click',()=>{if(wavePlaying){wavePause();return;}if(waveConfig.steps===1024)waveConfig.steps=0;wavePlaying=true;$('wave-play').textContent='Pause';$('wave-play').setAttribute('aria-label','Pause manufactured wave');waveControls();refreshWave();});
+  $('wave-reset').addEventListener('click',()=>{wavePause();waveConfig.steps=0;waveControls();refreshWave();});
+  $('wave-export').addEventListener('click',async()=>{wavePause();const result=await refreshWave();if(result)downloadJSON(result,'villa-manufactured-wave.json');});
+  $('wave-import').addEventListener('change',async()=>{const file=$('wave-import').files[0];if(!file)return;try{if(file.size>131072)throw new Error('Wave experiment files must be smaller than 128 KiB.');const experiment=JSON.parse(await file.text());if(experiment.schema!=='phimatrix.fluidale.experiment/1'||experiment.classification!=='MANUFACTURED_TEST')throw new Error('Choose a manufactured-wave experiment version 1.');const candidate=validateWave(experiment.config);wavePause();waveConfig=candidate;waveControls();await refreshWave();notice('Manufactured-wave configuration replayed. Imported samples were recalculated by Rust.');}catch(error){notice('Wave import rejected: '+error.message);}finally{$('wave-import').value='';}});
+  setInterval(()=>{if(!wavePlaying)return;waveConfig.steps=Math.min(1024,waveConfig.steps+2);if(waveConfig.steps===1024)wavePause();waveControls();refreshWave();},200);
+  waveControls(); refreshWave();
   function render(result) {
     data = result;
     const sun = result.sun, events = result.events, view = result.view;
@@ -109,7 +162,7 @@
     $('coastline').innerHTML = view.coast.map(p => `<path class="coast-path" d="${path(p)}"/>`).join('');
     $('terminator').setAttribute('d', path(view.terminator));
     $('markers').innerHTML = marker(view.subsolar, '#f3cb7e', 'SUN', 'sun') + marker(view.observer, '#8ce4cd', 'OBSERVER') + marker(view.target_subpoint, '#c7ace5', 'RA');
-    renderOrbits(result); renderCelestial(result); updateTimeControls(result.ut1_jd); applyView();
+    renderOrbits(result); renderCelestial(result); renderMechanical(result); updateTimeControls(result.ut1_jd); applyView();
   }
   function renderOrbits(result) {
     const labels = { MarchEquinox: 'March equinox', JuneSolstice: 'June solstice', SeptemberEquinox: 'September equinox', DecemberSolstice: 'December solstice' };

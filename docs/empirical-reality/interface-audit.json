@@ -1,0 +1,332 @@
+{
+  "schema": "phimatrix.empirical.interface-audit/1",
+  "audited_utc": "2026-12-02",
+  "scope": "Read-only connected GitHub metadata, pinned tree and selected source/document inspection. No external code imported/executed, no external repository modified, no adapter conformance tested.",
+  "status": "INSPECTED_NOT_INTEGRATED",
+  "authority": "NONE",
+  "observations": [
+    {
+      "repository": "MichaelWave369/PhiChronos",
+      "head": "150af447c007ff9411492cc1c8333675d53628be",
+      "proposed_role": "Physical proper-time calculations",
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "classification": "MODERN_REFERENCE",
+      "inspected_files": [
+        {
+          "path": "src/phichronos/relativity.py",
+          "blob_sha1": "04f242bf5aa8477d43d145fa326edd66d38b6f0f",
+          "url": "https://github.com/MichaelWave369/PhiChronos/blob/150af447c007ff9411492cc1c8333675d53628be/src/phichronos/relativity.py",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        }
+      ],
+      "observed": [
+        "proper_time_years(earth_years,beta) and lorentz_factor(beta) use an inertial constant-speed special-relativistic model.",
+        "schwarzschild_clock_rate(radius_m,mass_kg) is stationary outside a nonrotating spherical mass; altitude_time_gain_ns_per_day is restricted to |height| <=10 km.",
+        "SI constants are explicit; no cosmological-time, UTC/UT1/TAI/TT conversion contract was observed."
+      ],
+      "adapter_requirements": [
+        "Do not equate elapsed proper time or time-dilation rates with nested arbitrary simulation ticks.",
+        "Declare frame, epoch, timescale and unit for any exchanged duration; validate finite-domain behavior."
+      ],
+      "next_candidate": "Optional independent physical-duration comparison only; not needed for baseline cosmology"
+    },
+    {
+      "repository": "MichaelWave369/PhiSpacetime",
+      "head": "ada1763b675b8cecf0f06bb1cd83c6c8374eef54",
+      "proposed_role": "Scalar-wave numerical laboratory",
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "classification": "MODERN_REFERENCE",
+      "inspected_files": [
+        {
+          "path": "docs/R1C_INTERFACE.md",
+          "blob_sha1": "2619f0da7a7d5330410d5fe2e92b406be91850c1",
+          "url": "https://github.com/MichaelWave369/PhiSpacetime/blob/ada1763b675b8cecf0f06bb1cd83c6c8374eef54/docs/R1C_INTERFACE.md",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        },
+        {
+          "path": "phispacetime/interface.py",
+          "blob_sha1": "4e0cd92c777b3b4e8a2951d8a623fc181e41d83f",
+          "url": "https://github.com/MichaelWave369/PhiSpacetime/blob/ada1763b675b8cecf0f06bb1cd83c6c8374eef54/phispacetime/interface.py",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        }
+      ],
+      "observed": [
+        "evolve_steps enforces a requested matched step count through the existing conservative dt_limit.",
+        "layered_mode and temporal_mode compare with exact manufactured or semidiscrete limits; matched_experiment reports unfavorable results as well.",
+        "Periodic 2D numerical grids and transformed scalar-wave coefficients are not cosmological spacetime or astronomical ephemerides."
+      ],
+      "adapter_requirements": [
+        "Specify dimensionalization of normalized coordinates, elapsed numerical time, boundary conditions and field variables.",
+        "Preserve CFL/convergence and negative-result metadata; no physical equivalence from shared field terminology."
+      ],
+      "next_candidate": "Potential isolated field benchmark, not an existing scientific data adapter"
+    },
+    {
+      "repository": "MichaelWave369/XiPhiOmega",
+      "head": "8b83038c006e0d6405db8f58a844c35fe5e994fb",
+      "proposed_role": "Exact synthetic clock domains",
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "classification": "MODERN_REFERENCE",
+      "inspected_files": [
+        {
+          "path": "docs/XPO-032.md",
+          "blob_sha1": "c981a8c5fb1e82bd756059855d8b1e7a2937b945",
+          "url": "https://github.com/MichaelWave369/XiPhiOmega/blob/8b83038c006e0d6405db8f58a844c35fe5e994fb/docs/XPO-032.md",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        },
+        {
+          "path": "src/nested_phase.py",
+          "blob_sha1": "98c02b14bd6e0b989b2f8c34a891a02685f0c431",
+          "url": "https://github.com/MichaelWave369/XiPhiOmega/blob/8b83038c006e0d6405db8f58a844c35fe5e994fb/src/nested_phase.py",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        }
+      ],
+      "observed": [
+        "compile_domains composes exact rational affine maps; local_tick floors only at sampling, including negative values.",
+        "Up to nine domains/four ancestry levels, canonical input denominators <=16 and compiled denominators <=256; bounded generalized CRT alignment.",
+        "The contract explicitly has synthetic mathematical authority NONE, not physical synchronization."
+      ],
+      "adapter_requirements": [
+        "Preserve compose-before-floor and exact numerator/denominator spelling.",
+        "Reject out-of-range huge integers before any f64 Julian-date conversion; do not silently truncate."
+      ],
+      "next_candidate": "Bounded fractional clock interchange candidate; external conformance NOT_TESTED"
+    },
+    {
+      "repository": "MichaelWave369/PhiGenesis",
+      "head": "d45653b0e62ec73b1efcc49ba68940560a3c33d7",
+      "proposed_role": "Local reproducible research sessions",
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "classification": "MODERN_REFERENCE",
+      "inspected_files": [
+        {
+          "path": "runtime/cycle3/README.md",
+          "blob_sha1": "4af3ee863cbaa3e12fe6ba17c1978326718bd17e",
+          "url": "https://github.com/MichaelWave369/PhiGenesis/blob/d45653b0e62ec73b1efcc49ba68940560a3c33d7/runtime/cycle3/README.md",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        },
+        {
+          "path": "runtime/cycle3/session.mjs",
+          "blob_sha1": "2106139a6fac77062c91fe71f9f9c4f7c2497fcd",
+          "url": "https://github.com/MichaelWave369/PhiGenesis/blob/d45653b0e62ec73b1efcc49ba68940560a3c33d7/runtime/cycle3/session.mjs",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        }
+      ],
+      "observed": [
+        "initialize refuses existing session directories and records a source manifest; reservations/starts precede adapter work.",
+        "inspect authenticates and reconstructs existing records without invoking an adapter; ambiguous started work is not silently rerun.",
+        "Node/Python workers have timeout and output bounds. Source checks, HMAC chain and expected-head pin are distinct trust mechanisms; release remains explicitly blocked."
+      ],
+      "adapter_requirements": [
+        "New experiment stages require native artifact/input/resource-vector checks and source pins, not arbitrary command execution.",
+        "Host trust, lock recovery, ambiguous work and uncertain accounting must survive any adapter; no permission restoration from checkpoint."
+      ],
+      "next_candidate": "Potential future long-running experiment record adapter; current scientific stage absent"
+    },
+    {
+      "repository": "MichaelWave369/PhiMemory9",
+      "head": "d6e5ab1bead458d9af37636d2e81782bf4314276",
+      "proposed_role": "Local evidence graph and fixture-specific consent overlay",
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "classification": "MODERN_REFERENCE",
+      "inspected_files": [
+        {
+          "path": "src/phimemory9/living_contract.py",
+          "blob_sha1": "a494717c47cf48bf069340e43676dc3cdb218190",
+          "url": "https://github.com/MichaelWave369/PhiMemory9/blob/d6e5ab1bead458d9af37636d2e81782bf4314276/src/phimemory9/living_contract.py",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        },
+        {
+          "path": "src/phimemory9/living_store.py",
+          "blob_sha1": "68e992fe0e3ab831c6da1d2e466e054ed7edf803",
+          "url": "https://github.com/MichaelWave369/PhiMemory9/blob/d6e5ab1bead458d9af37636d2e81782bf4314276/src/phimemory9/living_store.py",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        }
+      ],
+      "observed": [
+        "LivingStore.create/open requires separate bound fixture+guard files and local operator identity; existing personal DB migration is rejected.",
+        "The inspected living canonical wire is printable ASCII, integer-only |n|<=2^53-1, max16KB/depth16; it cannot directly carry cosmology f64 arrays.",
+        "Memory graph storage, consent/withdrawal and authority are separate; fixture clock is an integer, not physical cosmic time."
+      ],
+      "adapter_requirements": [
+        "Use content-addressed result references/opaque dataset IDs, not unbounded floating-point arrays in the restricted living wire.",
+        "Never infer consent/grants or dataset truth from successful storage or restore."
+      ],
+      "next_candidate": "Possible future durable experiment index, not an integrated numerical storage backend"
+    },
+    {
+      "repository": "MichaelWave369/PhiGPU",
+      "head": "cf050a51ef064658fa9ddb5a0f4d4f33556f9970",
+      "proposed_role": "Offline GPU metadata/policy and synthetic scheduling",
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "classification": "MODERN_REFERENCE",
+      "inspected_files": [
+        {
+          "path": "README.md",
+          "blob_sha1": "e8df4a6768d339de203cce736d84e491471670de",
+          "url": "https://github.com/MichaelWave369/PhiGPU/blob/cf050a51ef064658fa9ddb5a0f4d4f33556f9970/README.md",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        },
+        {
+          "path": "src/lib.rs",
+          "blob_sha1": "f8195b6fd518e61f84bffae12534f7adc7b68769",
+          "url": "https://github.com/MichaelWave369/PhiGPU/blob/cf050a51ef064658fa9ddb5a0f4d4f33556f9970/src/lib.rs",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        }
+      ],
+      "observed": [
+        "no_std, forbid(unsafe_code) dependency-free library exposes caller-supplied ConfigRead and read-only PCI display-class probe.",
+        "README PGPU-006 includes offline BAR/memory ledgers, synthetic DMA/firmware/FIFO lifecycle policy.",
+        "No hardware transport, GPU kernels, CUDA compatibility, real DMA, command execution or acceleration backend is implemented."
+      ],
+      "adapter_requirements": [
+        "Do not call this a GPU compute backend or performance path.",
+        "Retain a CPU reference path; any acceleration requires a separate real backend and numerical qualification."
+      ],
+      "next_candidate": "No usable acceleration seam at inspected revision"
+    },
+    {
+      "repository": "MichaelWave369/PhiOS",
+      "head": "60c7fa5917ba42db7eabcb49849d81843885a583",
+      "proposed_role": "Application identity manifest",
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "classification": "MODERN_REFERENCE",
+      "inspected_files": [
+        {
+          "path": "phios/apps/manifest.py",
+          "blob_sha1": "5605219042ec97ef37c206287e3ee0dd03849340",
+          "url": "https://github.com/MichaelWave369/PhiOS/blob/60c7fa5917ba42db7eabcb49849d81843885a583/phios/apps/manifest.py",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        },
+        {
+          "path": "docs/PHIOS_APP_PLATFORM_V0.25_MANIFEST_REGISTRY.md",
+          "blob_sha1": "e8fb5ae7094967e79be2cea25dc405c8ac421042",
+          "url": "https://github.com/MichaelWave369/PhiOS/blob/60c7fa5917ba42db7eabcb49849d81843885a583/docs/PHIOS_APP_PLATFORM_V0.25_MANIFEST_REGISTRY.md",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        }
+      ],
+      "observed": [
+        "AppManifest.from_dict rejects unknown fields; canonical JSON sorts keys and permission identifiers before SHA256.",
+        "Runtime kinds include static_web/node/python/local_http/native; local_http target must use explicit loopback hostname.",
+        "Manifest declares source/license/redistribution/permissions; registration/valid shape grants no execution authority."
+      ],
+      "adapter_requirements": [
+        "A future PhiMatrix manifest must distinguish MIT code and CC-BY-SA catalog assets.",
+        "A loopback launch must pass actual native PhiOS admission separately; no execution claim from manifest validation."
+      ],
+      "next_candidate": "Potential minimal presentation manifest conformance; not yet executed"
+    },
+    {
+      "repository": "MichaelWave369/FramefieldStudio",
+      "head": "527e5b64171ad23252b41e9ec77522a9be8e2a70",
+      "proposed_role": "Bounded visualization export",
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "classification": "MODERN_REFERENCE",
+      "inspected_files": [
+        {
+          "path": "docs/BPC_XR_NATIVE_EXPORT_V01.md",
+          "blob_sha1": "f439fd35662e2f9de79e06ae5df0efc69a4b4b4a",
+          "url": "https://github.com/MichaelWave369/FramefieldStudio/blob/527e5b64171ad23252b41e9ec77522a9be8e2a70/docs/BPC_XR_NATIVE_EXPORT_V01.md",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        },
+        {
+          "path": "src/bpcExport.js",
+          "blob_sha1": "52d1c86298f03296648d5519fe8c2156390dc84e",
+          "url": "https://github.com/MichaelWave369/FramefieldStudio/blob/527e5b64171ad23252b41e9ec77522a9be8e2a70/src/bpcExport.js",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        }
+      ],
+      "observed": [
+        "makeBpcXrPacket emits bpc.spatial-preview.v1 from evaluated visible source geometry without mutating author source.",
+        "Bounds:12 visible objects,800 vertices/1200 triangles per object,3500 vertices/9000 triangles total,5MiB packet.",
+        "Source-native space has no meter scale; angles emitted in radians and source X→Y→Z order requires receiver ZYX. Permissions execute/import/render/publish are false."
+      ],
+      "adapter_requirements": [
+        "Define scientific length/time/axis metadata outside source-native visualization coordinates.",
+        "Use scientific numerical arrays as authority; exported meshes are derived illustrations and cannot replace results."
+      ],
+      "next_candidate": "Optional visualization file export only; no shared runtime dependency"
+    },
+    {
+      "repository": "MichaelWave369/parallax-watchtower",
+      "head": "3a5dc4bc5ea4edc6a8e64bb841320c88fcf7a477",
+      "proposed_role": "Public source metadata/provenance",
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "classification": "MODERN_REFERENCE",
+      "inspected_files": [
+        {
+          "path": "README.md",
+          "blob_sha1": "c910ca21ace78a5a2c16d8f308fa96c0146b999f",
+          "url": "https://github.com/MichaelWave369/parallax-watchtower/blob/3a5dc4bc5ea4edc6a8e64bb841320c88fcf7a477/README.md",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        },
+        {
+          "path": "lib/newsContract.mjs",
+          "blob_sha1": "fb36cf558b658f7b8f6b66d57fbdf7c728522864",
+          "url": "https://github.com/MichaelWave369/parallax-watchtower/blob/3a5dc4bc5ea4edc6a8e64bb841320c88fcf7a477/lib/newsContract.mjs",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        }
+      ],
+      "observed": [
+        "normalizeNewsRecord/validateNewsSnapshot operate on public metadata with separate published/event/modified/retrieved clocks.",
+        "phi.watchtower.news.v1 max600 records/40 source rows; canonical URLs use HTTPS and reject private/local forms.",
+        "newsHash is FNV-style deterministic identifier, explicitly not cryptographic integrity or truth; metadata contract has no quantitative astronomical measurement values."
+      ],
+      "adapter_requirements": [
+        "Treat this as dataset discovery/source links, then acquire quantitative originals with independent SHA256 and licensing.",
+        "Evidence labels/grouping do not establish scientific truth or source independence."
+      ],
+      "next_candidate": "Optional discovery metadata import, not observational dataset ingestion"
+    },
+    {
+      "repository": "MichaelWave369/parallax-pixelforge",
+      "head": "4771ca3b4cbeda5f3b10a3f443f41c98c2bef346",
+      "proposed_role": "Derived playable/visual publishing",
+      "status": "INSPECTED_NOT_INTEGRATED",
+      "classification": "MODERN_REFERENCE",
+      "inspected_files": [
+        {
+          "path": "docs/ADAPTATION_EXPORT.md",
+          "blob_sha1": "47a941c70cb67d9d7a797d062ccc820c7255fa8d",
+          "url": "https://github.com/MichaelWave369/parallax-pixelforge/blob/4771ca3b4cbeda5f3b10a3f443f41c98c2bef346/docs/ADAPTATION_EXPORT.md",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        },
+        {
+          "path": "docs/V6_RUNG13_OFFLINE_WORLD_PUBLISHING.md",
+          "blob_sha1": "8273013bb941ec0e364c5e27c4650a5fbb23a278",
+          "url": "https://github.com/MichaelWave369/parallax-pixelforge/blob/4771ca3b4cbeda5f3b10a3f443f41c98c2bef346/docs/V6_RUNG13_OFFLINE_WORLD_PUBLISHING.md",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        },
+        {
+          "path": "site/src/offline-publisher.js",
+          "blob_sha1": "5c1de558fd3ae507de40f36a7f338c89db8986fb",
+          "url": "https://github.com/MichaelWave369/parallax-pixelforge/blob/4771ca3b4cbeda5f3b10a3f443f41c98c2bef346/site/src/offline-publisher.js",
+          "inspection": "Selected source/document content, at most first 240 lines; not a full-repository certification."
+        }
+      ],
+      "observed": [
+        "Offline publisher revalidates pixelforge.playable-world.v1 then embeds inert JSON in trusted same-origin single-HTML player template.",
+        "World JSON cap160KB; template12MB; HTML12.2MB; local browser runtime uses bundled WebGL/WASM dependencies.",
+        "Adaptation exports bind playable cartridge content to Git revision; source documents target games and creator-authored geometry, not scientific numerical contracts."
+      ],
+      "adapter_requirements": [
+        "Keep physical units, coordinate reference frames, uncertainty and classification in independent scientific result schema.",
+        "Any future visualization conversion needs explicit loss reporting and native validator conformance before integration claim."
+      ],
+      "next_candidate": "Optional derived visualization; no current PhiMatrix science interchange"
+    }
+  ],
+  "unresolved": [
+    {
+      "requested_name": "PhiPocketRotator",
+      "status": "BLOCKED",
+      "evidence": [
+        "Exact repository lookup MichaelWave369/PhiPocketRotator returned404.",
+        "Connected repository searches Pocket, PhiPocket, rotator, rotation and rotor did not identify the requested repository."
+      ],
+      "consequence": "No API or compatible geometry contract inferred; preserve name as unresolved until actual repository identified."
+    }
+  ],
+  "repository_boundaries": "No dependency added. CPU numerical engine remains independent of all external repositories.",
+  "next_action": "Prioritize actual scientific engine and dataset contracts. Add only a justified bounded adapter, pin both sides, and run native cross-runtime conformance before changing its status."
+}

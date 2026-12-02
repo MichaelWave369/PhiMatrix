@@ -1,0 +1,170 @@
+{
+  "acquired_utc": "2026-12-02",
+  "catalog_reference": {
+    "absolute_sky_tolerance_arcsec": 1.0,
+    "accessed_utc": "2026-12-02",
+    "lineage_limit": "CDS and HYG share Hipparcos ancestry, so these independently served positions are not statistically independent new observations.",
+    "maximum_measured_error_arcsec": 0.5090348777914179,
+    "reference_bibcode": "2007A&A...474..653V",
+    "retrieval_note": "CDS numerical values obtained through indexed primary database pages. Direct page opens failed (404/timeouts); no full page bytes or page checksum claimed.",
+    "service": "CDS/SIMBAD",
+    "sources": [
+      {
+        "icrs_j2000_dec_dms": [
+          -16,
+          42,
+          58.0171
+        ],
+        "icrs_j2000_ra_hms": [
+          6,
+          45,
+          8.91728
+        ],
+        "measured_sky_error_arcsec": 0.20572350968595107,
+        "name": "Sirius",
+        "url": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=Sirius"
+      },
+      {
+        "icrs_j2000_dec_dms": [
+          38,
+          47,
+          1.2802
+        ],
+        "icrs_j2000_ra_hms": [
+          18,
+          36,
+          56.33635
+        ],
+        "measured_sky_error_arcsec": 0.37842020124445735,
+        "name": "Vega",
+        "url": "https://simbad.cds.unistra.fr/simbad/sim-basic?Ident=vega"
+      },
+      {
+        "icrs_j2000_dec_dms": [
+          19,
+          10,
+          56.673
+        ],
+        "icrs_j2000_ra_hms": [
+          14,
+          15,
+          39.67207
+        ],
+        "measured_sky_error_arcsec": 0.5090348777914179,
+        "name": "Arcturus",
+        "url": "https://simbad.harvard.edu/simbad/sim-id?Ident=Arcturus"
+      },
+      {
+        "icrs_j2000_dec_dms": [
+          89,
+          15,
+          50.7923
+        ],
+        "icrs_j2000_ra_hms": [
+          2,
+          31,
+          49.09456
+        ],
+        "measured_sky_error_arcsec": 0.3842530417912368,
+        "name": "Polaris",
+        "url": "https://simbad.harvard.edu/simbad/sim-id?Ident=Polaris"
+      }
+    ],
+    "tolerance_rationale": "Coarse low-precision ingestion check allowing source-catalog revisions, HYG rounding and ICRS-versus-mean-axis approximations. Not a claimed 1 arcsec accuracy bound over the supported epoch range."
+  },
+  "classification": {
+    "calculation": "ESTABLISHED_PHYSICS",
+    "catalog": "OBSERVATIONAL_DATA",
+    "numerical_oracle": "MODERN_REFERENCE"
+  },
+  "limits": [
+    "No aberration, parallax, radial velocity, perspective acceleration, nutation, frame bias or refraction.",
+    "Catalog constellation abbreviations are labels, not computed historical boundaries.",
+    "Catalog pmra is treated as mu_alpha*cos(delta); this convention is consistent within 0.5 mas/year with upstream rounded Cartesian velocities for all four named-star checks, including near-polar Polaris. This internal consistency is not a new observation.",
+    "Historical sky calculations remain modern backward extrapolations, not recovered Villa observations.",
+    "Source full catalog need not be redistributed; reacquire pinned exact bytes with existing importer."
+  ],
+  "numerical_reference": {
+    "absolute_tolerance_degrees": 1e-08,
+    "cases": 60,
+    "domain": "Same rectilinear tangential proper-motion and IAU 1976 mean-axis approximation as the engine, compared to independently maintained ERFA C routines. Not full apparent astrometry or a physical validation of the approximation.",
+    "erfa": "2.0.1",
+    "erfa_revision": "9915ba38c9365f8b0738269b8c2ac1fdd5f8dee3",
+    "functions": [
+      "cal2jd",
+      "s2pv",
+      "pvu",
+      "pmat76",
+      "rxp",
+      "c2s",
+      "hd2ae"
+    ],
+    "numpy": "2.5.5",
+    "observers": 3,
+    "pyerfa": "2.0.1.5",
+    "pyerfa_url": "https://pypi.org/project/pyerfa/2.0.1.5/",
+    "reference_url": "https://github.com/liberfa/erfa/tree/9915ba38c9365f8b0738269b8c2ac1fdd5f8dee3",
+    "stars": [
+      "Sirius",
+      "Vega",
+      "Arcturus",
+      "Polaris"
+    ],
+    "wheel_filename": "pyerfa-2.0.1.5-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "wheel_sha256": "0e43c7194e3242083f2350b46c09fd4bf8ba1bcc0ebd1460b98fc47fe2389906",
+    "years": [
+      1800,
+      1858,
+      2000,
+      2050,
+      2199
+    ]
+  },
+  "preserved_files": [
+    {
+      "bytes": 459345,
+      "path": "data/catalogs/hyg-v41-bright.tsv",
+      "sha256": "1d42c6b1af1ae0f244f191d99f29e21abc98af8a87d12ddafd45d932b16825da"
+    },
+    {
+      "bytes": 838,
+      "path": "data/catalogs/hyg-v41-bright.tsv.json",
+      "sha256": "0ebe0ffdf814dca937ec7d11ef0f2cf787ff53c8805b0795fccea380f4e018c5"
+    },
+    {
+      "bytes": 422,
+      "path": "data/catalogs/hyg-v41-license/LICENSE.md",
+      "sha256": "f404190403d31e0ce7223f4cb7af954485ad88077358330754dc5c892a856627"
+    },
+    {
+      "bytes": 6416,
+      "path": "data/catalogs/hyg-v41-license/upstream-README.md",
+      "sha256": "81f765951e60131e49ccc91376815791e130ad1db46047eb1384d3ba6bcb5af4"
+    },
+    {
+      "bytes": 7539,
+      "path": "tests/fixtures/villa-catalog-erfa.tsv",
+      "sha256": "b15c3d978831d831a639f66896a0339425e50f181d33a69250a900b7cccbe7e6"
+    }
+  ],
+  "rights": {
+    "attribution": "David Nash / Astronexus, HYG v4.1",
+    "changes": "RA hours converted to degrees, magnitude <=6.5, fields selected, Sun removed, sorted by ID; derivative retains CC BY-SA 4.0 separately from MIT code.",
+    "license": "CC-BY-SA-4.0",
+    "license_source": "https://raw.githubusercontent.com/astronexus/HYG-Database/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/LICENSE",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "schema": "phimatrix.villa.catalog-reference/1",
+  "source": {
+    "acquisition": "Direct HTTPS, bounded reader, exact size/Git-object hash verified by unchanged importer; full bytes held in scratch, only attributed bright derivative committed.",
+    "bytes": 33932548,
+    "git_blob_sha1": "ba2dec4eb0f6768914c7fc1051258100214ddf84",
+    "revision": "c7f7f883fe678cc7680169a50ccd7dcc49b060ce",
+    "sha256": "d9f69fd86bbf90a4e4d52b4c5c53eacfa6dfc0bfdef85bfd94f095e0bebe4ebd",
+    "url": "https://raw.githubusercontent.com/astronexus/HYG-Database/c7f7f883fe678cc7680169a50ccd7dcc49b060ce/hyg/CURRENT/hygdata_v41.csv"
+  },
+  "validation_status": {
+    "catalog": "OBSERVATIONALLY_COMPARED",
+    "tangential_precession_and_horizon": "REFERENCE_VALIDATED"
+  }
+}

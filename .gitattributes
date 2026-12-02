@@ -1,3 +1,8 @@
 # Preserve the exact archived/fixture bytes on every checkout, including Windows.
 tests/fixtures/** -text
 web/villa/assets/*.jpg binary
+
+# Pin observational and scientific fixture bytes across operating systems.
+data/catalogs/** -text -whitespace
+docs/empirical-reality/mission.md -text -whitespace
+docs/renaissance/evidence/*.jpg binary

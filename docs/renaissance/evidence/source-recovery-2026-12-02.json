@@ -1,0 +1,182 @@
+{
+  "schema": "phimatrix.villa.source-recovery/1",
+  "attempted_utc": "2026-12-02",
+  "classification": "HISTORICAL_SOURCE",
+  "scope": "Bounded public-source retrieval; no requests to people or paid acquisition. Successful image acquisitions change the previous blocker status.",
+  "attempts": [
+    {
+      "url": "https://www.loc.gov/item/2013593224/?fo=json",
+      "http_status": 200,
+      "final_url": "https://www.loc.gov/item/2013593224/?fo=json",
+      "content_type": "application/json",
+      "bytes": 38754,
+      "sha256": "7c0d835583cb9bf41495bf1e0828bb7fbdee02b19a32a96976d87525caf879b7",
+      "initial_local_acquisition_path": "/tmp/villa-source-a84b9c7aa96d"
+    },
+    {
+      "url": "https://www.loc.gov/item/2019360485/?fo=json",
+      "http_status": 200,
+      "final_url": "https://www.loc.gov/item/2019360485/?fo=json",
+      "content_type": "application/json",
+      "bytes": 49666,
+      "sha256": "db6613d9501ecb88b7dd2e29e1647d0fcea457d155c394f0b72aa7cf4cf17e8a",
+      "initial_local_acquisition_path": "/tmp/villa-source-395b8581c5a2"
+    },
+    {
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3190:g3190:ct003916/full/pct:100/0/default.jpg",
+      "error": "HTTP Error 500: Internal Server Error",
+      "http_status": 500
+    },
+    {
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3201:g3201b:ct011756/full/pct:100/0/default.jpg",
+      "error": "HTTP Error 500: Internal Server Error",
+      "http_status": 500
+    },
+    {
+      "url": "https://books.google.com/books?id=5KZJThD84BIC&printsec=frontcover&output=pdf",
+      "error": "HTTP Error 429: Too Many Requests",
+      "http_status": 429
+    },
+    {
+      "url": "https://books.google.com/books?id=9CcCut-3AW4C&printsec=frontcover&output=pdf",
+      "error": "HTTP Error 429: Too Many Requests",
+      "http_status": 429
+    },
+    {
+      "url": "https://biblio.toscana.it/catalogo/autore/villa_ignazio",
+      "error": "HTTP Error 403: Forbidden",
+      "http_status": 403
+    },
+    {
+      "url": "https://catalogo.cultura.gov.it/detail/HistoricOrArtisticProperty/0100216111",
+      "error": "HTTP Error 401: Unauthorized",
+      "http_status": 401
+    },
+    {
+      "url": "https://www.googleapis.com/books/v1/volumes?q=isbn:8845028925",
+      "error": "HTTP Error 429: Too Many Requests",
+      "http_status": 429
+    },
+    {
+      "url": "https://tile.loc.gov/storage-services/service/gmd/gmd3/g3190/g3190/ct003916.jp2",
+      "http_status": 200,
+      "final_url": "https://tile.loc.gov/storage-services/service/gmd/gmd3/g3190/g3190/ct003916.jp2",
+      "content_type": "image/jp2",
+      "bytes": 39302748,
+      "sha256": "d091a7a878f33ed1838e1bc88fc0045ca0d2d4de4445782bd6727e06fa576ce3",
+      "initial_local_acquisition_path": "/tmp/villa-source-cddad178a6c9"
+    },
+    {
+      "url": "https://tile.loc.gov/storage-services/service/gmd/gmd3/g3201/g3201b/ct011756.jp2",
+      "http_status": 200,
+      "final_url": "https://tile.loc.gov/storage-services/service/gmd/gmd3/g3201/g3201b/ct011756.jp2",
+      "content_type": "image/jp2",
+      "bytes": 87907568,
+      "sha256": "c9e79f3f47c833a45e68c768d4f2726a5ecf448bdf24ad2157c5a03c92413203",
+      "initial_local_acquisition_path": "/tmp/villa-source-4b15149f231e"
+    },
+    {
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3190:g3190:ct003916/full/pct:25/0/default.jpg",
+      "http_status": 200,
+      "final_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3190:g3190:ct003916/full/pct:25/0/default.jpg",
+      "content_type": "image/jpeg",
+      "bytes": 2605580,
+      "sha256": "dfbc1e3dd6608d16256568b9ee9d7272522b593a3dd67bbffb64e4e6ea24d830",
+      "initial_local_acquisition_path": "/tmp/villa-source-7a6df5bc9a8e"
+    },
+    {
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3201:g3201b:ct011756/full/pct:25/0/default.jpg",
+      "http_status": 200,
+      "final_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3201:g3201b:ct011756/full/pct:25/0/default.jpg",
+      "content_type": "image/jpeg",
+      "bytes": 3382733,
+      "sha256": "e550589505e44f8978980fb13ffdfc6723b28af22a3b1706376b8e5ffa0d5fd8",
+      "initial_local_acquisition_path": "/tmp/villa-source-6cf4d3c0f58a"
+    },
+    {
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3190:g3190:ct003916/info.json",
+      "http_status": 200,
+      "final_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3190:g3190:ct003916/info.json",
+      "content_type": "application/json",
+      "bytes": 1389,
+      "sha256": "ad8383e22bdaadfc6ef01e8800c2ae118542db0065b8bf23a69fa7ce15ef6a2f",
+      "initial_local_acquisition_path": "/tmp/villa-source-be0d764244ee"
+    },
+    {
+      "url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3201:g3201b:ct011756/info.json",
+      "http_status": 200,
+      "final_url": "https://tile.loc.gov/image-services/iiif/service:gmd:gmd3:g3201:g3201b:ct011756/info.json",
+      "content_type": "application/json",
+      "bytes": 1390,
+      "sha256": "d1525ab440e77429da0168eef19529f7d97303fdfb9638a7a4155eab90d00e5c",
+      "initial_local_acquisition_path": "/tmp/villa-source-9ff015e54139"
+    }
+  ],
+  "outcome": {
+    "V01": "Full-resolution official JP2 service derivative and pct25 JPEG acquired; TIFF master not acquired; calibration/transcription separate.",
+    "V02": "Full-resolution official JP2 service derivative and pct25 JPEG acquired; TIFF master not acquired; planetary table/legend transcription separate.",
+    "V03_V20": "1858 scientific book pages NOT acquired. BiblioToscana request403; catalog and dealer description are leads only, not a recovered force law.",
+    "V04": "1861 world-clock source catalog still inaccessible via local401/search403. Existing catalog record identifies1988 catalogue/entry76/p241. No mechanism pages/gear counts acquired.",
+    "V05": "Both known Google digital copy PDF routes returned429. No scan pages recovered;79/80-page discrepancy retained."
+  },
+  "evidence": "map-acquisition.json",
+  "additional_leads": [
+    {
+      "url": "https://opac.bibliotecabraidense.org/opac_braidense/opaclib?brief=brief&db=solr_braidense&do_cmd=search_show_cmd&fname=none&from=401&nentries=50&resultForward=opac%2Fbraidense%2Ffull.jsp&rpnlabel=+Soggetti+%3D+Arredamento+&rpnquery=%40attrset+bib-1++%40attr+1%3D21+%40attr+4%3D1+%22Arredamento%22&searchForm=opac%2Fbraidense%2Ferror.jsp&select_db=solr_braidense&totalResult=449",
+      "claim": "Search retrieval reverified1988 catalogue ISBN8845028925;367 pages; Braidense holdings31.M.0229 and280.P.0122. Holdings do not supply source pages.",
+      "evidence_kind": "BIBLIOGRAPHIC_RECORD"
+    },
+    {
+      "url": "https://bct.comune.torino.it/sites/default/files/bibliografie/2020-03/residenze.pdf",
+      "claim": "Turin municipal library bibliography confirms catalogue ISBN, date, size and local holdings; not mechanism text.",
+      "evidence_kind": "INSTITUTIONAL_BIBLIOGRAPHY"
+    },
+    {
+      "url": "https://www.e-rara.ch/download/pdf/21793185.pdf",
+      "claim": "Search-indexed contemporary astronomical bibliography lists Villa1874 Venus conference as80 pages; direct V05 copy still not acquired.",
+      "evidence_kind": "CONTEMPORARY_BIBLIOGRAPHY"
+    }
+  ],
+  "limitations": [
+    "HTTP failures describe these attempts only; not proof that source material is permanently inaccessible.",
+    "No source statement, equation or gear count supplied from an unread page.",
+    "Metadata access, image acquisition, transcription, historical reconstruction and physical validation are separate states."
+  ],
+  "next_actions": [
+    "Inspect acquired high-resolution graticules and measured control points; run existing holdout calibration harness with actual source hashes.",
+    "Transcribe image regions with explicit pixel bounds and legibility/confidence; do not infer missing legends.",
+    "Seek lawful full pages from public holding institutions only if an available digital source is found; retain unresolved1988 mechanism and1858/1874 books."
+  ],
+  "alternative_index_attempts": [
+    {
+      "url": "https://archive.org/advancedsearch.php?q=creator%3A%22Villa%2C+Ignazio%22&output=json&rows=20&fl%5B%5D=identifier&fl%5B%5D=title&page=1",
+      "evidence_kind": "ARCHIVE_CREATOR_INDEX",
+      "http_status": 200,
+      "bytes": 247,
+      "sha256": "dfec84c640e5693600addeff468fa0bfc79fae33f0a8caa220fb82b31d535909",
+      "index_result": {
+        "numFound": 0,
+        "start": 0,
+        "docs": []
+      }
+    },
+    {
+      "url": "https://archive.org/advancedsearch.php?q=title%3A%28Passaggio+Venere%29+AND+year%3A1874&output=json&rows=20&fl%5B%5D=identifier&fl%5B%5D=title&page=1",
+      "evidence_kind": "ARCHIVE_TITLE_INDEX",
+      "http_status": 200,
+      "bytes": 255,
+      "sha256": "f08b2085068cf7015b6039127e7d6bf642d04173e0b58f6df3d2884dcb4c0069",
+      "index_result": {
+        "numFound": 0,
+        "start": 0,
+        "docs": []
+      }
+    },
+    {
+      "url": "https://www.googleapis.com/books/v1/volumes?q=intitle%3AIpotesi+inauthor%3AIgnazio+Villa&maxResults=10",
+      "evidence_kind": "GOOGLE_BOOK_INDEX",
+      "error": "HTTP Error 429: Too Many Requests",
+      "http_status": 429
+    }
+  ]
+}

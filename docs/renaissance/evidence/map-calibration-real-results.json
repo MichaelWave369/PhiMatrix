@@ -1,0 +1,283 @@
+{
+  "schema": "phimatrix.villa.radial-result/1",
+  "classification": "MEASURED_UNVERIFIED",
+  "source_id": "V01",
+  "image_sha256": "e550589505e44f8978980fb13ffdfc6723b28af22a3b1706376b8e5ffa0d5fd8",
+  "candidates": [
+    {
+      "model": "stereographic",
+      "scale_px": 146.5890430765051,
+      "train": {
+        "rmse_px": 88.22227193522691,
+        "max_abs_residual_px": 120.8388217142894,
+        "points": [
+          {
+            "id": "S60",
+            "latitude_deg": -60,
+            "measured_radius_px": 108.93117092916977,
+            "predicted_radius_px": 78.5568314232012,
+            "residual_px": -30.374339505968564
+          },
+          {
+            "id": "S30",
+            "latitude_deg": -30,
+            "measured_radius_px": 247.70345173210646,
+            "predicted_radius_px": 169.26644696093973,
+            "residual_px": -78.43700477116673
+          },
+          {
+            "id": "N0",
+            "latitude_deg": 0,
+            "measured_radius_px": 414.01690786729955,
+            "predicted_radius_px": 293.17808615301016,
+            "residual_px": -120.8388217142894
+          },
+          {
+            "id": "N30",
+            "latitude_deg": 30,
+            "measured_radius_px": 602.6981002127019,
+            "predicted_radius_px": 507.7993408828191,
+            "residual_px": -94.89875932988281
+          },
+          {
+            "id": "N60",
+            "latitude_deg": 60,
+            "measured_radius_px": 1003.4191546906009,
+            "predicted_radius_px": 1094.1555131888397,
+            "residual_px": 90.73635849823881
+          }
+        ]
+      },
+      "holdout": {
+        "rmse_px": 230.26915325788843,
+        "max_abs_residual_px": 483.3389456548316,
+        "points": [
+          {
+            "id": "S50",
+            "latitude_deg": -50,
+            "measured_radius_px": 150.81445554057476,
+            "predicted_radius_px": 106.70809669882799,
+            "residual_px": -44.10635884174677
+          },
+          {
+            "id": "S20",
+            "latitude_deg": -20,
+            "measured_radius_px": 300.40306256761096,
+            "predicted_radius_px": 205.28550596223346,
+            "residual_px": -95.1175566053775
+          },
+          {
+            "id": "N10",
+            "latitude_deg": 10,
+            "measured_radius_px": 466.9014885390707,
+            "predicted_radius_px": 349.3960374427447,
+            "residual_px": -117.505451096326
+          },
+          {
+            "id": "N40",
+            "latitude_deg": 40,
+            "measured_radius_px": 710.5920067098982,
+            "predicted_radius_px": 628.7224346968779,
+            "residual_px": -81.86957201302027
+          },
+          {
+            "id": "N70",
+            "latitude_deg": 70,
+            "measured_radius_px": 1179.356604255049,
+            "predicted_radius_px": 1662.6955499098806,
+            "residual_px": 483.3389456548316
+          }
+        ]
+      }
+    },
+    {
+      "model": "equidistant",
+      "scale_px": 322.0466233624882,
+      "train": {
+        "rmse_px": 100.86582701035464,
+        "max_abs_residual_px": 160.30306629977417,
+        "points": [
+          {
+            "id": "S60",
+            "latitude_deg": -60,
+            "measured_radius_px": 108.93117092916977,
+            "predicted_radius_px": 168.62321767816533,
+            "residual_px": 59.692046748995566
+          },
+          {
+            "id": "S30",
+            "latitude_deg": -30,
+            "measured_radius_px": 247.70345173210646,
+            "predicted_radius_px": 337.24643535633066,
+            "residual_px": 89.5429836242242
+          },
+          {
+            "id": "N0",
+            "latitude_deg": 0,
+            "measured_radius_px": 414.01690786729955,
+            "predicted_radius_px": 505.869653034496,
+            "residual_px": 91.85274516719647
+          },
+          {
+            "id": "N30",
+            "latitude_deg": 30,
+            "measured_radius_px": 602.6981002127019,
+            "predicted_radius_px": 674.4928707126613,
+            "residual_px": 71.79477049995944
+          },
+          {
+            "id": "N60",
+            "latitude_deg": 60,
+            "measured_radius_px": 1003.4191546906009,
+            "predicted_radius_px": 843.1160883908267,
+            "residual_px": -160.30306629977417
+          }
+        ]
+      },
+      "holdout": {
+        "rmse_px": 142.84125208496104,
+        "max_abs_residual_px": 280.0327766381672,
+        "points": [
+          {
+            "id": "S50",
+            "latitude_deg": -50,
+            "measured_radius_px": 150.81445554057476,
+            "predicted_radius_px": 224.83095690422044,
+            "residual_px": 74.01650136364569
+          },
+          {
+            "id": "S20",
+            "latitude_deg": -20,
+            "measured_radius_px": 300.40306256761096,
+            "predicted_radius_px": 393.45417458238575,
+            "residual_px": 93.05111201477479
+          },
+          {
+            "id": "N10",
+            "latitude_deg": 10,
+            "measured_radius_px": 466.9014885390707,
+            "predicted_radius_px": 562.0773922605512,
+            "residual_px": 95.17590372148044
+          },
+          {
+            "id": "N40",
+            "latitude_deg": 40,
+            "measured_radius_px": 710.5920067098982,
+            "predicted_radius_px": 730.7006099387165,
+            "residual_px": 20.10860322881831
+          },
+          {
+            "id": "N70",
+            "latitude_deg": 70,
+            "measured_radius_px": 1179.356604255049,
+            "predicted_radius_px": 899.3238276168818,
+            "residual_px": -280.0327766381672
+          }
+        ]
+      }
+    },
+    {
+      "model": "equal_area",
+      "scale_px": 387.195938458462,
+      "train": {
+        "rmse_px": 152.00069237520506,
+        "max_abs_residual_px": 255.41404110807855,
+        "points": [
+          {
+            "id": "S60",
+            "latitude_deg": -60,
+            "measured_radius_px": 108.93117092916977,
+            "predicted_radius_px": 200.42736611878706,
+            "residual_px": 91.4961951896173
+          },
+          {
+            "id": "S30",
+            "latitude_deg": -30,
+            "measured_radius_px": 247.70345173210646,
+            "predicted_radius_px": 387.19593845846197,
+            "residual_px": 139.4924867263555
+          },
+          {
+            "id": "N0",
+            "latitude_deg": 0,
+            "measured_radius_px": 414.01690786729955,
+            "predicted_radius_px": 547.5777474637352,
+            "residual_px": 133.5608395964357
+          },
+          {
+            "id": "N30",
+            "latitude_deg": 30,
+            "measured_radius_px": 602.6981002127019,
+            "predicted_radius_px": 670.6430378943684,
+            "residual_px": 67.94493768166649
+          },
+          {
+            "id": "N60",
+            "latitude_deg": 60,
+            "measured_radius_px": 1003.4191546906009,
+            "predicted_radius_px": 748.0051135825223,
+            "residual_px": -255.41404110807855
+          }
+        ]
+      },
+      "holdout": {
+        "rmse_px": 211.36306829862582,
+        "max_abs_residual_px": 416.7294799975866,
+        "points": [
+          {
+            "id": "S50",
+            "latitude_deg": -50,
+            "measured_radius_px": 150.81445554057476,
+            "predicted_radius_px": 264.85762073335997,
+            "residual_px": 114.04316519278521
+          },
+          {
+            "id": "S20",
+            "latitude_deg": -20,
+            "measured_radius_px": 300.40306256761096,
+            "predicted_radius_px": 444.17293310120715,
+            "residual_px": 143.7698705335962
+          },
+          {
+            "id": "N10",
+            "latitude_deg": 10,
+            "measured_radius_px": 466.9014885390707,
+            "predicted_radius_px": 593.2185941086852,
+            "residual_px": 126.31710556961451
+          },
+          {
+            "id": "N40",
+            "latitude_deg": 40,
+            "measured_radius_px": 710.5920067098982,
+            "predicted_radius_px": 701.8373882677353,
+            "residual_px": -8.75461844216295
+          },
+          {
+            "id": "N70",
+            "latitude_deg": 70,
+            "measured_radius_px": 1179.356604255049,
+            "predicted_radius_px": 762.6271242574624,
+            "residual_px": -416.7294799975866
+          }
+        ]
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "model": "orthographic",
+      "reason": "orthographic far hemisphere"
+    }
+  ],
+  "interpretation": "Uniform radial scale fitted on training controls only; holdout diagnostic; no 2D georeferencing, calibrated error distribution or historical projection proof.",
+  "measurement_sensitivity": {
+    "per_coordinate_bound_px": 5,
+    "maximum_radial_perturbation_px": 14.142135623730951,
+    "derivation": "Each measured point coordinate and center coordinate may shift independently by5px, so radial error is at most sqrt(10^2+10^2)px by triangle inequality. Distance to the fitted one-dimensional scale subspace is1-Lipschitz; therefore fitted training RMSE cannot decrease by more than that bound. This is a conditional deterministic sensitivity bound, not a statistical confidence interval.",
+    "minimum_possible_training_rmse_under_stated_bounds_px": {
+      "stereographic": 74.08013631149596,
+      "equidistant": 86.72369138662368,
+      "equal_area": 137.8585567514741
+    }
+  }
+}

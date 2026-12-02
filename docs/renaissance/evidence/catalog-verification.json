@@ -1,0 +1,70 @@
+{
+  "baseline_sha": "e298e690a4f91583fa32fbc4384fd60d83c63412",
+  "checks": [
+    {
+      "command": "python tools/import_villa_hyg.py --download --output data/catalogs/hyg-v41-bright.tsv",
+      "faint_exclusions": 110705,
+      "invalid_rows": 0,
+      "rows_retained": 8920,
+      "solar_reference_exclusions": 1,
+      "source_bytes": 33932548,
+      "status": "PASS"
+    },
+    {
+      "command": "python tools/check_villa_catalog.py",
+      "preserved_files": 5,
+      "rows": 8920,
+      "status": "PASS"
+    },
+    {
+      "budget_mas_yr": 0.5,
+      "command": "python tools/check_villa_catalog.py --source ACQUIRED_CSV",
+      "max_error_mas_yr": 0.19520529985186386,
+      "named_star_cartesian_convention_checks": 4,
+      "status": "PASS"
+    },
+    {
+      "cds_tolerance_arcsec": 1.0,
+      "command": "cargo test --locked --test villa_catalog_reference",
+      "erfa_cases": 60,
+      "erfa_tolerance_deg": 1e-08,
+      "max_cds_sky_disagreement_arcsec": 0.5090348777914179,
+      "named_star_cds_checks": 4,
+      "status": "PASS",
+      "tests": 2
+    },
+    {
+      "command": "python tools/generate_villa_catalog_reference.py",
+      "note": "Executed with pinned optional reference runtime; exact fixture bytes reproduced; does not execute PhiMatrix.",
+      "status": "PASS"
+    },
+    {
+      "command": "cargo run --locked --bin villa_catalog -- data/catalogs/hyg-v41-bright.tsv 2451545 43.77 11.25 280.46",
+      "site": "Florence approximate coordinates; supplied GMST",
+      "status": "PASS",
+      "visible_star_rows": 4257
+    },
+    {
+      "command": "normalize(cached_full_source) and normalize(same_length_corrupted_full_source)",
+      "note": "Exact subset/receipt reproduced, same-length one-byte tamper raised original integrity assertion.",
+      "status": "PASS"
+    }
+  ],
+  "date_utc": "2026-12-02",
+  "executor": "implementing collaborator; independently maintained ERFA numerical backend, not independent human review",
+  "failures_and_limits": [
+    "Initial cargo command was not on PATH; used existing Rust 1.91.1 toolchain without modifying product dependencies.",
+    "Direct CDS page opens returned 404/timeouts; indexed primary-database values used; no full page bytes/hash claimed.",
+    "Existing historical.rs unused-import compiler warning observed; outside catalog scope.",
+    "Full source CSV is acquired in scratch and reproducible by pinned download, not bundled.",
+    "No full apparent astrometry, statistically independent observations, historical reconstruction, browser rendering validation, or exact-head CI claim is made by this receipt."
+  ],
+  "runtime": {
+    "erfa": "2.0.1",
+    "numpy": "2.5.5",
+    "pyerfa": "2.0.1.5",
+    "python": "3.12",
+    "rust": "1.91.1"
+  },
+  "schema": "phimatrix.villa.catalog-verification/1"
+}

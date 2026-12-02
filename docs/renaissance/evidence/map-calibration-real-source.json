@@ -1,0 +1,48 @@
+{
+  "schema": "phimatrix.villa.source-excerpt/1",
+  "classification": "HISTORICAL_SOURCE",
+  "source_id": "V01",
+  "source_jp2_sha256": "c9e79f3f47c833a45e68c768d4f2726a5ecf448bdf24ad2157c5a03c92413203",
+  "source_original_region_pixels": [
+    10240,
+    14980,
+    14920,
+    17120
+  ],
+  "derivative_path": "docs/renaissance/evidence/map-calibration-real-text.jpg",
+  "derivative_dimensions": [
+    2340,
+    1070
+  ],
+  "derivative_sha256": "60ae402dc5f0ef5c75652fccb0eee7dae585d0f6009ee13e77a0a52a4c2e8746",
+  "derivation": "JPEG2000 resolution reduction by factor2, rectangular crop, then JPEG quality92 with chroma subsampling disabled. No local content or text edits. Source JP2 retained separately.",
+  "excerpts": [
+    {
+      "text_original": "Con la projezione presente al contrario, vien dilatato il nordico polo",
+      "translation_en": "With the present projection, conversely, the northern pole is expanded.",
+      "confidence": "HIGH_VISUAL for this short excerpt only",
+      "region_original_pixels": [
+        12120,
+        15600,
+        13160,
+        15680
+      ]
+    },
+    {
+      "text_original": "fino ai gradi 59 circa di latitudine",
+      "translation_en": "up to approximately 59 degrees of latitude",
+      "confidence": "HIGH_VISUAL for this short excerpt only",
+      "region_original_pixels": [
+        13080,
+        15100,
+        14900,
+        15250
+      ]
+    }
+  ],
+  "paraphrase": "The explanatory paragraph describes retaining an ordinary geographic grid to roughly 59 degrees and expanding lands between 59 and 75 degrees. This is the historical author’s description, not an independently established modern projection definition. It does not supply a closed-form radial law.",
+  "unresolved": [
+    "Check complete paragraph transcription and numerical labels against highest-resolution source rather than relying on this reduced crop.",
+    "Recover full mathematical construction and identify prime meridian before georeferencing."
+  ]
+}

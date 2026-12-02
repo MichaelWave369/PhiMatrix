@@ -42,11 +42,33 @@ def main():
         assert len(data['view']['illumination']) > 1700
         assert data['planetary']['available'] and len(data['planetary']['bodies']) == 8
         assert len(data['seasonal_events']) == 4
+        assert data['mechanical']['classification'] == 'MODERN_REFERENCE'
+        assert not data['mechanical']['historical_gearing_reconstructed']
+        assert math.isclose(data['mechanical']['mean_hour_deg'] / 15, data['sun']['mean_solar_hours'], abs_tol=1e-8)
         assert not data['celestial']['available'], 'Missing catalog must not fabricate stars'
         later, _ = fetch('/api/instrument?epoch=2488070&dt=69.2')
         assert not json.loads(later)['planetary']['available']
         checks.append('deterministic native snapshot, rational reverse clock and polar night')
-        for query in ['/api/instrument?lat=NaN', '/api/instrument?lon=181', '/api/instrument?lat=1&lat=2', '/api/instrument?tick=1000000001', '/api/instrument?dt=%GG', '/api/instrument?epoch=2000000']:
+        wave_bytes, _ = fetch('/api/fluidale?cells=64&cfl=1&steps=64')
+        assert wave_bytes == fetch('/api/fluidale?cells=64&cfl=1&steps=64')[0]
+        wave = json.loads(wave_bytes)
+        assert wave['classification'] == 'MANUFACTURED_TEST'
+        assert wave['l2_u_error'] < 1e-12 and len(wave['samples']) == 64
+        for x, u, b, exact in wave['samples']:
+            expected = .1 * math.sin(2 * math.pi * x)
+            assert math.isclose(u, expected, abs_tol=2e-12)
+            assert math.isclose(b, expected, abs_tol=2e-12)
+            assert math.isclose(exact, expected, abs_tol=2e-12)
+        errors = []
+        for n in (32, 64, 128):
+            result = json.loads(fetch(f'/api/fluidale?cells={n}&cfl=0.5&steps={n//2}')[0])
+            errors.append(result['l2_u_error'])
+            assert result['energy'] < result['initial_energy']
+            assert abs(result['mean_u']) < 1e-12 and abs(result['mean_b']) < 1e-12
+        assert errors[0] / errors[1] > 1.8 and errors[1] / errors[2] > 1.8
+        checks.append('native manufactured MHD periodic solution, conservation diagnostics, numerical diffusion and first-order convergence')
+
+        for query in ['/api/instrument?lat=NaN', '/api/instrument?lon=181', '/api/instrument?lat=1&lat=2', '/api/instrument?tick=1000000001', '/api/instrument?dt=%GG', '/api/instrument?epoch=2000000', '/api/fluidale?cells=4096', '/api/fluidale?cfl=NaN', '/api/fluidale?steps=1025', '/api/fluidale?cells=64&cells=32']:
             try:
                 fetch(query)
                 raise AssertionError('Invalid input accepted: ' + query)

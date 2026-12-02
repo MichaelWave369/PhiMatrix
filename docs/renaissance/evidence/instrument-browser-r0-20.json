@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "checks": [
+    "desktop rendering, no horizontal overflow",
+    "observer presets and seasonal polar day/night from native engine",
+    "all three projections",
+    "native solar dial responds to observer; manufactured MHD playback/reset and real export/import reproduce bounded analytical comparison; invalid import preserves state",
+    "acquired real HYG subset drives native celestial rendering and functional constellation-label filtering",
+    "native eight-body orbital views paint pixels; four seasonal crossings; unsupported planetary range clears measurements",
+    "sky coordinates, both independent rings, illumination toggle, keyboard rotation and zoom",
+    "time slider, manual time, Now and custom observer submission",
+    "forward playback, pause and reverse clock",
+    "real export/import replay, reload restoration and rejected invalid import preserves prior state",
+    "both authentic archival images, zoom and pointer pan",
+    "source inventory dialog and keyboard dismissal",
+    "390px and 320px layouts including opened dial/wave/catalog panels without horizontal overflow",
+    "touch-emulated zoom control",
+    "no browser errors; no external network requests needed"
+  ],
+  "errors": [],
+  "remoteRequests": [],
+  "browserVersion": "151.0.7922.34",
+  "catalog": "data/catalogs/hyg-v41-bright.tsv"
+}

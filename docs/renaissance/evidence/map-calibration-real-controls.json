@@ -1,0 +1,127 @@
+{
+  "schema": "phimatrix.villa.radial-controls/1",
+  "classification": "MEASURED_UNVERIFIED",
+  "source_id": "V01",
+  "image_sha256": "e550589505e44f8978980fb13ffdfc6723b28af22a3b1706376b8e5ffa0d5fd8",
+  "image_dimensions": [
+    3898,
+    4533
+  ],
+  "center_pixels": [
+    1951,
+    2278
+  ],
+  "center_measurement_uncertainty_px": 5,
+  "point_measurement_uncertainty_px": 5,
+  "uncertainty_kind": "Conservative per-coordinate visual-reading bounds; not calibrated standard errors or probability intervals.",
+  "measurement_method": "Read labeled latitude ring intersections just east of central lower fold at x=1980. Fixed center estimated from engraved central circle and crossing folds before fitting. Coordinates refer to unmodified official pct25 image; x east/y down. No longitude supplied or inferred.",
+  "train": [
+    {
+      "id": "S60",
+      "latitude_deg": -60,
+      "x": 1980,
+      "y": 2383
+    },
+    {
+      "id": "S30",
+      "latitude_deg": -30,
+      "x": 1980,
+      "y": 2524
+    },
+    {
+      "id": "N0",
+      "latitude_deg": 0,
+      "x": 1980,
+      "y": 2691
+    },
+    {
+      "id": "N30",
+      "latitude_deg": 30,
+      "x": 1980,
+      "y": 2880
+    },
+    {
+      "id": "N60",
+      "latitude_deg": 60,
+      "x": 1980,
+      "y": 3281
+    }
+  ],
+  "holdout": [
+    {
+      "id": "S50",
+      "latitude_deg": -50,
+      "x": 1980,
+      "y": 2426
+    },
+    {
+      "id": "S20",
+      "latitude_deg": -20,
+      "x": 1980,
+      "y": 2577
+    },
+    {
+      "id": "N10",
+      "latitude_deg": 10,
+      "x": 1980,
+      "y": 2744
+    },
+    {
+      "id": "N40",
+      "latitude_deg": 40,
+      "x": 1980,
+      "y": 2988
+    },
+    {
+      "id": "N70",
+      "latitude_deg": 70,
+      "x": 1980,
+      "y": 3457
+    }
+  ],
+  "unused_readings": [
+    {
+      "id": "S70",
+      "latitude_deg": -70,
+      "x": 1980,
+      "y": 2343
+    },
+    {
+      "id": "S40",
+      "latitude_deg": -40,
+      "x": 1980,
+      "y": 2473
+    },
+    {
+      "id": "S10",
+      "latitude_deg": -10,
+      "x": 1980,
+      "y": 2632
+    },
+    {
+      "id": "N20",
+      "latitude_deg": 20,
+      "x": 1980,
+      "y": 2808
+    },
+    {
+      "id": "N50",
+      "latitude_deg": 50,
+      "x": 1980,
+      "y": 3128
+    }
+  ],
+  "split_rule": "Alternating widely separated latitude labels on the same legible meridian; train and holdout declared before fitting. Holdout not used to select scale or ranking.",
+  "source_region_pixels": [
+    1940,
+    2260,
+    2070,
+    3500
+  ],
+  "limitations": [
+    "One measured meridian sector only, source paper folds and manual engraving distortions uncorrected.",
+    "The central polar area is blank/truncated; no fit of inner polar anatomy is claimed.",
+    "Absolute historical longitude/prime meridian and 2D handedness not established.",
+    "Candidate comparison tests only fixed south-polar center with one uniform radial scale. It does not establish a unique alternative projection."
+  ]
+}
