@@ -5,14 +5,18 @@
     {
       "id": "ER01",
       "name": "GROUND TRUTH",
-      "implementation_state": "PLANNED",
-      "validation_state": "PLANNED",
+      "implementation_state": "PARTIAL",
+      "validation_state": "PARTIAL",
       "criteria": [
         {
           "id": "ER01-01",
           "requirement": "Versioned units/constants",
-          "state": "PLANNED",
-          "evidence": []
+          "state": "PARTIAL",
+          "evidence": [
+            "docs/empirical-reality/flrw.md",
+            "src/cosmology.rs",
+            "tests/fixtures/flrw-mpmath.csv"
+          ]
         },
         {
           "id": "ER01-02",
@@ -23,20 +27,32 @@
         {
           "id": "ER01-03",
           "requirement": "FLRW expansion/ages/distances/density/growth domains",
-          "state": "PLANNED",
-          "evidence": []
+          "state": "PARTIAL",
+          "evidence": [
+            "docs/empirical-reality/flrw.md",
+            "src/cosmology.rs",
+            "tests/fixtures/flrw-mpmath.csv"
+          ]
         },
         {
           "id": "ER01-04",
           "requirement": "Independent reference fixtures",
-          "state": "PLANNED",
-          "evidence": []
+          "state": "PARTIAL",
+          "evidence": [
+            "docs/empirical-reality/flrw.md",
+            "src/cosmology.rs",
+            "tests/fixtures/flrw-mpmath.csv"
+          ]
         },
         {
           "id": "ER01-05",
           "requirement": "Reproducible experiments/error budgets",
-          "state": "PLANNED",
-          "evidence": []
+          "state": "PARTIAL",
+          "evidence": [
+            "docs/empirical-reality/flrw.md",
+            "src/cosmology.rs",
+            "tests/fixtures/flrw-mpmath.csv"
+          ]
         },
         {
           "id": "ER01-06",

@@ -33,3 +33,7 @@ The [machine-readable acceptance register](acceptance.json) separates implementa
 Work is staged in cohesive increments. Main and candidate CI must pass before a merge; resulting main must pass before advancing. Branches are retained; no force pushes, test bypass or Daybreak use. Publication receipts are recorded in the next durable increment, avoiding a self-referential commit-hash receipt.
 
 Next action: publish the Renaissance remediation/handoff increment with exact-head Ubuntu/Windows CI, then publish the independently checked ER01 scientific foundation. Subsequent phases remain required; this checkpoint is not the final deliverable.
+
+## R0.21 — ER01 flat FLRW candidate
+
+PR21 merged at ff5564c1f36fc1f48996bfa672725d499624f64b, CI 46787926677 green. No unpublished Work cosmology source accessible on GitHub; implemented bounded flat radiation/matter/Lambda reference independently, with nine locally generated high-precision mpmath reference rows, analytic limits and native JSON CLI. See [FLRW reference](flrw.md). Local Rust compiler unavailable; CI required. No observational data or full ER01 acceptance claimed. All Renaissance gaps preserved.
