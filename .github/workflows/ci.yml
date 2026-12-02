@@ -73,6 +73,7 @@ jobs:
       - run: cargo +stable run --locked --bin cosmology_growth -- 0.315 0 1
       - run: python tools/empirical_datasets.py check
       - run: python tools/empirical_datasets.py self-test
+      - run: python tools/import_sparc_mrt.py --self-test
       - run: cargo +stable build --locked --bin cosmology --bin cosmology_curved --bin cosmology_growth
       - run: python tools/empirical_experiments.py self-test
       - run: python tools/check_empirical_http.py

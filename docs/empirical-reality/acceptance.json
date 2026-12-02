@@ -80,7 +80,8 @@
             "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46803835869",
             "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46809802384",
             "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46811420009",
-            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46814066174"
+            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46814066174",
+            "https://github.com/MichaelWave369/PhiMatrix/actions/runs/46819814543"
           ]
         }
       ]
@@ -88,14 +89,18 @@
     {
       "id": "ER02",
       "name": "GALACTIC DYNAMICS",
-      "implementation_state": "PLANNED",
+      "implementation_state": "PARTIAL",
       "validation_state": "PLANNED",
       "criteria": [
         {
           "id": "ER02-01",
           "requirement": "Verified full usable SPARC sample and documented exclusions",
-          "state": "PLANNED",
-          "evidence": []
+          "state": "PARTIAL",
+          "evidence": [
+            "tools/import_sparc_mrt.py",
+            "docs/empirical-reality/sparc-ingestion.md",
+            "docs/empirical-reality/datasets.json"
+          ]
         },
         {
           "id": "ER02-02",

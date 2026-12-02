@@ -57,3 +57,7 @@ PR25 merged at 55779d43a4c8cbd86ae6fd1744beb718e742adb0; main CI 46811420009 gre
 ## R0.26 — ER01 native workbench candidate
 
 PR26 merged at 595a0811b7f20d6563ffa73943c1817031f1cdda; CI 46814066174 green. Separate /empirical view served by existing loopback Rust instrument, three models, bounded 17-point sweep, native values, SVG, reset and result/endpoint-manifest exports; HTTP parity and rejection checks. See [workbench](workbench.md). No browser/native execution locally; candidate CI pending. ER01 remains partial; SPARC acquisition next, remaining gaps retained.
+
+## R0.27 — ER02 SPARC candidate ingestion
+
+PR27 merged at 37905428a184ea8f60583ae2dacca8ff462762f3; main CI 46819814543 green. Official Table1/Table2 MRT format reviewed, new mass-model source lead, bounded pair importer with all flags and signed contributions retained, exact input digests and manufactured self-tests. See [SPARC ingestion](sparc-ingestion.md). Direct source acquisition remains blocked; no observation admitted, no models fitted. Candidate CI required. ER01 gaps remain open.
