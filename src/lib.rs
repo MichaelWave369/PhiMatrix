@@ -6,6 +6,7 @@ pub mod nested;
 pub mod material;
 pub mod villa;
 pub mod cosmology;
+pub mod galactic;
 pub const SIDE: usize = 6;
 pub const CELLS: usize = SIDE * SIDE * SIDE;
 pub const DIRECTIONS: usize = 6;
