@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ΦMatrix | Empirical Reality</title><link rel="stylesheet" href="/empirical/style.css"><script defer src="/empirical/app.js"></script></head>
+<body><header><a href="/">Φ PHI369 / PHIMATRIX</a><a href="/">Villa · Renaissance</a></header>
+<main><p class="eyebrow">OPERATION EMPIRICAL REALITY / ER01</p><h1>Ground Truth<span>.</span></h1><p class="intro">A local cosmological reference instrument. Native Rust calculations, explicit model limits, reproducible inputs.</p>
+<div class="layout"><section class="panel"><h2>Experiment</h2><form id="experiment">
+<label>Model<select id="model"><option value="flat-flrw">Flat FLRW</option><option value="curved-flrw">Curved FLRW</option><option value="linear-growth">Linear structure growth</option></select></label>
+<label id="h-label">H₀ (km/s/Mpc)<input id="h0" type="number" step="any" min="30" max="120" value="67.4" required></label>
+<label>Ω matter<input id="m" type="number" step="any" min="0" max="1.5" value="0.315" required></label>
+<label id="r-label">Ω radiation<input id="r" type="number" step="any" min="0" max="1" value="0.000092" required></label>
+<label id="k-label" hidden>Ω curvature<input id="k" type="number" step="any" min="-0.5" max="0.5" value="0" disabled></label>
+<label>Endpoint redshift<input id="z" type="number" step="any" min="0" max="10000" value="3" required></label>
+<p id="domain" class="muted"></p><div class="actions"><button id="run" type="submit">Run reference</button><button id="reset" type="button">Reset</button></div></form>
+<p id="status" role="status" aria-live="polite">Ready.</p></section>
+<section class="panel results"><p class="eyebrow">MODERN_REFERENCE · NOT OBSERVATIONAL DATA</p><h2>Numerical readout</h2><label>Plot variable<select id="metric" disabled></select></label>
+<svg id="plot" viewBox="0 0 640 300" role="img" aria-label="Native reference values plotted against redshift"></svg>
+<p id="plot-caption" class="muted">No experiment run.</p><dl id="values"></dl>
+<div class="actions"><button id="export-result" disabled type="button">Export result JSON</button><button id="export-manifest" disabled type="button">Export endpoint manifest</button></div></section></div>
+<section class="panel notes"><h2>Evidence boundaries</h2><p>FLRW is a restricted expanding matter/radiation/Λ background. The separate growth reference assumes zero radiation and pressureless subhorizon perturbations. These are not observational fits, nonlinear simulations or full Boltzmann solutions. Exported endpoint manifests can be run through the native experiment receipt tool; browser result JSON is not a signed or replay-verified receipt.</p></section></main></body></html>

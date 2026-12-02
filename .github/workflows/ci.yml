@@ -75,6 +75,7 @@ jobs:
       - run: python tools/empirical_datasets.py self-test
       - run: cargo +stable build --locked --bin cosmology --bin cosmology_curved --bin cosmology_growth
       - run: python tools/empirical_experiments.py self-test
+      - run: python tools/check_empirical_http.py
       - run: python tools/empirical_experiments.py run docs/empirical-reality/experiments/background-reference.json > empirical-receipt.json
       - run: python tools/empirical_experiments.py replay empirical-receipt.json
       - uses: actions/upload-artifact@v4
